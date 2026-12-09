@@ -51,8 +51,7 @@ export function ContactForm({
   const errorRef = useRef<HTMLDivElement>(null);
 
   const isAvailable =
-    (mode === "endpoint" && Boolean(endpoint)) ||
-    (mode === "mailto" && Boolean(email));
+    (mode === "endpoint" && Boolean(endpoint)) || (mode === "mailto" && Boolean(email));
 
   useEffect(() => {
     startedAtRef.current = Date.now();
@@ -65,10 +64,7 @@ export function ContactForm({
 
   if (!isAvailable) return null;
 
-  const updateField = (
-    field: keyof ContactFormValues,
-    value: string,
-  ): void => {
+  const updateField = (field: keyof ContactFormValues, value: string): void => {
     setValues((current) => ({ ...current, [field]: value }));
     if (field !== "website" && errors[field]) {
       setErrors((current) => {
@@ -91,9 +87,7 @@ export function ContactForm({
     startedAtRef.current = Date.now();
   };
 
-  const handleSubmit = async (
-    event: React.FormEvent<HTMLFormElement>,
-  ): Promise<void> => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
 
     const result = validateContactForm(values);
@@ -109,16 +103,18 @@ export function ContactForm({
       return;
     }
 
-    if (
-      result.isSpam ||
-      isSubmissionTooFast(startedAtRef.current, Date.now(), minSubmitMs)
-    ) {
+    if (result.isSpam) {
       setStatus("success");
       setFeedback(successMessage);
       setValues(EMPTY_VALUES);
       return;
     }
 
+    if (isSubmissionTooFast(startedAtRef.current, Date.now(), minSubmitMs)) {
+      setStatus("error");
+      setFeedback("Please wait a moment and try again.");
+      return;
+    }
     setStatus("submitting");
     setFeedback("");
 
@@ -181,11 +177,7 @@ export function ContactForm({
 
   if (status === "success") {
     return (
-      <div
-        className="surface-card rounded-2xl p-6 sm:p-8"
-        role="status"
-        aria-live="polite"
-      >
+      <div className="surface-card rounded-2xl p-6 sm:p-8" role="status" aria-live="polite">
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-success/30 bg-success/10 text-success">
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
         </span>
@@ -207,18 +199,15 @@ export function ContactForm({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="surface-card rounded-2xl p-6 sm:p-8"
-    >
+    <form onSubmit={handleSubmit} noValidate className="surface-card rounded-2xl p-6 sm:p-8">
       {formIntro ? (
-        <p className="mb-6 max-w-xl text-sm leading-relaxed text-ink-muted">
-          {formIntro}
-        </p>
+        <p className="mb-6 max-w-xl text-sm leading-relaxed text-ink-muted">{formIntro}</p>
       ) : null}
 
-      <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+      <div
+        className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+        aria-hidden="true"
+      >
         <label htmlFor="contact-website">Website</label>
         <input
           id="contact-website"
@@ -232,12 +221,7 @@ export function ContactForm({
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field
-          label="Name"
-          htmlFor="contact-name"
-          required
-          error={errors.name}
-        >
+        <Field label="Name" htmlFor="contact-name" required error={errors.name}>
           <Input
             id="contact-name"
             name="name"
@@ -251,12 +235,7 @@ export function ContactForm({
           />
         </Field>
 
-        <Field
-          label="Email"
-          htmlFor="contact-email"
-          required
-          error={errors.email}
-        >
+        <Field label="Email" htmlFor="contact-email" required error={errors.email}>
           <Input
             id="contact-email"
             name="email"
@@ -317,7 +296,7 @@ export function ContactForm({
           ref={errorRef}
           tabIndex={-1}
           role="alert"
-          className="mt-5 flex items-start gap-2 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-xs leading-relaxed text-red-200 focus:outline-none"
+          className="mt-5 flex items-start gap-2 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-xs leading-relaxed text-danger focus:outline-none"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           {feedback}

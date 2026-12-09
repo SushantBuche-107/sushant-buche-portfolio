@@ -1,11 +1,9 @@
+import postIndex from "@/content/post-index.json";
+import { projectConcepts } from "@/data/editorial";
 import portfolioData from "@/data/portfolioData.json";
 import { isValidEmail } from "@/lib/email";
 import { formatFullDate } from "@/lib/format";
-import {
-  getSafeAssetUrl,
-  getSafeExternalUrl,
-  getSiteUrl,
-} from "@/lib/url";
+import { getSafeAssetUrl, getSafeExternalUrl, getSiteUrl } from "@/lib/url";
 import type {
   AboutContent,
   Article,
@@ -44,7 +42,9 @@ export function getPortfolioData(): PortfolioData {
 }
 
 export function getSiteConfig(): SiteConfig {
-  return getPortfolioData().site;
+  const site = getPortfolioData().site;
+  const domain = import.meta.env.VITE_SITE_URL || site.domain || __PRODUCTION_HOST__;
+  return domain === site.domain ? site : { ...site, domain };
 }
 
 export function getPersonalProfile(): PersonalProfile {
@@ -69,10 +69,7 @@ export function getVisibleNavigation(): NavigationItem[] {
   );
 }
 
-export function getFallbackText(
-  value?: string | null,
-  fallback = "",
-): string {
+export function getFallbackText(value?: string | null, fallback = ""): string {
   const trimmed = value?.trim();
   return trimmed ? trimmed : fallback;
 }
@@ -94,9 +91,7 @@ export function getInitials(
 }
 
 export function getVisibleMetrics(): Metric[] {
-  return getPortfolioData().metrics.filter(
-    (metric) => metric.label.trim() && metric.value.trim(),
-  );
+  return getPortfolioData().metrics.filter((metric) => metric.label.trim() && metric.value.trim());
 }
 
 export function getVisibleHighlights(): Highlight[] {
@@ -155,10 +150,7 @@ export function getVisibleSocialLinks(): SocialLink[] {
     if (href) links.push({ key, label: SOCIAL_LABELS[key], href });
   }
 
-  if (
-    contact.showEmail &&
-    !links.some((link) => link.key === "email")
-  ) {
+  if (contact.showEmail && !links.some((link) => link.key === "email")) {
     const email = getContactEmail();
     const href = email ? getSafeExternalUrl(`mailto:${email}`) : undefined;
     if (href) links.push({ key: "email", label: "Email", href });
@@ -217,6 +209,8 @@ export function getEffectiveContactMode(): ContactMode {
   const contact = getContactConfig();
   if (!contact.enabled) return "none";
 
+  if (import.meta.env.VITE_CONTACT_ENABLED === "true") return "endpoint";
+
   if (contact.mode === "endpoint") {
     return getSafeExternalUrl(contact.endpoint) ? "endpoint" : "none";
   }
@@ -230,7 +224,9 @@ export function getEffectiveContactMode(): ContactMode {
 
 export function getContactEndpoint(): string | undefined {
   if (getEffectiveContactMode() !== "endpoint") return undefined;
-  return getSafeExternalUrl(getContactConfig().endpoint);
+  return import.meta.env.VITE_CONTACT_ENABLED === "true"
+    ? "/api/contact"
+    : getSafeExternalUrl(getContactConfig().endpoint);
 }
 
 export function getResumeConfig(): ResumeConfig {
@@ -242,20 +238,18 @@ export function getResumeUrl(): string | undefined {
   const direct = getSafeAssetUrl(personal.resumeUrl);
   if (direct) return direct;
 
-  const defaultVariant = getResumeVariants().find(
-    (variant) => variant.isDefault,
-  );
+  const defaultVariant = getResumeVariants().find((variant) => variant.isDefault);
   return defaultVariant ? getSafeAssetUrl(defaultVariant.url) : undefined;
 }
 
 export function getResumeVariants(): ResumeVariant[] {
-  return getPortfolioData().resumes
-    .filter((resume) => resume.label.trim() && getSafeAssetUrl(resume.url))
+  return getPortfolioData()
+    .resumes.filter((resume) => resume.label.trim() && getSafeAssetUrl(resume.url))
     .sort((a, b) => Number(Boolean(b.isDefault)) - Number(Boolean(a.isDefault)));
 }
 
 export function getPublishedProjects(): Project[] {
-  return getPortfolioData().projects
+  return [...getPortfolioData().projects, ...projectConcepts]
     .filter(
       (project) =>
         project.status === "published" &&
@@ -286,10 +280,7 @@ export function getProjectCategories(): string[] {
   return [...seen];
 }
 
-export function getRelatedProjects(
-  project: Project,
-  limit = 2,
-): Project[] {
+export function getRelatedProjects(project: Project, limit = 2): Project[] {
   const related = (project.relatedSlugs ?? [])
     .map((slug) => getProjectBySlug(slug))
     .filter((candidate): candidate is Project => Boolean(candidate));
@@ -300,15 +291,13 @@ export function getRelatedProjects(
     .filter(
       (candidate) =>
         candidate.slug !== project.slug &&
-        candidate.categories.some((category) =>
-          project.categories.includes(category),
-        ),
+        candidate.categories.some((category) => project.categories.includes(category)),
     )
     .slice(0, limit);
 }
 
 export function getPublishedArticles(): Article[] {
-  return getPortfolioData().articles
+  return [...(postIndex as Article[]), ...getPortfolioData().articles]
     .filter(
       (article) =>
         article.published &&
@@ -316,11 +305,7 @@ export function getPublishedArticles(): Article[] {
         article.title.trim() &&
         article.publicationDate.trim(),
     )
-    .sort(
-      (a, b) =>
-        new Date(b.publicationDate).getTime() -
-        new Date(a.publicationDate).getTime(),
-    );
+    .sort((a, b) => new Date(b.publicationDate).getTime() - new Date(a.publicationDate).getTime());
 }
 
 export function getArticleBySlug(slug?: string): Article | undefined {
@@ -332,17 +317,14 @@ export function getRelatedArticles(article: Article, limit = 2): Article[] {
   return getPublishedArticles()
     .filter(
       (candidate) =>
-        candidate.slug !== article.slug &&
-        candidate.tags.some((tag) => article.tags.includes(tag)),
+        candidate.slug !== article.slug && candidate.tags.some((tag) => article.tags.includes(tag)),
     )
     .slice(0, limit);
 }
 
 export function getVisibleSkills(): SkillCategory[] {
   return getPortfolioData().skills.filter(
-    (category) =>
-      category.name.trim() &&
-      category.items.some((item) => item.name.trim()),
+    (category) => category.name.trim() && category.items.some((item) => item.name.trim()),
   );
 }
 
@@ -380,9 +362,7 @@ export function getProjectCover(project: Project): string | undefined {
   return getSafeAssetUrl(project.coverImage);
 }
 
-export function getProjectLink(
-  value?: string,
-): string | undefined {
+export function getProjectLink(value?: string): string | undefined {
   return getSafeExternalUrl(value);
 }
 
@@ -399,8 +379,7 @@ export function getSiteUrlForSeo(): string | undefined {
 }
 
 export function getBuildDate(): Date {
-  const buildTime =
-    typeof __BUILD_TIME__ === "string" ? __BUILD_TIME__ : "";
+  const buildTime = typeof __BUILD_TIME__ === "string" ? __BUILD_TIME__ : "";
   const date = new Date(buildTime);
   return Number.isNaN(date.getTime()) ? new Date() : date;
 }

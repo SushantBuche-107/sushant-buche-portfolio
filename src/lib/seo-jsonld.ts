@@ -44,9 +44,7 @@ export function createPersonJsonLd(): JsonLd {
 
   if (siteUrl) person.url = siteUrl;
   if (profileImage) {
-    person.image = siteUrl
-      ? getAbsoluteUrl(profileImage, site.domain)
-      : profileImage;
+    person.image = siteUrl ? getAbsoluteUrl(profileImage, site.domain) : profileImage;
   }
   if (sameAs.length) person.sameAs = sameAs;
   if (email) person.email = email;
@@ -72,14 +70,8 @@ export function createProjectJsonLd(project: Project): JsonLd {
   const site = getSiteConfig();
   const siteUrl = getSiteUrlForSeo();
   const cover = getProjectCover(project);
-  const url = siteUrl
-    ? getAbsoluteUrl(`/projects/${project.slug}`, site.domain)
-    : undefined;
-  const image = cover
-    ? siteUrl
-      ? getAbsoluteUrl(cover, site.domain)
-      : cover
-    : undefined;
+  const url = siteUrl ? getAbsoluteUrl(`/projects/${project.slug}`, site.domain) : undefined;
+  const image = cover ? (siteUrl ? getAbsoluteUrl(cover, site.domain) : cover) : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -93,9 +85,7 @@ export function createProjectJsonLd(project: Project): JsonLd {
     keywords: project.technologies.join(", "),
     ...(url ? { url } : {}),
     ...(image ? { image } : {}),
-    ...(project.categories.length
-      ? { about: project.categories.join(", ") }
-      : {}),
+    ...(project.categories.length ? { about: project.categories.join(", ") } : {}),
     ...(project.timeline ? { temporalCoverage: project.timeline } : {}),
   };
 }
@@ -104,13 +94,12 @@ export function createArticleJsonLd(article: Article): JsonLd {
   const site = getSiteConfig();
   const siteUrl = getSiteUrlForSeo();
   const personal = getPersonalProfile();
-  const url = siteUrl
-    ? getAbsoluteUrl(`/blog/${article.slug}`, site.domain)
-    : undefined;
+  const url = siteUrl ? getAbsoluteUrl(`/blog/${article.slug}`, site.domain) : undefined;
 
+  const cover = article.ogImage ?? article.coverImage;
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: article.title,
     description: article.summary,
     datePublished: article.publicationDate,
@@ -119,14 +108,12 @@ export function createArticleJsonLd(article: Article): JsonLd {
       name: personal.name,
     },
     ...(url ? { mainEntityOfPage: url, url } : {}),
-    ...(article.coverImage ? { image: article.coverImage } : {}),
+    ...(cover ? { image: siteUrl ? getAbsoluteUrl(cover, site.domain) : cover } : {}),
     ...(article.tags.length ? { keywords: article.tags.join(", ") } : {}),
   };
 }
 
-export function createBreadcrumbJsonLd(
-  items: { name: string; path: string }[],
-): JsonLd {
+export function createBreadcrumbJsonLd(items: { name: string; path: string }[]): JsonLd {
   const site = getSiteConfig();
   const siteUrl = getSiteUrlForSeo();
 

@@ -17,11 +17,7 @@ export interface SeoProps {
   };
 }
 
-function upsertMeta(
-  attribute: "name" | "property",
-  key: string,
-  content?: string,
-): void {
+function upsertMeta(attribute: "name" | "property", key: string, content?: string): void {
   const selector = `meta[${attribute}="${key}"]`;
   const existing = document.head.querySelector<HTMLMetaElement>(selector);
 
@@ -41,11 +37,7 @@ function upsertMeta(
   document.head.appendChild(element);
 }
 
-function upsertLink(
-  rel: string,
-  href?: string,
-  extra?: Record<string, string>,
-): void {
+function upsertLink(rel: string, href?: string, extra?: Record<string, string>): void {
   const selector = `link[rel="${rel}"]`;
   const existing = document.head.querySelector<HTMLLinkElement>(selector);
 
@@ -64,14 +56,8 @@ function upsertLink(
   if (!existing) document.head.appendChild(element);
 }
 
-function setMetaList(
-  attribute: "name" | "property",
-  key: string,
-  values: string[],
-): void {
-  document
-    .querySelectorAll(`meta[${attribute}="${key}"]`)
-    .forEach((element) => element.remove());
+function setMetaList(attribute: "name" | "property", key: string, values: string[]): void {
+  document.querySelectorAll(`meta[${attribute}="${key}"]`).forEach((element) => element.remove());
 
   for (const value of values) {
     const element = document.createElement("meta");
@@ -96,15 +82,9 @@ export function Seo({
   useEffect(() => {
     const site = getSiteConfig();
     const siteUrl = getSiteUrlForSeo();
-    const pageTitle =
-      !title || title === site.title
-        ? site.title
-        : `${title} | ${site.shortTitle}`;
+    const pageTitle = !title || title === site.title ? site.title : `${title} | ${site.shortTitle}`;
     const pageDescription = description?.trim() || site.defaultDescription;
-    const safeImage =
-      getSafeAssetUrl(image) ||
-      getSafeAssetUrl(site.defaultOgImage) ||
-      undefined;
+    const safeImage = getSafeAssetUrl(image) || getSafeAssetUrl(site.defaultOgImage) || undefined;
     const absoluteImage = safeImage
       ? siteUrl
         ? getAbsoluteUrl(safeImage, site.domain)
@@ -113,12 +93,12 @@ export function Seo({
     const canonical = siteUrl ? getAbsoluteUrl(path, site.domain) : undefined;
 
     document.title = pageTitle;
-    document.documentElement.lang = site.locale.split("-")[0] || "en";
+    document.documentElement.lang = site.locale.split(/[-_]/)[0] || "en";
 
     upsertMeta("name", "description", pageDescription);
     upsertMeta("name", "keywords", site.keywords.join(", "));
     upsertMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
-    upsertMeta("name", "theme-color", site.themeColor);
+
     upsertMeta("property", "og:title", pageTitle);
     upsertMeta("property", "og:description", pageDescription);
     upsertMeta("property", "og:type", type);
@@ -126,7 +106,11 @@ export function Seo({
     upsertMeta("property", "og:locale", site.locale.replace("-", "_"));
     upsertMeta("property", "og:url", canonical);
     upsertMeta("property", "og:image", absoluteImage);
-    upsertMeta("property", "og:image:alt", absoluteImage ? `${site.shortTitle} portfolio preview` : undefined);
+    upsertMeta(
+      "property",
+      "og:image:alt",
+      absoluteImage ? `${site.shortTitle} portfolio preview` : undefined,
+    );
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", pageTitle);
     upsertMeta("name", "twitter:description", pageDescription);
@@ -158,9 +142,7 @@ export function Seo({
     }
 
     return () => {
-      document
-        .querySelector('script[data-seo-structured="true"]')
-        ?.remove();
+      document.querySelector('script[data-seo-structured="true"]')?.remove();
     };
   }, [
     article?.publishedTime,

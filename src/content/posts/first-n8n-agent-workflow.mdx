@@ -1,0 +1,65 @@
+---
+{"slug": "first-n8n-agent-workflow", "title": "AI automation for beginners: build your first agent workflow with n8n and an LLM", "category": "AI Automation", "tags": ["n8n", "llm", "workflows"], "summary": "Build a bounded inbox triage workflow with retries and a human review step.", "coverIdea": "A branching node graph with one approval checkpoint", "coverAlt": "A branching node graph with one approval checkpoint", "publicationDate": "2026-12-05", "popular": false, "published": true}
+---
+## Pick a bounded job
+
+Let's take a folder of incoming support messages and create a review queue. Each item gets a category, a reason, and a suggested reply. A person checks the draft before anything is sent. This is a good starting workflow because it has a predictable input, an observable output, and a cheap manual fallback. The same structure also helps when you later add a narrowly scoped tool lookup.
+
+You can start with a Manual Trigger and mock records. A real webhook is easy to add after the workflow is understandable and fixture tests are in place. Get one plain item from start to finish, one that should be routed to manual triage, and one that fails because the model is down. Then you can see three distinct states in the executions list. If you build with live email first, you spend your debugging time wondering whether a provider, permissions, or the workflow itself failed.
+
+## Make the first workflow visible
+
+| n8n step | Input | Output |
+| --- | --- | --- |
+| Manual Trigger and Edit Fields | Sample message | Stable event ID and text |
+| Filter or IF | Candidate event | Allowed source and required fields |
+| LLM chain and structured output | Narrowed text and allowed categories | Draft decision |
+| Code or IF | Parsed response | Validated category or manual triage |
+| Data store | Validated record | Persisted review item |
+
+An LLM chain is enough for the first version. An agent becomes useful when it has to choose between explicit tools, such as looking up an allowed ticket category or retrieving a short help article. If you add that step, give it read-only tools with constrained inputs. [n8n’s AI documentation](https://docs.n8n.io/advanced-ai/) covers AI workflow building blocks. Use the documentation for the installed version since node options can change.
+
+In the model instruction, list the categories, allowed output fields, and how to express uncertainty. Delimit the message as data. A user may paste a signature that contains automated-looking commands. It should remain part of the item to classify. Limit the amount of message text you pass, and never include the contents of unrelated support tickets.
+
+## Validate the output before branching
+
+```js
+const categories = new Set(["billing", "technical", "general"]);
+return $input.all().map(({ json }) => {
+  const decision = json.output;
+  const valid = categories.has(decision?.category)
+    && typeof decision?.draft === "string"
+    && decision.draft.length <= 2000;
+  return { json: {
+    eventId: json.eventId,
+    route: valid ? "review-draft" : "manual-triage",
+    draft: valid ? decision.draft : null,
+  }};
+});
+```
+
+The Code node example expects the previous node to expose a parsed result as output and preserve the original event ID. Map your actual node output accordingly. Add a fixture where the model produces valid-looking JSON with a category you never configured. The result should follow manual triage. Use a schema or parser to catch malformed results, and use a second business validation step for decisions the schema cannot express.
+
+<TutorialDemo kind="agent" />
+
+## Keep a reviewer in the loop
+
+Store the original message link, model draft, prompt version, category, and reviewer outcome. The reviewer should be able to correct the category and edit the reply without changing the original. If an agent calls a read-only lookup, show its result and identifier so reviewers can trace where the draft got its context. Do not automatically expose internal notes in the customer-facing text.
+
+Give the workflow a status model that survives interruption. For example, record “received,” “waiting for model,” “needs review,” and “complete.” A human may pick up a task on their own schedule. An n8n execution waiting forever for a reply is harder to operate than a persisted review item with a well-defined resume event. For approvals, authenticate the actor and validate the item version before advancing the state.
+
+## Handle failure before adding tools
+
+When the model returns a transient failure, use a bounded retry policy. Keep the incoming event ID stable across attempts and deduplicate at the storage boundary. A repeat delivery should find the original review item. It should never send another reply automatically. Use a provider error route or an error workflow, and write a short, safe summary that helps an operator decide whether to retry or send the item to manual triage.
+
+For a production webhook, authenticate the sending system and validate fields before routing. Configure credentials through n8n rather than placing them in the workflow export or a prompt. Check which execution history is retained because it can contain message bodies. Run a test with distinctive fake sensitive values, then inspect telemetry to see whether those values appear where they shouldn't.
+
+## Compare it with doing the work by hand
+
+Review a small set of mock and appropriately approved real messages with the support owner. Ask how often the first category is usable, what kinds of drafts require a rewrite, and how much review effort remains. Include the rejected and manually routed examples. A pile of attractive replies on easy cases doesn't tell you whether the workflow saves effort across the inbox.
+
+Only after that would I connect a second tool. Choose one that solves a demonstrated failure, give it limited permissions, and capture how it was called. You can afford to keep the rest of the workflow boring. The more obvious the transitions and audit history are, the easier it becomes to trust the small part that uses an LLM.
+
+## Make the demo repeatable
+
+I would export a workflow with three sample messages and a short note about where the reviewer records live. Give each example a name that signals its purpose, such as the uncertain message or the known-category fixture. In a second run, change only one input and check that the intended branch changes. Save the expected status in the fixture so reviewers can run it without knowing what you had in mind. Track which parts of the demo use synthetic data and leave credentials out of the export. An importer should be able to trigger the sample workflow without contacting any external inbox, and then deliberately choose where to connect a provider.

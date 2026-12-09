@@ -5,29 +5,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#0B0F17",
+        background: "rgb(var(--rgb-bg) / <alpha-value>)",
         surface: {
-          DEFAULT: "#111827",
-          raised: "#151D2B",
-          subtle: "#0E1420",
+          DEFAULT: "rgb(var(--rgb-surface) / <alpha-value>)",
+          raised: "rgb(var(--rgb-raised) / <alpha-value>)",
+          subtle: "rgb(var(--rgb-subtle) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "#6366F1",
-          strong: "#818CF8",
-          cyan: "#06B6D4",
+          DEFAULT: "rgb(var(--rgb-accent) / <alpha-value>)",
+          strong: "rgb(var(--rgb-strong) / <alpha-value>)",
+          cyan: "rgb(var(--rgb-link) / <alpha-value>)",
         },
         ink: {
-          DEFAULT: "#F8FAFC",
-          muted: "#A7B0C0",
-          faint: "#7E889B",
+          DEFAULT: "rgb(var(--rgb-ink) / <alpha-value>)",
+          muted: "rgb(var(--rgb-muted) / <alpha-value>)",
+          faint: "rgb(var(--rgb-faint) / <alpha-value>)",
         },
         line: {
-          DEFAULT: "rgba(148, 163, 184, 0.14)",
-          strong: "rgba(148, 163, 184, 0.24)",
+          DEFAULT: "rgb(var(--rgb-line) / <alpha-value>)",
+          strong: "rgb(var(--rgb-line-strong) / <alpha-value>)",
         },
-        success: "#34D399",
-        danger: "#F87171",
-        warning: "#FBBF24",
+        success: "rgb(var(--rgb-success) / <alpha-value>)",
+        danger: "rgb(var(--rgb-danger) / <alpha-value>)",
+        warning: "rgb(var(--rgb-warning) / <alpha-value>)",
       },
       fontFamily: {
         sans: ['"Inter Variable"', "Inter", "system-ui", "sans-serif"],
@@ -63,10 +63,7 @@ const config: Config = {
           "clamp(1.5rem, 3vw, 2rem)",
           { lineHeight: "1.15", letterSpacing: "-0.025em", fontWeight: "600" },
         ],
-        eyebrow: [
-          "0.72rem",
-          { lineHeight: "1rem", letterSpacing: "0.18em", fontWeight: "600" },
-        ],
+        eyebrow: ["0.72rem", { lineHeight: "1rem", letterSpacing: "0.18em", fontWeight: "600" }],
       },
       spacing: {
         18: "4.5rem",
@@ -90,8 +87,7 @@ const config: Config = {
       backgroundImage: {
         "grid-fine":
           "linear-gradient(to right, rgba(148,163,184,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.055) 1px, transparent 1px)",
-        "radial-fade":
-          "radial-gradient(ellipse at center, rgba(99,102,241,0.18), transparent 68%)",
+        "radial-fade": "radial-gradient(ellipse at center, rgba(99,102,241,0.18), transparent 68%)",
       },
       backgroundSize: {
         grid: "56px 56px",

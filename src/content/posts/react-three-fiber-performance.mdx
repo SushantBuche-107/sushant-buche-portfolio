@@ -1,0 +1,60 @@
+---
+{"slug": "react-three-fiber-performance", "title": "Adding 3D to a website without killing performance", "category": "Web Development", "tags": ["three.js", "react three fiber", "performance"], "summary": "Start with a poster, then add a small React Three Fiber scene that respects the device.", "coverIdea": "A clay mascot beside a render-budget checklist", "coverAlt": "A clay mascot beside a render-budget checklist", "publicationDate": "2026-12-02", "popular": true, "published": true}
+---
+## Start with the poster
+
+A portfolio visitor is probably here to see what you build. Put the name, summary and links in HTML, size the visual area before it loads, and add a poster that looks intentional. Try the page with JavaScript slowed down and the canvas disabled. The headline should still lead the page and the links should stay in the same place when the poster eventually gives way to a scene.
+
+I would choose one strong object and a little negative space. It is easier to optimize an illustration with a clear silhouette than a busy composition with numerous small textures. A desktop mascot, for example, can be made from simple geometries and a few reused materials. If you have a detailed character model, decide where the extra detail earns its budget at the actual rendered size.
+
+## Measure two kinds of work
+
+The initial transfer and JavaScript parse affect loading. Draw calls, fill rate, shadows and visual effects affect what happens after the scene starts. Record both. In DevTools, clear caches and compare requests for the poster-only and desktop paths. Then record a trace over pointer movement and scrolling. Watch frame time and long tasks while the canvas is visible, below the viewport and in a background tab.
+
+| Cost | First knob | How to inspect |
+| --- | --- | --- |
+| Network and parse | Split the scene bundle | Network and JavaScript coverage |
+| GPU fill | Cap device pixel ratio | Compare frame time at different DPRs |
+| Draw calls | Use instances for repeated meshes | Inspect renderer counters |
+| Continuous frames | Pause outside the view | Compare traces when hidden |
+| Model transfer | Compress and budget assets | Measure downloaded model plus decoder |
+
+Use the same browser conditions across runs. A local workstation on a warm cache answers a different question from an initial load on a constrained device. Write down which machine and throttling settings you used before comparing test reports. This also helps when someone questions a good desktop score that doesn't reflect mobile.
+
+## Defer the whole scene
+
+```tsx
+const Scene = lazy(() => import("./HeroScene"));
+
+function HeroArt({ canRender }: { canRender: boolean }) {
+  return canRender
+    ? <Suspense fallback={<Poster />}><Scene /></Suspense>
+    : <Poster />;
+}
+```
+
+The parent should decide before it imports the scene. Check reduced motion, coarse pointer and viewport size, plus conservative device hints when available. Treat those hints as fallible. Provide the same 2D content through an error boundary if the renderer cannot initialize. Inside the scene, combine intersection and document visibility to stop the frame loop when the user can't see it. For a mostly static scene, on-demand frames can further reduce ongoing work.
+
+<TutorialDemo kind="three" />
+
+## Make depth inexpensive
+
+Make pointer input move the camera gently instead of changing layout or updating React state for every frame. Store transient animation values with refs and damp the camera transform inside the scene. Bake ambient shading into texture or colors where you can, and use a simple floor and good lighting before adding live shadows. If you have many repeated details, put them into a shared mesh/material and use instances with different positions and colors.
+
+A model can be compressed without solving frame cost. Draco reduces geometry transfer but adds decoding, and big textures can still dominate bandwidth and GPU memory. If you use a GLB, plan a per-model cap, test on a cold cache, and make sure the decoder can load under the site's content security policy. I would begin with procedural geometry for a mascot and move to an exported mesh only when the shape requires it.
+
+## Check the long-running experience
+
+Cap DPR and test the full canvas at desktop width. Screen pixels grow on two axes, so a change from DPR one to two can give the renderer roughly four times as many pixel locations to shade at the same CSS size. That's a consequence of the dimensions, not a promised frame-rate change. Reduce post-processing before spending time on complex React optimizations if the measurements point at fill rate.
+
+The [React Three Fiber performance guide](https://r3f.docs.pmnd.rs/advanced/scaling-performance) describes on-demand rendering and reuse patterns. Compare them with what your scene actually animates. A continuous float effect needs a different frame policy from a product preview driven entirely by inputs. If rotation is part of the interface, keep an equivalent accessible control or make the scene decorative and let the HTML serve the task.
+
+## Budget the release
+
+Check the page at 360px, at a tablet size, and at desktop. Look for layout shifts when assets load, label and keyboard access for any controls, and text readability in both themes. Try disabling WebGL and verify the form and routes still work. Change tabs while a scene is visible and check that drawing pauses. Re-enable reduced motion while the page is open and ensure the experience settles on the fallback.
+
+I would report Lighthouse scores with the exact URL, run mode, and settings, and keep targets separate from measured results. A transient score isn't a substitute for a working fallback or steady scroll. The nice outcome is a site that still looks complete when the canvas stays off, and rewards a capable desktop with a little more depth.
+
+## Decide when to replace the poster
+
+A lazy module can be ready before the first good canvas frame. If that gap is visually distracting, keep the poster beneath the canvas until the scene has painted, and expose the fallback again if initialization fails. Make both share the same box and aspect ratio. Test at the page zoom where the poster is near a breakpoint, and make sure switching to a fine pointer doesn't move the headline. For a decorative canvas, keep it out of the tab order and let the descriptive text on the surrounding figure carry its meaning. Physically rich visuals are easiest to enjoy when they stay in their lane on the page.

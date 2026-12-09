@@ -16,10 +16,7 @@ import {
 } from "@/lib/portfolio";
 import { getSafeAssetUrl } from "@/lib/url";
 import { Seo } from "@/lib/seo";
-import {
-  createBreadcrumbJsonLd,
-  createProjectJsonLd,
-} from "@/lib/seo-jsonld";
+import { createBreadcrumbJsonLd, createProjectJsonLd } from "@/lib/seo-jsonld";
 import type { Project } from "@/types/portfolio";
 
 interface CaseStudySection {
@@ -28,9 +25,21 @@ interface CaseStudySection {
   content: ReactNode;
 }
 
-function Bullets({ items, label }: { items?: string[]; label?: string }): React.ReactElement | null {
+function Bullets({
+  items,
+  label,
+}: {
+  items?: string[];
+  label?: string;
+}): React.ReactElement | null {
   if (!items?.length) return null;
-  return <ul aria-label={label}>{items.map((item) => <li key={item}>{item}</li>)}</ul>;
+  return (
+    <ul aria-label={label}>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
 }
 
 function buildSections(project: Project): CaseStudySection[] {
@@ -103,7 +112,9 @@ function buildSections(project: Project): CaseStudySection[] {
             <figure className="not-prose my-6 overflow-hidden rounded-2xl border border-line bg-surface-subtle">
               <img
                 src={architectureImage}
-                alt={project.architectureImageAlt?.trim() || `${project.title} architecture diagram`}
+                alt={
+                  project.architectureImageAlt?.trim() || `${project.title} architecture diagram`
+                }
                 width={1200}
                 height={700}
                 loading="lazy"
@@ -111,8 +122,8 @@ function buildSections(project: Project): CaseStudySection[] {
                 className="h-auto w-full"
               />
               <figcaption className="border-t border-line px-4 py-3 text-[0.68rem] leading-relaxed text-ink-faint">
-                High-level architecture illustration. Employer-confidential systems and
-                customer data are not depicted.
+                High-level architecture illustration. Employer-confidential systems and customer
+                data are not depicted.
               </figcaption>
             </figure>
           ) : null}
@@ -169,9 +180,7 @@ function buildSections(project: Project): CaseStudySection[] {
                 Decision {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-2 text-base font-semibold text-ink">{decision.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                {decision.detail}
-              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{decision.detail}</p>
             </div>
           ))}
         </div>
@@ -226,8 +235,8 @@ function buildSections(project: Project): CaseStudySection[] {
       content: (
         <>
           <p>
-            Every implementation choice gives something up. These are the trade-offs I
-            accepted deliberately.
+            Every implementation choice gives something up. These are the trade-offs I accepted
+            deliberately.
           </p>
           <Bullets items={project.tradeoffs} label="Trade-offs" />
         </>
@@ -263,9 +272,7 @@ function buildSections(project: Project): CaseStudySection[] {
                 </code>
               </pre>
               {snippet.caption ? (
-                <p className="mt-2 text-xs leading-relaxed text-ink-faint">
-                  {snippet.caption}
-                </p>
+                <p className="mt-2 text-xs leading-relaxed text-ink-faint">{snippet.caption}</p>
               ) : null}
             </figure>
           ))}
@@ -281,8 +288,8 @@ function buildSections(project: Project): CaseStudySection[] {
       content: (
         <>
           <p>
-            These are verified outcomes for this project. No production user metrics or
-            business results are claimed where none exist.
+            These are verified outcomes for this project. No production user metrics or business
+            results are claimed where none exist.
           </p>
           <Bullets items={project.results} label="Project outcomes" />
         </>
@@ -427,15 +434,10 @@ export default function ProjectDetailPage(): React.ReactElement {
                   className="scroll-mt-28 border-t border-line pt-8 first:border-t-0 first:pt-0"
                   aria-labelledby={`${section.id}-heading`}
                 >
-                  <h2
-                    id={`${section.id}-heading`}
-                    className="text-display-sm"
-                  >
+                  <h2 id={`${section.id}-heading`} className="text-display-sm">
                     {section.title}
                   </h2>
-                  <div className="prose-article mt-4 text-sm sm:text-base">
-                    {section.content}
-                  </div>
+                  <div className="prose-article mt-4 text-sm sm:text-base">{section.content}</div>
                 </section>
               ))}
             </div>
@@ -464,7 +466,7 @@ export default function ProjectDetailPage(): React.ReactElement {
                   </h2>
                   <Link
                     to="/projects"
-                    className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan hover:text-cyan-200"
+                    className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan hover:text-accent-cyan"
                   >
                     View all
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -513,9 +515,7 @@ export default function ProjectDetailPage(): React.ReactElement {
                 </div>
                 <div>
                   <dt className="text-ink-faint">Categories</dt>
-                  <dd className="mt-0.5 text-ink-muted">
-                    {project.categories.join(", ")}
-                  </dd>
+                  <dd className="mt-0.5 text-ink-muted">{project.categories.join(", ")}</dd>
                 </div>
               </dl>
               <h3 className="mt-4 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-faint">
@@ -531,9 +531,8 @@ export default function ProjectDetailPage(): React.ReactElement {
             </div>
 
             <p className="mt-5 text-[0.68rem] leading-relaxed text-ink-faint">
-              This case study describes general engineering decisions. It does not
-              include employer-confidential code, customer data, or internal
-              architecture.
+              This case study describes general engineering decisions. It does not include
+              employer-confidential code, customer data, or internal architecture.
             </p>
           </aside>
         </div>

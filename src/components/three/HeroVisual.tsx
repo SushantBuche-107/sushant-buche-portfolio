@@ -1,108 +1,82 @@
 import { lazy, Suspense, useState } from "react";
-import { SceneFallback } from "@/components/three/SceneFallback";
 import { SceneErrorBoundary } from "@/components/three/SceneErrorBoundary";
-import { Button } from "@/components/ui/button";
 import { useDeferredMount } from "@/hooks/useDeferredMount";
 import { useIntersection } from "@/hooks/useIntersection";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useWebGLSupport } from "@/hooks/useWebGLSupport";
+import { useSpatialExperience } from "@/hooks/useSpatialExperience";
+import { useTheme } from "@/lib/preferences";
 
 const HeroScene = lazy(() => import("@/components/three/HeroScene"));
 
-const SCENE_LABEL =
-  "Interactive 3D visualization of an interconnected software system with a central technology core, orbital rings, and connected nodes.";
-
 export function HeroVisual(): React.ReactElement {
-  const webglSupported = useWebGLSupport();
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const isMobile = useMediaQuery("(max-width: 767px)");
-  const isTablet = useMediaQuery("(max-width: 1023px)");
-  const deferred = useDeferredMount(200);
-  const { ref, inView } = useIntersection<HTMLDivElement>("220px");
-  const [optedIn, setOptedIn] = useState(false);
-
-  const showScene =
-    webglSupported && deferred && (!prefersReducedMotion || optedIn);
+  const capable = useSpatialExperience();
+  const deferred = useDeferredMount(400);
+  const [painted, setPainted] = useState(false);
+  const dark = useTheme() === "dark";
+  const { ref, inView } = useIntersection<HTMLDivElement>("0px");
+  const showScene = capable && deferred;
+  const fallback = (
+    <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_center,transparent_40%,rgb(var(--rgb-bg)/.35))]">
+      <span
+        className="absolute left-[13%] top-[18%] rotate-[-12deg] rounded-2xl bg-surface p-4 font-mono text-xl text-accent-cyan shadow-lg"
+        aria-hidden="true"
+      >
+        &lt;/&gt;
+      </span>
+      <span
+        className="absolute bottom-[17%] right-[13%] rotate-12 rounded-full bg-surface px-5 py-3 text-2xl text-accent shadow-lg"
+        aria-hidden="true"
+      >
+        ₹
+      </span>
+      <span
+        className="absolute bottom-[15%] left-[14%] rounded-xl bg-surface px-3 py-2 text-xl shadow-lg"
+        aria-hidden="true"
+      >
+        🌾
+      </span>
+      <span
+        className="absolute right-[9%] top-[39%] rounded-xl bg-surface px-3 py-2 text-xl text-accent-cyan shadow-lg"
+        aria-hidden="true"
+      >
+        ✓
+      </span>
+      <img
+        src="/profile/sushant-buche.webp"
+        alt=""
+        width="720"
+        height="720"
+        className="aspect-square w-[47%] rounded-[38%] border-8 border-surface object-cover shadow-xl"
+      />
+      <span className="absolute right-[14%] top-[16%] text-3xl" aria-hidden="true">
+        {dark ? "☾" : "☀"}
+      </span>
+    </div>
+  );
 
   return (
-    <figure className="hero-fade-up relative mx-auto w-full max-w-[26rem] sm:max-w-[30rem] lg:max-w-[34rem] xl:max-w-[36rem]" ref={ref} style={{ animationDelay: "520ms" }}>
+    <figure>
       <div
+        ref={ref}
+        className="hero-stage relative aspect-square w-full"
         role="img"
-        aria-label={SCENE_LABEL}
-        className="relative aspect-square w-full"
+        aria-label="Sushant’s workspace, with symbols for code, agriculture, finance, and insurance"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-12 rounded-full bg-accent/10 blur-[90px] motion-safe:animate-[pulse_16s_ease-in-out_infinite]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.12),transparent_60%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 grid-backdrop rounded-full opacity-40"
-        />
-        <div className="relative h-full w-full">
-          {showScene ? (
-            <SceneErrorBoundary fallback={<SceneFallback />}>
-              <Suspense fallback={<SceneFallback loading />}>
-                <HeroScene isMobile={isMobile} active={inView} />
+        {fallback}
+        {showScene && (
+          <div
+            className={`absolute inset-0 ${painted ? "bg-[rgb(var(--rgb-subtle))]" : "opacity-0"}`}
+            data-scene-painted={painted}
+          >
+            <SceneErrorBoundary fallback={fallback}>
+              <Suspense fallback={null}>
+                <HeroScene dark={dark} active={inView} onReady={() => setPainted(true)} />
               </Suspense>
             </SceneErrorBoundary>
-          ) : (
-            <SceneFallback />
-          )}
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden lg:block"
-        >
-          <span className="absolute left-[-4%] top-[16%] flex items-center gap-2 rounded-full border border-line bg-background/70 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink-muted backdrop-blur transition hover:border-line-strong">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan shadow-[0_0_0_6px_rgba(6,182,212,0.14)]" />
-            API contracts
-          </span>
-          <span className="absolute right-[-6%] top-[36%] flex items-center gap-2 rounded-full border border-line bg-background/70 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink-muted backdrop-blur transition hover:border-line-strong">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_0_6px_rgba(99,102,241,0.14)]" />
-            Event flow
-          </span>
-          <span className="absolute bottom-[14%] left-[6%] flex items-center gap-2 rounded-full border border-line bg-background/70 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink-muted backdrop-blur transition hover:border-line-strong">
-            <span className="h-1.5 w-1.5 rounded-full bg-success shadow-[0_0_0_6px_rgba(52,211,153,0.14)]" />
-            Data layer
-          </span>
-          {!isTablet ? (
-            <span className="absolute right-[2%] bottom-[10%] flex items-center gap-2 rounded-full border border-line bg-background/60 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-ink-faint backdrop-blur">
-              Interactive
-            </span>
-          ) : null}
-        </div>
+          </div>
+        )}
       </div>
-
-      <figcaption className="mt-2 flex min-h-10 flex-col items-center gap-2 text-center text-[0.7rem] text-ink-faint">
-        {!webglSupported ? (
-          <span>Static visual preview. WebGL is not available on this device.</span>
-        ) : null}
-        {webglSupported && prefersReducedMotion && !optedIn ? (
-          <>
-            <span>Reduced motion is enabled, so the scene is paused.</span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setOptedIn(true)}
-              className="text-[0.7rem]"
-            >
-              Load interactive 3D
-            </Button>
-          </>
-        ) : null}
-        {showScene ? (
-          <span className="sr-only">
-            The interactive 3D scene responds gently to pointer movement.
-          </span>
-        ) : null}
+      <figcaption className="mt-3 text-center text-sm text-ink-faint">
+        My little corner of the web.
       </figcaption>
     </figure>
   );

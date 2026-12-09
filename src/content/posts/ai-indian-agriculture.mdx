@@ -1,0 +1,65 @@
+---
+{"slug": "ai-indian-agriculture", "title": "How AI is changing Indian agriculture: from satellite images to farmer WhatsApp bots", "category": "AgriTech", "tags": ["agriculture", "geospatial", "advisory"], "summary": "Follow one advisory from a satellite observation to a message a grower can use.", "coverIdea": "Patchwork fields beneath a satellite beside a Marathi chat bubble", "coverAlt": "Patchwork fields beneath a satellite beside a Marathi chat bubble", "publicationDate": "2026-12-09", "popular": true, "published": true}
+---
+## Start with the decision
+
+Say a cotton grower near Nagpur asks, “A patch of my field looks different. Should I visit it today?” That tiny question is a better product brief than “build an agricultural AI.” It identifies a person, a decision, the time available, and the action a bad answer could trigger. A visit might be low-risk. Applying a treatment based on an uncertain photo is a much higher-stakes decision.
+
+I'd first shadow the workflow with permission. Who already helps the grower? What does a useful message look like on a shared phone? Is there a preferred language, a local term for a symptom, or a period when the user cannot respond? A chat interface might fit; in a different setting, a call or a visit from an extension worker may be the right path. Build the data path so that it can support multiple channels without duplicating advisory rules.
+
+## What the satellite actually tells you
+
+India's Digital Agriculture Mission describes a Krishi Decision Support System that brings together geospatial and other agricultural data. Read the [Press Information Bureau overview](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2050900&lang=1&reg=3) for the program's scope. Treat it as infrastructure context. A portfolio prototype should define its own dataset access and expected use before promising it can retrieve any particular field.
+
+For a prototype, choose two dates and compare comparable observations inside a single field boundary. Keep collection time, sensor, cloud mask, and the fraction of the field you can actually see. A sudden change along one row might be crop stress, a boundary error, or a shadow. Keep the output phrased as an observation: “This corner appears different from the rest of the field; source images collected on these dates.” Linking an observation to a named diagnosis takes additional field evidence.
+
+## A path from imagery to chat
+
+| Stage | Stored output | When to pause |
+| --- | --- | --- |
+| Map the field | Boundary version and consent | Boundary is ambiguous |
+| Compare observations | Dated anomaly and coverage | Cloud mask leaves little usable area |
+| Check local weather | Timestamped forecast or station record | Fetch is stale or source disagrees |
+| Build the message | Localized suggestion and source links | Proposed action requires expert review |
+| Follow up | Delivery receipt, reply, correction | Consent is withdrawn |
+
+Keep raw evidence apart from any generated explanation. A person should be able to correct the boundary or explain that the apparently stressed patch was recently harvested. Record that correction in a durable store and rebuild the advisory using the updated inputs. The original alert remains available to authorized reviewers with a clear superseded status.
+
+I would prototype the message with a handful of deterministic templates first. A language model can help with wording and translation after the key facts have been assembled, but it should receive the facts it may mention and the decisions already made by the rules or reviewer.
+
+## Turn uncertainty into a useful reply
+
+```ts
+function routeAdvisory(input: {
+  consent: boolean;
+  forecastFresh: boolean;
+  imageClear: boolean;
+  treatmentRequested: boolean;
+}) {
+  if (!input.consent) return "stop";
+  if (input.treatmentRequested) return "agronomist-review";
+  if (!input.imageClear) return "request-photo";
+  if (!input.forecastFresh) return "refresh-source";
+  return "draft-observation";
+}
+```
+
+The order encodes a product decision. Consent applies even when every other input is excellent. A treatment request needs its own review path even if a satellite tile and a weather forecast happen to agree. This is also a compact table-driven test: for each reason, turn that flag on while the other flags describe a typical healthy path, then add mixed cases to exercise priority. For ingestion, run the same notification event twice with a stable key and check for one delivery attempt in the outbox. If the external messaging provider times out after accepting the send, reconcile its delivery ID before firing another message.
+
+<TutorialDemo kind="advisory" />
+
+## Design for the field
+
+Send the smallest helpful payload first. A text message with the date and landmark can be useful even when a phone cannot load a map. A link can offer the map and source details when bandwidth allows. Have a speaker of the target language review crop names and uncertainty phrases, then trial them with the intended audience. If a reader hears “apply now” when the team wrote “consider inspecting,” rewrite the template.
+
+Pin each outgoing message to the language and workflow version that created it. That makes a confusing message investigable. Avoid making the farmer repeat information from an earlier message, but collect only what actually advances the case. A coarse region and crop stage may be enough for a generic advisory; identifiable field boundaries and photos deserve tighter access and deletion rules.
+
+## Pilot with a feedback loop
+
+Start with a region, a crop and a decision type. Separate evaluation records by field and time so that observations of one field visit do not leak between development and evaluation. For each advisory, ask whether its source was fresh, its suggestion was understandable, and the recommended follow-up happened. Capture cases where it stayed silent and a field visit still found a problem. Otherwise your dashboard will tell you only about the situations your software noticed.
+
+Bring those examples to the agronomist and update the rules in small changes. I would compare the value of field visits prompted by the system with a baseline such as a scheduled visit or an existing call-based process. Use the same set of comparable conditions and define the denominator before reporting an improvement. After a pilot, a shared vocabulary for “unknown,” “data too old,” and “review required” can be as valuable as a better model.
+
+## Handle the quiet cases
+
+A missing report can mean there is no issue, or it can mean the connection failed. Make the operator screen show the last data we saw and why it skipped a field. For a field crossing two forecast grids, ask which grid best describes the site and store a rule for the choice. Draw that rule on the map so a reviewer can see why adjacent fields received different messages. I would also give users a simple way to ask for help without waiting for an automated alert. That turns an occasional advisory into a small service people can actually work with.

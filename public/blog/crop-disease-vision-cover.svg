@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <title>Photo → Quality gate → Triage</title>
+    <rect width="1200" height="630" fill="#163e36"/>
+    <circle cx="1115" cy="42" r="250" fill="none" stroke="#9fe1b7" stroke-width="1" opacity=".55"/>
+    <circle cx="1115" cy="42" r="305" fill="none" stroke="#9fe1b7" stroke-width="1" opacity=".35"/>
+    <text x="85" y="100" fill="#9fe1b7" font-family="monospace" font-weight="700" font-size="29">AgriTech · FIELD NOTES</text>
+    <g fill="#d2f1d1" font-family="sans-serif" font-size="49" font-weight="700">
+      <text x="85" y="187">Building a crop-disease detector with a</text><text x="85" y="248">vision model: a practical walkthrough</text></g>
+    <g font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle">
+    <path d="M336 465H491 M709 465H864" stroke="#9fe1b7" stroke-width="6" stroke-dasharray="8 9"/>
+    <rect x="118" y="405" width="218" height="120" rx="24" fill="#9fe1b7"/><text x="227" y="475" fill="#163e36">Photo</text><rect x="492" y="405" width="218" height="120" rx="24" fill="#9fe1b7"/><text x="601" y="475" fill="#163e36">Quality gate</text><rect x="866" y="405" width="218" height="120" rx="24" fill="#9fe1b7"/><text x="975" y="475" fill="#163e36">Triage</text></g>
+    <text x="85" y="588" fill="#d2f1d1" font-family="monospace" font-size="25">Sushant Buche</text>
+  </svg>

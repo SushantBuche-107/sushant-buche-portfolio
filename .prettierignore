@@ -1,0 +1,14 @@
+coverage
+dist
+node_modules
+package-lock.json
+playwright-report
+test-results
+public/blog
+public/rss.xml
+public/sitemap.xml
+src/content/post-index.json
+src/content/posts
+src/data/portfolioData.json
+public/draco
+src/content/archive

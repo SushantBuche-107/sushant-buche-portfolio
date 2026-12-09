@@ -1,21 +1,23 @@
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 
-function detectWebGL(): boolean {
-  if (typeof document === "undefined") return false;
+let supported: boolean | undefined;
+const subscribe = (): (() => void) => () => undefined;
 
-  try {
-    const canvas = document.createElement("canvas");
-    const context =
-      canvas.getContext("webgl2") ||
-      canvas.getContext("webgl") ||
-      canvas.getContext("experimental-webgl");
-    return Boolean(context);
-  } catch {
-    return false;
-  }
-}
-
-export function useWebGLSupport(): boolean {
-  const [supported] = useState(detectWebGL);
-  return supported;
+export function useWebGLSupport(enabled = true): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      if (!enabled) return false;
+      if (supported !== undefined) return supported;
+      try {
+        const context = document.createElement("canvas").getContext("webgl2");
+        supported = Boolean(context);
+        context?.getExtension("WEBGL_lose_context")?.loseContext();
+      } catch {
+        supported = false;
+      }
+      return supported;
+    },
+    () => false,
+  );
 }

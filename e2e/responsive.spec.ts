@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const routes = [
-  { path: "/", heading: /building reliable software/i },
+  { path: "/", heading: /i build software for messy/i },
   { path: "/about", heading: /engineering software that holds up in production/i },
   { path: "/skills", heading: /skills organized by the work they support/i },
   { path: "/projects", heading: /case studies with the decisions left in/i },
@@ -15,9 +15,9 @@ const routes = [
   },
   {
     path: "/resume",
-    heading: /sushant buche.*software developer level 2/i,
+    heading: /sushant buche.*software developer/i,
   },
-  { path: "/blog", heading: /technical notes from building and maintaining software/i },
+  { path: "/blog", heading: /field notes from building software/i },
   {
     path: "/blog/yaml-defined-ai-workflows-agentflow",
     heading: /yaml-defined ai workflows/i,
@@ -72,10 +72,7 @@ async function loadLazyImages(page: Page): Promise<void> {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
-async function expectNoHorizontalOverflow(
-  page: Page,
-  label: string,
-): Promise<void> {
+async function expectNoHorizontalOverflow(page: Page, label: string): Promise<void> {
   const metrics = await page.evaluate(() => {
     const root = document.documentElement;
     return {
@@ -93,7 +90,7 @@ async function expectNoHorizontalOverflow(
 
 async function isCompactViewport(page: Page): Promise<boolean> {
   const viewport = page.viewportSize();
-  return Boolean(viewport && viewport.width < 1024);
+  return Boolean(viewport && viewport.width < 1280);
 }
 
 test.describe("cross-browser responsive experience", () => {
@@ -124,9 +121,7 @@ test.describe("cross-browser responsive experience", () => {
         expect(headingBox, `${route.path} heading has no layout box`).not.toBeNull();
         if (headingBox && viewport) {
           expect(headingBox.x).toBeGreaterThanOrEqual(-1);
-          expect(headingBox.x + headingBox.width).toBeLessThanOrEqual(
-            viewport.width + 1,
-          );
+          expect(headingBox.x + headingBox.width).toBeLessThanOrEqual(viewport.width + 1);
           expect(headingBox.height).toBeGreaterThan(20);
         }
 
@@ -152,19 +147,16 @@ test.describe("cross-browser responsive experience", () => {
             }),
         );
 
-        expect(
-          brokenImages,
-          `${testInfo.project.name} ${route.path} has unloaded images`,
-        ).toEqual([]);
+        expect(brokenImages, `${testInfo.project.name} ${route.path} has unloaded images`).toEqual(
+          [],
+        );
       });
     }
 
     expect(errors, `${testInfo.project.name} emitted runtime errors`).toEqual([]);
   });
 
-  test("compact navigation opens, traps focus, closes, and navigates", async ({
-    page,
-  }) => {
+  test("compact navigation opens, traps focus, closes, and navigates", async ({ page }) => {
     test.skip(!(await isCompactViewport(page)), "Desktop navigation is used here.");
 
     await page.goto("/");
@@ -174,12 +166,8 @@ test.describe("cross-browser responsive experience", () => {
 
     const dialog = page.getByRole("dialog", { name: /site navigation/i });
     await expect(dialog).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: /close navigation/i }),
-    ).toBeFocused();
-    await expect
-      .poll(() => page.evaluate(() => document.body.style.overflow))
-      .toBe("hidden");
+    await expect(page.getByRole("button", { name: /close navigation/i })).toBeFocused();
+    await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("hidden");
 
     await page.keyboard.press("Shift+Tab");
     expect(
@@ -192,9 +180,7 @@ test.describe("cross-browser responsive experience", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
-    await expect
-      .poll(() => page.evaluate(() => document.body.style.overflow))
-      .toBe("");
+    await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("");
 
     await trigger.click();
     await dialog.getByRole("link", { name: "Projects" }).click();
@@ -217,20 +203,19 @@ test.describe("cross-browser responsive experience", () => {
     );
   });
 
-  test("project filters and skill search work without layout breakage", async ({
-    page,
-  }) => {
+  test("project filters and skill search work without layout breakage", async ({ page }) => {
     await page.goto("/projects");
     const projectSearch = page.getByRole("searchbox", {
       name: /search projects/i,
     });
     await expect(projectSearch).toBeVisible();
     await projectSearch.fill("zzzz-not-a-real-project");
-    await expect(
-      page.getByText(/no projects match those filters/i),
-    ).toBeVisible();
-    await page.getByRole("button", { name: /clear filters/i }).first().click();
-    await expect(page.getByText(/9 of 9 projects/i)).toBeVisible();
+    await expect(page.getByText(/no projects match those filters/i)).toBeVisible();
+    await page
+      .getByRole("button", { name: /clear filters/i })
+      .first()
+      .click();
+    await expect(page.getByText(/16 of 16 projects/i)).toBeVisible();
     await expectNoHorizontalOverflow(page, "projects after filtering");
 
     await page.goto("/skills");
@@ -245,23 +230,16 @@ test.describe("cross-browser responsive experience", () => {
     await expectNoHorizontalOverflow(page, "skills after filtering");
   });
 
-  test("contact form exposes labelled fields and a working email path", async ({
-    page,
-  }) => {
+  test("contact form exposes labelled fields and a working email path", async ({ page }) => {
     await page.goto("/contact");
     await expect(page.locator("form")).toBeVisible();
-    await expect(
-      page.getByRole("textbox", { name: /^name/i }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("textbox", { name: /^email/i }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("textbox", { name: /^message/i }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /107sushant@gmail.com/i }),
-    ).toHaveAttribute("href", "mailto:107sushant@gmail.com");
+    await expect(page.getByRole("textbox", { name: /^name/i })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: /^email/i })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: /^message/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /107sushant@gmail.com/i })).toHaveAttribute(
+      "href",
+      "mailto:107sushant@gmail.com",
+    );
     await expectNoHorizontalOverflow(page, "contact form");
   });
 });

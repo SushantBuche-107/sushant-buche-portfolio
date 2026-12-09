@@ -18,12 +18,10 @@ describe("application routes", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: /building reliable software/i,
+        name: /i build software for messy/i,
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /explore my work/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /explore my work/i })).toBeInTheDocument();
   });
 
   it("renders a lazy-loaded about page", async () => {
@@ -46,9 +44,7 @@ describe("application routes", () => {
         name: /developer portfolio platform/i,
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { level: 2, name: /^architecture$/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /^architecture$/i })).toBeInTheDocument();
     expect(
       screen.getByAltText(/architecture diagram showing the react application/i),
     ).toBeInTheDocument();

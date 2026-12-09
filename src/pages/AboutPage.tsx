@@ -14,10 +14,7 @@ import {
   getVisibleMetrics,
 } from "@/lib/portfolio";
 import { Seo } from "@/lib/seo";
-import {
-  createBreadcrumbJsonLd,
-  createPersonJsonLd,
-} from "@/lib/seo-jsonld";
+import { createBreadcrumbJsonLd, createPersonJsonLd } from "@/lib/seo-jsonld";
 
 export default function AboutPage(): React.ReactElement {
   const about = getAboutContent();
@@ -126,14 +123,12 @@ export default function AboutPage(): React.ReactElement {
                     key={step.title}
                     className="flex gap-4 rounded-2xl border border-line bg-white/[0.02] p-4 sm:p-5"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-mono text-[0.65rem] text-indigo-200">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-mono text-[0.65rem] text-accent-strong">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
                       <h3 className="text-sm font-semibold text-ink">{step.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                        {step.detail}
-                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-ink-muted">{step.detail}</p>
                     </div>
                   </li>
                 ))}
@@ -153,9 +148,7 @@ export default function AboutPage(): React.ReactElement {
                     <h3 className="font-display text-base font-semibold text-ink">
                       {domain.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      {domain.detail}
-                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{domain.detail}</p>
                   </Card>
                 ))}
               </div>
@@ -187,9 +180,7 @@ export default function AboutPage(): React.ReactElement {
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-line-strong bg-white/[0.04] text-accent-cyan">
                     <BookOpen className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-3 text-sm font-semibold text-ink">
-                    Currently learning
-                  </h3>
+                  <h3 className="mt-3 text-sm font-semibold text-ink">Currently learning</h3>
                   <ul className="mt-3 space-y-2 text-sm text-ink-muted">
                     {about.learning.map((item) => (
                       <li key={item} className="flex gap-2">
@@ -216,9 +207,7 @@ export default function AboutPage(): React.ReactElement {
                   className="aspect-square w-full bg-surface object-cover"
                 />
                 <div className="border-t border-line p-4">
-                  <p className="font-display text-sm font-semibold text-ink">
-                    {personal.name}
-                  </p>
+                  <p className="font-display text-sm font-semibold text-ink">{personal.name}</p>
                   <p className="mt-0.5 text-xs text-ink-muted">{personal.title}</p>
                 </div>
               </Card>
@@ -253,9 +242,9 @@ export default function AboutPage(): React.ReactElement {
                 Working style
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                I prefer clear contracts, small verified increments, and production
-                feedback over assumptions. Documentation and observability are part of
-                the work, not an afterthought.
+                I prefer clear contracts, small verified increments, and production feedback over
+                assumptions. Documentation and observability are part of the work, not an
+                afterthought.
               </p>
             </Card>
 
@@ -264,8 +253,8 @@ export default function AboutPage(): React.ReactElement {
                 Experience note
               </h2>
               <p className="mt-3 text-xs leading-relaxed text-ink-faint">
-                Employer-specific details are kept private. Public experience is
-                published only when it has been verified and is appropriate to share.
+                Employer-specific details are kept private. Public experience is published only when
+                it has been verified and is appropriate to share.
               </p>
             </Card>
           </aside>

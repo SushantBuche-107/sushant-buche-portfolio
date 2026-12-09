@@ -2,20 +2,13 @@ import { ArrowRight, Code2, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge, TechBadge } from "@/components/ui/badge";
 import { GithubIcon } from "@/components/ui/brand-icons";
-import {
-  getProjectCover,
-  getProjectLink,
-  getProjectPath,
-} from "@/lib/portfolio";
+import { getProjectCover, getProjectLink, getProjectPath } from "@/lib/portfolio";
 import type { Project } from "@/types/portfolio";
 
 function ProjectPlaceholder({ project }: { project: Project }): React.ReactElement {
   return (
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(99,102,241,0.22),transparent_55%),radial-gradient(circle_at_75%_80%,rgba(6,182,212,0.14),transparent_55%)]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 grid-backdrop opacity-70"
-      />
+      <div aria-hidden="true" className="absolute inset-0 grid-backdrop opacity-70" />
       <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl border border-accent/30 bg-background/70 shadow-[0_0_40px_-16px_rgba(99,102,241,0.9)]">
         <Code2 className="h-8 w-8 text-accent-cyan" aria-hidden="true" />
       </div>
@@ -34,7 +27,23 @@ export function ProjectCard({ project }: { project: Project }): React.ReactEleme
   const extraTechnologyCount = project.technologies.length - visibleTechnologies.length;
 
   return (
-    <article className="surface-card interactive-card group flex h-full flex-col overflow-hidden rounded-2xl">
+    <article
+      className="surface-card interactive-card tilt-card group flex h-full flex-col overflow-hidden rounded-2xl"
+      onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
+        if (
+          pointerType !== "mouse" ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        const box = currentTarget.getBoundingClientRect();
+        const x = (clientX - box.left) / box.width - 0.5;
+        const y = (clientY - box.top) / box.height - 0.5;
+        currentTarget.style.setProperty("--tilt-x", `${-y * 8}deg`);
+        currentTarget.style.setProperty("--tilt-y", `${x * 8}deg`);
+        currentTarget.style.setProperty("--media-x", `${-x * 10}px`);
+        currentTarget.style.setProperty("--media-y", `${-y * 10}px`);
+      }}
+    >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
         {cover ? (
           <img
@@ -44,11 +53,16 @@ export function ProjectCard({ project }: { project: Project }): React.ReactEleme
             height={400}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="tilt-media h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
         ) : (
           <ProjectPlaceholder project={project} />
         )}
+        {project.role === "Portfolio concept" ? (
+          <div className="absolute left-3 top-3">
+            <Badge variant="outline">Design concept</Badge>
+          </div>
+        ) : null}
         {project.featured ? (
           <div className="absolute left-3 top-3">
             <Badge variant="accent">Featured</Badge>
@@ -68,7 +82,7 @@ export function ProjectCard({ project }: { project: Project }): React.ReactEleme
         <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-ink">
           <Link
             to={getProjectPath(project.slug)}
-            className="rounded-sm transition-colors hover:text-indigo-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="rounded-sm transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {project.title}
           </Link>
@@ -94,7 +108,7 @@ export function ProjectCard({ project }: { project: Project }): React.ReactEleme
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
           <Link
             to={getProjectPath(project.slug)}
-            className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan transition-colors hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan transition-colors hover:text-accent-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Read case study
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

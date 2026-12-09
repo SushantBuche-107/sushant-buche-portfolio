@@ -4,7 +4,6 @@ import { ArticleCard } from "@/components/portfolio/ArticleCard";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { ExperienceSummary } from "@/components/portfolio/ExperienceSummary";
 import { Hero } from "@/components/portfolio/Hero";
-import { HighlightBar } from "@/components/portfolio/HighlightBar";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { RecruiterHub } from "@/components/portfolio/RecruiterHub";
 import { Badge, TechBadge } from "@/components/ui/badge";
@@ -14,12 +13,16 @@ import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { getAboutContent, getFeaturedProjects, getPublishedArticles, getPublishedProjects, getSiteConfig, getVisibleSkills } from "@/lib/portfolio";
-import { Seo } from "@/lib/seo";
 import {
-  createPersonJsonLd,
-  createWebSiteJsonLd,
-} from "@/lib/seo-jsonld";
+  getAboutContent,
+  getFeaturedProjects,
+  getPublishedArticles,
+  getPublishedProjects,
+  getSiteConfig,
+  getVisibleSkills,
+} from "@/lib/portfolio";
+import { Seo } from "@/lib/seo";
+import { createPersonJsonLd, createWebSiteJsonLd } from "@/lib/seo-jsonld";
 
 export default function HomePage(): React.ReactElement {
   const site = getSiteConfig();
@@ -40,7 +43,16 @@ export default function HomePage(): React.ReactElement {
       />
 
       <Hero />
-      <HighlightBar />
+      <Container>
+        <aside className="surface-card rounded-3xl p-6 sm:p-8">
+          <h2 className="text-display-sm">What I’m working on now</h2>
+          <p className="mt-3 max-w-2xl text-ink-muted">
+            I’m turning what I’ve learned about retries, document processing, and production support
+            into interactive tutorials. I’m also exploring when an AI workflow should pause and hand
+            a decision back to a person.
+          </p>
+        </aside>
+      </Container>
 
       <section className="py-16 sm:py-20" aria-labelledby="selected-work-heading">
         <Container>
@@ -48,8 +60,8 @@ export default function HomePage(): React.ReactElement {
             <SectionHeading
               id="selected-work-heading"
               eyebrow="Selected work"
-              title="Engineering case studies, not just screenshots"
-              description="Each project page covers the problem, architecture, decisions, trade-offs, and what was learned."
+              title="A few things I’ve built"
+              description="I walk through the problem, the decisions I made, and what I learned."
               action={
                 <ActionLink to="/projects" variant="outline" size="sm">
                   All projects
@@ -83,7 +95,10 @@ export default function HomePage(): React.ReactElement {
         </Container>
       </section>
 
-      <section className="border-y border-line bg-surface/20 py-16 sm:py-20" aria-labelledby="toolkit-heading">
+      <section
+        className="border-y border-line bg-surface/20 py-16 sm:py-20"
+        aria-labelledby="toolkit-heading"
+      >
         <Container>
           <Reveal>
             <SectionHeading
@@ -114,7 +129,10 @@ export default function HomePage(): React.ReactElement {
                     </div>
                     <Badge variant="outline">{category.items.length}</Badge>
                   </div>
-                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${category.name} technologies`}>
+                  <ul
+                    className="mt-4 flex flex-wrap gap-1.5"
+                    aria-label={`${category.name} technologies`}
+                  >
                     {category.items.slice(0, 6).map((item) => (
                       <li key={item.name}>
                         <TechBadge>{item.name}</TechBadge>
@@ -158,7 +176,10 @@ export default function HomePage(): React.ReactElement {
         </Container>
       </section>
 
-      <section className="border-y border-line bg-surface/20 py-16 sm:py-20" aria-labelledby="approach-heading">
+      <section
+        className="border-y border-line bg-surface/20 py-16 sm:py-20"
+        aria-labelledby="approach-heading"
+      >
         <Container>
           <Reveal>
             <SectionHeading
@@ -194,8 +215,8 @@ export default function HomePage(): React.ReactElement {
             <SectionHeading
               id="writing-heading"
               eyebrow="Writing"
-              title="Recent technical notes"
-              description="Practical notes on .NET, APIs, data, and production engineering."
+              title="From my field notes"
+              description="Tutorials on web development, AI automation, and the workflows behind them."
               action={
                 <ActionLink to="/blog" variant="outline" size="sm">
                   All writing
@@ -225,8 +246,8 @@ export default function HomePage(): React.ReactElement {
                     A writing space is ready
                   </h2>
                   <p className="mt-1 max-w-xl text-sm leading-relaxed text-ink-muted">
-                    No articles have been published yet. The blog supports Markdown,
-                    code highlighting, tables of contents, tags, and article metadata.
+                    No articles have been published yet. The blog supports Markdown, code
+                    highlighting, tables of contents, tags, and article metadata.
                   </p>
                 </div>
               </div>
@@ -245,9 +266,8 @@ export default function HomePage(): React.ReactElement {
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-9">
             <p className="max-w-xl text-xs leading-relaxed text-ink-faint">
-              Public content is intentionally limited to verified information. Employer
-              names, client data, and proprietary implementation details are not
-              published.
+              Public content is intentionally limited to verified information. Employer names,
+              client data, and proprietary implementation details are not published.
             </p>
             <Link
               to="/resume"

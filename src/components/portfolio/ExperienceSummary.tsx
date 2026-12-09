@@ -3,18 +3,12 @@ import { Link } from "react-router-dom";
 import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import {
-  getAboutContent,
-  getVisibleExperience,
-  getVisibleMetrics,
-} from "@/lib/portfolio";
+import { getAboutContent, getVisibleExperience, getVisibleMetrics } from "@/lib/portfolio";
 
 export function ExperienceSummary(): React.ReactElement {
   const records = getVisibleExperience();
   const about = getAboutContent();
-  const experienceMetric = getVisibleMetrics().find(
-    (metric) => metric.id === "experience-years",
-  );
+  const experienceMetric = getVisibleMetrics().find((metric) => metric.id === "experience-years");
 
   if (records.length > 0) {
     return (
@@ -22,7 +16,7 @@ export function ExperienceSummary(): React.ReactElement {
         <ExperienceTimeline limit={2} />
         <Link
           to="/experience"
-          className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan transition-colors hover:text-cyan-200"
+          className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan transition-colors hover:text-accent-cyan"
         >
           View full experience
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -55,14 +49,13 @@ export function ExperienceSummary(): React.ReactElement {
               "Experience across healthcare and insurance technology, backend services, API integrations, and production support."}
           </p>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted">
-            Detailed employment records are published only when verified. The work
-            itself is represented through domain experience and technical case
-            studies.
+            Detailed employment records are published only when verified. The work itself is
+            represented through domain experience and technical case studies.
           </p>
 
           <Link
             to="/experience"
-            className="mt-5 inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan transition-colors hover:text-cyan-200"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan transition-colors hover:text-accent-cyan"
           >
             Explore the experience page
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -81,9 +74,8 @@ export function ExperienceSummary(): React.ReactElement {
             ))}
           </ul>
           <p className="mt-5 text-xs leading-relaxed text-ink-faint">
-            Healthcare and home-care workflows, insurance and policy systems,
-            enterprise integrations, data validation, background processing, and
-            production troubleshooting.
+            Healthcare and home-care workflows, insurance and policy systems, enterprise
+            integrations, data validation, background processing, and production troubleshooting.
           </p>
         </div>
       </div>

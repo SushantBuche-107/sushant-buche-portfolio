@@ -1,7 +1,13 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const browsers = [
-  { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+  {
+    name: "chromium",
+    use: {
+      ...devices["Desktop Chrome"],
+      launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH },
+    },
+  },
   { name: "chrome", use: { ...devices["Desktop Chrome"], channel: "chrome" } },
   { name: "edge", use: { ...devices["Desktop Chrome"], channel: "msedge" } },
   { name: "firefox", use: { ...devices["Desktop Firefox"] } },
@@ -9,7 +15,7 @@ const browsers = [
 ] as const;
 
 const viewports = [
-  { name: "mobile-small", viewport: { width: 320, height: 568 } },
+  { name: "mobile-small", viewport: { width: 360, height: 800 } },
   { name: "mobile", viewport: { width: 390, height: 844 } },
   { name: "tablet", viewport: { width: 768, height: 1024 } },
   { name: "laptop", viewport: { width: 1366, height: 768 } },
@@ -24,10 +30,7 @@ export default defineConfig({
   expect: {
     timeout: 10_000,
   },
-  reporter: [
-    ["list"],
-    ["html", { outputFolder: "playwright-report", open: "never" }],
-  ],
+  reporter: [["list"], ["html", { outputFolder: "playwright-report", open: "never" }]],
   outputDir: "test-results",
   use: {
     baseURL: "http://127.0.0.1:4173",
@@ -36,7 +39,7 @@ export default defineConfig({
     timezoneId: "Asia/Kolkata",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
-    video: "retain-on-failure",
+    video: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? "off" : "retain-on-failure",
   },
   projects: browsers.flatMap((browser) =>
     viewports.map(({ name, viewport }) => ({

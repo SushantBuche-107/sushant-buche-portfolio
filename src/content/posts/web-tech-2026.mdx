@@ -1,0 +1,62 @@
+---
+{"slug": "web-tech-2026", "title": "New web tech in 2026: anchors, scroll timelines, view transitions, and React Server Components", "category": "Web Development", "tags": ["css", "react", "accessibility"], "summary": "Try four modern tools on one interface and keep a solid fallback for each.", "coverIdea": "A browser window with a pinned panel and a layered page transition", "coverAlt": "A browser window with a pinned panel and a layered page transition", "publicationDate": "2026-12-03", "popular": false, "published": true}
+---
+## Build one small page
+
+Imagine a directory of technical notes with filters, a detail panel and a reading indicator. I would use it to learn four platform ideas: attach a panel to its trigger, animate a visual detail from scroll progress, transition between views, and choose which React components execute on the server. Start with buttons, links, form controls, and normal CSS. Make the experience usable when nothing animates. Then add each enhancement separately to see what it replaces.
+
+Feature availability is a moving target. Consult a compatibility table, then run the actual behavior in the browsers you need to support. A CSS feature query tells you that a declaration is accepted. Layout, clipping and focus still deserve real tests. For every enhancement, keep a baseline visible in review so somebody can use the page with the feature disabled.
+
+## Attach the panel to what opened it
+
+[CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using) lets CSS position one box relative to another. In the directory, I would begin with a filter hint rendered in the normal flow below its trigger. With anchor positioning available, it can float to a convenient spot. If it becomes an overlay, test collisions near the viewport edge and make sure it doesn't obscure the control that opened it.
+
+```css
+@supports (position-anchor: --filter) {
+  .filter-trigger { anchor-name: --filter; }
+  .filter-hint {
+    position: absolute;
+    position-anchor: --filter;
+    top: anchor(bottom);
+    left: anchor(left);
+    margin-block-start: 0.5rem;
+  }
+}
+```
+
+Anchoring handles geometry. It does not decide whether the thing is a tooltip, dialog, or expanded disclosure. For this hint, use a button, label it clearly, update aria-expanded, and keep the explanatory text available in DOM order. A large settings panel that needs its own tab sequence may require a different pattern. Positioning and accessibility are separate design decisions.
+
+## Tie decorative progress to scrolling
+
+[CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations) let an animation use scroll or view progress as its timeline. Try an article progress line that scales along the inline axis as the document scrolls. Declare animation-timeline after an animation shorthand, since the shorthand can reset it. Keep the bar decorative, and ensure it has no responsibility for whether article text is visible.
+
+A view timeline is handy where the progress depends on an element moving into view. A scroll timeline is better when the progress should track the document or a scroll container as a whole. Test what happens when you navigate straight to a heading, go back, and switch tabs. A fast scroll and a slow scroll should reach the same visual state at the same position.
+
+## Smooth just one transition
+
+The [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) can capture states around a DOM update and animate between them. Try it for a selected directory item expanding into a detail view. Build the state change and keyboard focus behavior first. If the API is available and reduced motion doesn't apply, wrap the update and assign names only to the elements that should visually connect. Name collisions are easy when a grid renders repeated cards, so ensure the selected name is unique.
+
+A route transition can overlap with lazy data or component loading. Check the old and new states with a slow network profile and decide whether a simple progress indicator should show while the destination prepares. Preserve the URL and history behavior whether you animate or not. If a visual transition fails, the content and the navigation result should remain available.
+
+<TutorialDemo kind="web" />
+
+## Decide what belongs on the server
+
+[React Server Components](https://react.dev/reference/rsc/server-components) let a compatible framework execute components on the server or at build time. If the directory listing needs private data access or heavy document transforms, its read-only content can fit well there. The little filter control that stores input and responds to events can live at a client boundary. Choose the boundary around the behavior rather than placing it around an entire page to solve one interactive requirement.
+
+Server Components need framework and bundler support. This portfolio uses Vite as a client-rendered app and compiles MDX at build time rather than adding an RSC runtime. It can still keep file parsing outside the browser and split the article implementation by route. Think about the outcome you want, like moving heavy work out of the initial client payload, before reaching for a specific tool.
+
+## A short experiment plan
+
+| Feature | First use | Check with enhancement disabled |
+| --- | --- | --- |
+| Anchor positioning | Filter hint placement | Hint still appears next to its trigger |
+| Scroll timeline | Decorative reading progress | Article stays visible and navigable |
+| View transitions | Detail view change | URL and focus still update |
+| Server Components | Read-only directory data in a compatible framework | Client control has the same useful behavior |
+
+I would implement the smallest version of each idea and trace which work disappeared from client code. If an enhancement needs enough exception handling to obscure the baseline, keep the plain version until the environment improves. Before calling it done, walk the page at narrow and wide layouts, increase the font size, enable reduced motion, and navigate entirely by keyboard. If it feels right in those conditions, the enhancements are doing their job.
+
+## Try the ordinary failure modes
+
+An anchored hint can sit under a neighboring card with a higher stacking context. A progress bar can lag the real reading position if it listens to the outer page while the article scrolls inside a panel. A route transition can move visual focus while keyboard focus stays on the old control. Try these deliberately. I would log a clean baseline screenshot and a short recording of the enhanced interaction, then compare the logical focus order in both. That catches subtle bugs where a beautiful animation makes the path less predictable. Keep the fallback covered by the same route test and avoid splitting basic application behavior across two different implementations.

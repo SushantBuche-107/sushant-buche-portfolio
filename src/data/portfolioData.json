@@ -3,10 +3,10 @@
     "title": "Sushant Buche | Software Engineer",
     "shortTitle": "Sushant Buche",
     "domain": "",
-    "defaultDescription": "Sushant Buche is a Software Developer Level 2 with 2.8+ years of experience building full-stack .NET applications, APIs, integrations, and production systems across healthcare and insurance technology.",
+    "defaultDescription": "Sushant Buche is a software developer in Nagpur with 3+ years of experience in full-stack .NET development, integrations, and AI automation.",
     "defaultOgImage": "/og-image.png",
     "locale": "en_IN",
-    "themeColor": "#0B0F17",
+    "themeColor": "#faf7f0",
     "keywords": [
       "Sushant Buche",
       "Software Developer Level 2",
@@ -43,20 +43,20 @@
     "name": "Sushant Buche",
     "title": "Software Developer",
     "altTitle": "Full Stack .NET Developer · Backend · Microservices · Cloud",
-    "tagline": "Building reliable software, scalable APIs, and better digital experiences.",
-    "shortBio": "I build and maintain full-stack .NET applications, backend services, and integrations. My work spans healthcare and insurance platforms, production data paths, cloud deployments, and reliable API-driven workflows.",
-    "bio": "I'm a Software Developer Level 2 with 2.8+ years of experience building and maintaining full-stack .NET applications, backend services, and integrations. I've worked across healthcare and insurance technology, from patient and caregiver workflows to EDI claims, IVR, and third-party APIs. My focus is on clear service boundaries, SQL performance, dependable production behaviour, and cloud-enabled delivery.",
+    "tagline": "I build software for messy, real-world workflows.",
+    "shortBio": "I’m a full-stack software developer with 3+ years of experience. I build .NET apps, APIs, and integrations for healthcare and insurance, and I’m exploring how AI automation can help with claims, finance, and agriculture workflows.",
+    "bio": "I'm a Software Developer Level 2 with 3+ years of experience building and maintaining full-stack .NET applications, backend services, and integrations. I've worked across healthcare and insurance technology, from patient and caregiver workflows to EDI claims, IVR, and third-party APIs. My focus is on clear service boundaries, SQL performance, dependable production behaviour, and cloud-enabled delivery.",
     "email": "107sushant@gmail.com",
-    "phone": "8698999259",
-    "location": "Chandrapur, Maharashtra, India",
+    "phone": "",
+    "location": "Nagpur, Maharashtra, India",
     "timezone": "IST (UTC+5:30)",
     "initials": "SB",
     "profileImage": "/profile/sushant-buche.webp",
     "resumeUrl": "",
     "availability": {
       "show": true,
-      "label": "Open to opportunities",
-      "detail": "Available for full-time roles, freelance work, and technical collaboration. 15-day notice period."
+      "label": "Open to work",
+      "detail": "Open to software development roles and technical collaborations."
     },
     "socials": {
       "github": "https://github.com/SushantBuche-107",
@@ -1062,8 +1062,8 @@
     {
       "slug": "portfolio-platform",
       "title": "Developer Portfolio Platform",
-      "summary": "A data-driven portfolio built with React, TypeScript, and an interactive 3D technology core.",
-      "description": "A personal portfolio platform designed to present engineering work through detailed case studies, a recruiter-focused resume, and a premium interactive experience. Content is centralized in one typed source, routes are code-split, and the 3D scene loads without delaying the page text.",
+      "summary": "My developer portfolio pairs interactive software tutorials and case studies with a 3D mascot that loads on capable devices.",
+      "description": "I built the portfolio around HTML routes, typed case studies and MDX tutorials. A small Three.js scene is deferred behind a capability check, with a 2D illustration in the same space.",
       "role": "Design and development",
       "timeline": "2026",
       "categories": [
@@ -1078,7 +1078,9 @@
         "React Router",
         "React Three Fiber",
         "Three.js",
-        "Vitest"
+        "Vitest",
+        "three.js",
+        "MDX"
       ],
       "featured": true,
       "status": "published",
@@ -1089,7 +1091,7 @@
         "github": "",
         "caseStudy": true
       },
-      "problem": "A resume alone cannot show how an engineer reasons about architecture, trade-offs, or production constraints. The portfolio needed to communicate technical depth and professional focus without inventing metrics or exposing employer-confidential work.",
+      "problem": "I wanted one home for my projects and technical writing that could feel playful on a desktop and remain easy to use on a phone.",
       "goals": [
         "Make technical experience quick to scan for recruiters and hiring managers.",
         "Give each case study a stable, shareable URL.",
@@ -1155,11 +1157,8 @@
         "Any future contact endpoint must validate and rate-limit submissions on the server."
       ],
       "performance": [
-        "Route-level code splitting keeps non-home pages out of the initial bundle.",
-        "The 3D scene is lazy-loaded, capped in device pixel ratio, and paused when the page is hidden.",
-        "Self-hosted variable fonts avoid third-party font requests and layout shifts.",
-        "Animations are short, transform-based, and disabled when the visitor prefers reduced motion.",
-        "No heavy post-processing or external 3D assets are used."
+        "Use a lazy 3D chunk, DPR cap, instancing, and a Draco-compressed wheat emblem.",
+        "Pause canvas rendering offscreen or in an inactive tab. Use the 2D portrait for mobile, reduced motion, and constrained devices."
       ],
       "challenges": [
         {
@@ -1186,10 +1185,8 @@
         "Manual checks cover responsive layouts, keyboard navigation, reduced motion, direct route refreshes, and WebGL fallbacks."
       ],
       "results": [
-        "All public routes are implemented, including shareable project and article routes.",
-        "The portfolio ships with detailed case studies, project search and filtering, and a print-ready resume.",
-        "The 3D hero is a real interactive scene with a static fallback, reduced-motion support, and no impact on text availability.",
-        "No production user metrics, performance scores, or business outcomes are claimed for this personal project."
+        "The published interface includes keyboard-friendly case studies and tutorials, plus a device-aware 3D experience.",
+        "[ADD: production Lighthouse and Web Vitals results]"
       ],
       "lessons": [
         "A content model is part of the product design, not an implementation detail.",
@@ -1947,14 +1944,14 @@
   "resume": {
     "printEnabled": true,
     "downloadNote": "A PDF resume is not hosted yet. Use Print / Save as PDF to generate a current copy from this page.",
-    "summary": "Software Developer Level 2 with 2.8+ years of experience building and maintaining full-stack .NET applications, APIs, integrations, and production workflows. Focused on C#, ASP.NET Core, SQL Server, Redis, and cloud-hosted delivery, with domain experience across healthcare and insurance technology. Worked on patient and caregiver workflows, EDI claims over SFTP, IVR and third-party APIs, query performance, and production root-cause analysis."
+    "summary": "Software Developer Level 2 with 3+ years of experience building and maintaining full-stack .NET applications, APIs, integrations, and production workflows. Focused on C#, ASP.NET Core, SQL Server, Redis, and cloud-hosted delivery, with domain experience across healthcare and insurance technology. Worked on patient and caregiver workflows, EDI claims over SFTP, IVR and third-party APIs, query performance, and production root-cause analysis."
   },
   "articles": [
     {
       "slug": "yaml-defined-ai-workflows-agentflow",
       "title": "YAML-defined AI workflows: lessons from building AgentFlow",
       "summary": "What changes when an AI agent pipeline becomes a reviewable YAML document, and where a reference scaffold still needs production hardening.",
-      "body": "Most AI demos put the workflow in application code: call a model, parse the response, call the next tool, repeat. That is quick to start and difficult to review when the sequence changes. AgentFlow explores a different starting point: describe the pipeline as data, then let an orchestrator resolve and run the nodes.\n\n![AgentFlow architecture](/projects/agentflow-architecture.svg)\n\n## Why make the workflow data?\n\nA workflow expressed in YAML can be reviewed, diffed, versioned, and reused without editing the scheduler. The orchestration layer only needs to understand nodes, implementations, order, and context. Domain logic stays inside agents.\n\nThat separation is the core idea. The orchestrator owns control flow. The agent owns the work. An implementation can change without rewriting the execution engine.\n\n## The execution model\n\nThe sample workflow lists an entry node and an ordered set of steps. Each step has an id, a type, and a dotted path to a Python callable.\n\n~~~yaml\nversion: '1.0'\nid: demo_workflow\ndescription: Demo workflow: Invoice + RAG agent integration\nentry: invoice_start\nnodes:\n  - id: invoice_start\n    type: InputHandler\n    impl: agents.invoice_agent.worker.InvoiceAgent.run\n    next: invoice_validate\n  - id: rag_search\n    type: InputHandler\n    impl: agents.rag_agent.worker.RAGAgent.run\n    next: workflow_end\n~~~\n\nThe scheduler resolves those paths, executes each node, and records the result under the node id in a shared context. The next node can inspect the input and any previous result without a second coordination store.\n\nThat design is easy to reason about because execution is sequential. It is also deliberately limited. A production orchestration layer eventually needs a DAG, parallel branches, conditional edges, and stronger validation.\n\n## Failure handling and context\n\nEvery network call and model call can fail. AgentFlow gives the scheduler configurable retry attempts and records errors instead of terminating silently. Each node result is also published to Kafka on the agentflow topic, which creates an observability boundary separate from the HTTP response.\n\nThis is useful even in a prototype. The Kafka event is not there to make the demo look distributed. It establishes a place where a future consumer could replay results, build a dashboard, or decouple downstream processing.\n\nThe shared context remains a dictionary for now. A stricter model would use typed envelopes for every node and explicit context schemas.\n\n## What is intentionally missing\n\nThe repository is a reference scaffold, not a production agent platform. The README is explicit about the missing pieces:\n\n- No DAG execution, branching, or parallel nodes.\n- No strict Pydantic request models or YAML schema validation.\n- No workflow-run persistence in PostgreSQL.\n- No Redis locks or idempotency keys.\n- No authentication or sandboxed execution.\n- No test suite or CI yet.\n\nThose omissions matter. Dynamic dotted-path resolution is convenient in a trusted local project and dangerous for arbitrary user-supplied workflows. Before any public deployment, the implementation would need an allow-list for agent paths, resource limits, and a clear authorisation model.\n\n## What I would build next\n\nThe next useful slice is not more agents. It is making the existing control plane trustworthy: strict schemas, explicit node results, safer resolution, and a small test suite around retries and context propagation. After that, DAG execution can be added without guessing whether the current state is correct.\n\nYou can review the implementation and roadmap in the [AgentFlow repository](https://github.com/SushantBuche-107/agentflow).\n\n## Takeaway\n\nDeclarative orchestration is valuable because it makes the shape of a workflow visible. It is only safe when validation and execution boundaries are treated as first-class engineering work. A scaffold can be useful, but it should say exactly where the scaffold ends.",
+      "body": "",
       "publicationDate": "2026-10-23",
       "tags": [
         "AI",
@@ -1971,7 +1968,7 @@
       "slug": "semantic-code-search-faiss",
       "title": "Semantic code search with SentenceTransformers and FAISS",
       "summary": "How an uploaded-file knowledge base becomes retrieval context for an AI assistant, and the limits that matter more than a demo screenshot.",
-      "body": "Keyword search works when you remember the exact term. It fails when the question and the source use different words. A semantic search flow solves a different problem: find the closest meaning, then use that source as context for an answer.\n\n![AI knowledge base architecture](/projects/ai-knowledge-architecture.svg)\n\n## The two flows\n\nThe application has an ingestion path and a query path.\n\nIngestion stores a file, embeds its description, and adds the vector to a FAISS index. Querying embeds the question and retrieves the nearest indexed entry. The chat view then sends the associated source file to OpenRouter along with the question.\n\nThe important boundary is that the model does not answer from memory alone. It receives a retrieved artifact that a developer can inspect.\n\n## Embedding and indexing\n\nThe project uses SentenceTransformers with the all-MiniLM-L6-v2 model. Embeddings are generated locally, so source descriptions do not need to be sent to an embedding provider. FAISS stores the vectors and performs inner-product search.\n\nThe metadata is intentionally simple: a local JSON knowledge base points to uploaded files. That keeps the prototype inspectable, but it also means the index and storage do not behave like a multi-user service. There is no tenant isolation, no access control, and no managed durability.\n\nA production version would separate at least three concerns:\n\n1. Metadata in a relational database.\n2. Files in object storage with access rules.\n3. Vectors in a managed or rebuildable index.\n\n## Grounding the chat response\n\nThe chat flow retrieves the best match and sends it as context. That is a useful grounding mechanism, but it is not a guarantee of correctness. Retrieval can return a plausible but wrong file, and the model can still misread the source.\n\nThe interface should make the source visible. A user needs to know which artifact informed the answer. The backend should also treat uploaded code as untrusted input: files may contain secrets, prompt injection text, or instructions that should not be followed.\n\n## The constraints are part of the design\n\nThe current implementation uses one best-matching file. That keeps prompts small and makes the answer traceable, but it misses cases where relevant material is spread across multiple documents. The next step is chunking and multi-document retrieval, not simply a larger prompt.\n\nThere is also no authentication. That is acceptable for a local personal project and unacceptable for a shared deployment. Uploaded filenames are made unique and secure, provider keys live in environment variables, and knowledge-base content is excluded from version control, but those are baseline protections rather than a complete security model.\n\n## What I would test next\n\nA semantic search project needs evaluation, not just a working demo. Useful next tests would include:\n\n- A labelled set of questions and expected source files.\n- Retrieval recall at one, three, and five results.\n- Chunking strategies for long code files.\n- Behaviour when the nearest match is not actually relevant.\n- Prompt-injection attempts embedded in uploaded content.\n\n## Takeaway\n\nSemantic search is a retrieval product, not a model trick. The value comes from a clear ingestion path, an inspectable source boundary, and honest limits around accuracy, access, and scale. You can explore the code in the [AI knowledge base repository](https://github.com/SushantBuche-107/ai-knowledge-base-code-assistant).",
+      "body": "",
       "publicationDate": "2026-10-22",
       "tags": [
         "AI",
@@ -1988,7 +1985,7 @@
       "slug": "modular-ecommerce-dotnet-architecture",
       "title": "Modular commerce with .NET 8: boundaries, flags, and events",
       "summary": "A practical look at the architecture behind a microservice-ready commerce monorepo: gateway routing, EF Core plus Dapper, Redis state, and RabbitMQ order events.",
-      "body": "A commerce repository can look modular while every feature still shares one deployment and one data path. The harder question is whether the boundaries are real enough to survive change. The Modular eCommerce Platform is an attempt to make those boundaries explicit without turning local development into a distributed-systems exercise.\n\n![Modular commerce architecture](/projects/modular-ecommerce-architecture.svg)\n\n## One gateway, five modules\n\nThe Angular storefront and admin workspace call a YARP gateway. The gateway routes traffic to Auth, Catalog, Cart, Order, and Notification services. Each service owns its endpoint modules and can be reasoned about independently, while the monorepo keeps local orchestration manageable.\n\nThis is a useful middle ground. It is not a claim that every module must be deployed separately on day one. It is a structure that makes separation possible without hiding the operational cost.\n\n## Read and write paths do not have to use the same tool\n\nCatalog writes use EF Core and migrations. Read-heavy catalog and order queries use Dapper. That split is deliberate: entity tracking and migrations are helpful for writes, while explicit SQL is often clearer for shaped read models.\n\nThe trade-off is two data-access styles to understand. The benefit is that each path can be optimized for its actual job instead of forcing one abstraction to cover both.\n\n## Redis is not only a cache\n\nRedis holds cached product data, persistent carts, and feature-flag state. That gives the storefront fast reads and lets runtime controls change without rebuilding the Angular application.\n\nThe feature flags are the interesting part. A flag that hides the cart UI must also make the cart API return a feature-disabled response. One source of truth across the UI and API is more valuable than a flag that only changes a button.\n\n## Orders create an event boundary\n\nCheckout publishes order.created to RabbitMQ. The notification service consumes it and logs a simulated confirmation email. The checkout request does not wait for notification delivery.\n\nThat is a good asynchronous boundary because a notification failure should not invalidate a completed order. It also adds a broker, a consumer, and a new failure mode. The project keeps the consumer simple and says clearly that email delivery is simulated.\n\n## What the repository verifies, and what it does not\n\nThe README documents a .NET restore and build, an Angular production build, and EF Core migrations for the relevant services. Those are meaningful checks. They are not a load test, a security review, or a payment integration.\n\nThe demo OTP and seeded users are local-development conveniences. They must be replaced before any real deployment. The same is true for the placeholder notification flow and the absence of a payment provider.\n\n## Trade-offs worth naming\n\n- A monorepo makes local orchestration easier but can hide accidental cross-module coupling.\n- Redis improves cart and catalog behaviour but adds a second stateful dependency.\n- RabbitMQ creates a clean async boundary but increases operational surface area.\n- Runtime flags are powerful but need an auditable admin model.\n\n## Takeaway\n\nMicroservice-ready is not the same as microservices in production. The useful part of this project is the explicit contract between the gateway, modules, data stores, and events. You can inspect the implementation in the [Modular eCommerce Platform repository](https://github.com/SushantBuche-107/modular-ecommerce-platform).",
+      "body": "",
       "publicationDate": "2026-10-20",
       "tags": [
         ".NET",
@@ -2006,7 +2003,7 @@
       "slug": "sql-server-query-tuning-checklist",
       "title": "A practical SQL Server query-tuning checklist",
       "summary": "A repeatable routine for turning a slow production query into a measured, reviewable change without guessing.",
-      "body": "Query tuning goes wrong when it starts with a rewrite. A faster-looking query is not evidence. The useful sequence is measurement, inspection, one deliberate change, and verification under the same conditions.\n\n![Query tuning loop](/blog/sql-tuning-flow.svg)\n\n## Start with the measurement\n\nCapture the query, its parameters, the dataset size, and the observed duration. If possible, record logical reads, CPU time, waits, and how often the query runs. A query that takes 900 ms once is a different problem from one that takes 120 ms a thousand times per minute.\n\nProduction context matters. A plan generated against a small development table is not evidence about a large production table. Use representative data or production-like statistics.\n\n## Read the actual execution plan\n\nThe estimated plan is a hypothesis. The actual plan is evidence.\n\nLook for:\n\n- Large estimated-versus-actual row count differences.\n- Scans where a seek should be possible.\n- Key lookups repeated for every row.\n- Sorts and spills caused by memory grants or missing indexes.\n- Implicit conversions that make a predicate non-SARGable.\n- Nested loops over large inputs.\n\nAlso inspect the query text. Functions wrapped around indexed columns, leading wildcards, and mismatched data types can prevent an index from being used efficiently.\n\n## Rewrite before adding indexes\n\nIndexes are not free. They consume storage, slow writes, and need maintenance. First check whether the query can be simplified:\n\n- Select only the columns the caller needs.\n- Remove unnecessary joins and duplicate predicates.\n- Avoid applying functions to indexed columns in the predicate.\n- Replace unsuitable OFFSET pagination with keyset pagination where appropriate.\n- Break a large multi-purpose query into a clear read model if that is the real requirement.\n\nA rewrite that reduces the work is usually safer than an index that hides the work.\n\n## Add indexes with a cost model\n\nIf an index is justified, define the key columns from the predicate and ordering, then include only the columns needed to avoid lookups. Check the write impact. A read-heavy reporting query and a high-write transactional table need different trade-offs.\n\nComposite index order matters. An index on (CustomerId, CreatedAt) supports a different set of queries than (CreatedAt, CustomerId). Test the real query shapes rather than assuming one index covers everything.\n\n## Watch for parameter sniffing\n\nA stored procedure or parameterized query can reuse a plan that was optimal for one parameter value and poor for another. Before adding hints, confirm the problem. Options include plan forcing, query-store analysis, statistics updates, or restructuring the query. Hints are a last resort because they encode an assumption that can age badly.\n\n## Verify and record the change\n\nRun the same measurement again. Compare duration, reads, CPU, and the actual plan. If the result is better, keep the evidence: the query, the plan, the dataset, and the before/after numbers. If the result is unclear, revert rather than accumulating speculative changes.\n\nOn one production workload I worked on, a combination of query simplification and index changes reduced measured execution time by roughly 30%. The number was useful, but the repeatable method mattered more than the percentage. It made the change reviewable and prevented the next incident from starting from zero.\n\n## Takeaway\n\nThe checklist is deliberately boring: measure, inspect, change one thing, verify, record. Boring works because it keeps performance work tied to evidence instead of intuition.",
+      "body": "",
       "publicationDate": "2026-10-18",
       "tags": [
         "SQL Server",
@@ -2022,7 +2019,7 @@
       "slug": "clean-architecture-dotnet-fleet-manager",
       "title": "Clean Architecture without ceremony in .NET 8",
       "summary": "What a small .NET 8 foundation gains from explicit dependency direction, domain rules, and an audit interceptor, and where the architecture still needs to prove itself.",
-      "body": "Clean Architecture is often presented as a folder layout. The more useful question is whether the constraints change how the code behaves. In a small service, five projects can be unnecessary ceremony. In a domain with lifecycle rules and audit requirements, the boundaries can earn their keep.\n\n![Fleet Manager architecture](/projects/fleet-manager-architecture.svg)\n\n## Dependency direction is the product\n\nFleet Manager separates API, Application, Contracts, Domain, and Infrastructure. The Domain project has no outward dependencies. Application depends on Domain and Contracts. Infrastructure implements persistence and depends inward.\n\nThe practical benefit is not a prettier diagram. It is that domain rules can be reasoned about without a web request, a database, or a specific serializer. If a hostname value object is invalid, that decision lives in the model rather than in a controller.\n\n## Model the rules where they belong\n\nThe node aggregate owns its identity, hostname, IP address, lifecycle state, and last-seen metadata. Hostname and IP address are value objects with validation. State transitions such as MarkHealthy and MarkUnreachable are expressed as domain methods.\n\nThat is more verbose than a public setter on an entity. It is also easier to protect. A future endpoint cannot accidentally put a node into an impossible state without changing the model.\n\n## Audit at the persistence edge\n\nEvery update to an auditable entity needs an audit entry. Asking each command handler to remember that requirement is a reliability problem waiting to happen. The project uses an EF Core save-changes interceptor to record entity name, identifier, action, actor, and timestamp.\n\nThe trade-off is that important behaviour now exists in the persistence layer. That behaviour needs integration tests. It should not become invisible magic. An interceptor is a good fit when the rule is genuinely cross-cutting and the test strategy covers it.\n\n## A foundation is not a finished service\n\nThe repository currently stops at the architectural foundation. The solution builds and hosts a Swagger-enabled API. The node endpoints, DbContext registration in the host, migrations, SSH health probes, authentication, role-based authorization, and tests are still roadmap work.\n\nThat boundary is important. A Clean Architecture diagram can make a repository look more complete than it is. The README calls out the missing wiring so reviewers can judge the foundation for what it is.\n\n## What would make the architecture prove itself\n\nThe next slice should be small and end-to-end:\n\n1. Register the DbContext and audit interceptor.\n2. Generate the initial migration.\n3. Add one node registration command and one list query.\n4. Test the aggregate rules and the audit record together.\n5. Add a health probe only after the persistence path is trustworthy.\n\nThat sequence would validate the boundaries against a real request instead of adding more layers in advance.\n\n## Takeaway\n\nClean Architecture is useful when it enforces a dependency rule the product actually needs. In Fleet Manager, the domain model and audit boundary justify the structure. The remaining work is to connect it to persistence and prove the design with tests. You can review the current state in the [Fleet Manager repository](https://github.com/SushantBuche-107/fleet-manager).",
+      "body": "",
       "publicationDate": "2026-10-16",
       "tags": [
         ".NET",
@@ -2039,7 +2036,7 @@
   "contact": {
     "enabled": true,
     "showEmail": true,
-    "showPhone": true,
+    "showPhone": false,
     "mode": "mailto",
     "endpoint": "",
     "bookingUrl": "",
@@ -2056,28 +2053,8 @@
       "show": true
     },
     {
-      "label": "About",
-      "to": "/about",
-      "show": true
-    },
-    {
-      "label": "Skills",
-      "to": "/skills",
-      "show": true
-    },
-    {
       "label": "Projects",
       "to": "/projects",
-      "show": true
-    },
-    {
-      "label": "Experience",
-      "to": "/experience",
-      "show": true
-    },
-    {
-      "label": "Resume",
-      "to": "/resume",
       "show": true
     },
     {
@@ -2086,8 +2063,28 @@
       "show": true
     },
     {
+      "label": "Experience",
+      "to": "/experience",
+      "show": true
+    },
+    {
+      "label": "Skills",
+      "to": "/skills",
+      "show": true
+    },
+    {
+      "label": "About",
+      "to": "/about",
+      "show": true
+    },
+    {
       "label": "Contact",
       "to": "/contact",
+      "show": true
+    },
+    {
+      "label": "Resume",
+      "to": "/resume",
       "show": true
     }
   ],

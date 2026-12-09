@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-# Set site.domain in src/data/portfolioData.json to publish a sitemap.
+Sitemap: https://portfolio.example/sitemap.xml

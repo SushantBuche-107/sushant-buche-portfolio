@@ -1,3 +1,4 @@
+import { SkillsOrbit } from "@/components/three/SkillsOrbit";
 import { ArrowRight } from "lucide-react";
 import { SkillExplorer } from "@/components/portfolio/SkillExplorer";
 import { ActionLink } from "@/components/ui/button";
@@ -9,10 +10,7 @@ import { createBreadcrumbJsonLd } from "@/lib/seo-jsonld";
 
 export default function SkillsPage(): React.ReactElement {
   const categories = getVisibleSkills();
-  const totalSkills = categories.reduce(
-    (total, category) => total + category.items.length,
-    0,
-  );
+  const totalSkills = categories.reduce((total, category) => total + category.items.length, 0);
 
   return (
     <>
@@ -45,11 +43,12 @@ export default function SkillsPage(): React.ReactElement {
 
       <Container>
         <div className="pb-20">
+          <SkillsOrbit />
           <SkillExplorer />
           <p className="mt-10 max-w-2xl border-t border-line pt-5 text-xs leading-relaxed text-ink-faint">
-            Proficiency labels appear only where explicitly configured. This portfolio
-            does not use percentage scores or comparative rankings, because they tend
-            to communicate less than a concrete project, decision, or constraint.
+            Proficiency labels appear only where explicitly configured. This portfolio does not use
+            percentage scores or comparative rankings, because they tend to communicate less than a
+            concrete project, decision, or constraint.
           </p>
         </div>
       </Container>

@@ -1,0 +1,60 @@
+---
+{"slug": "rag-policy-documents", "title": "RAG explained with a real example: chat with your policy documents", "category": "AI Automation", "tags": ["rag", "retrieval", "policy documents"], "summary": "Build a cited answer flow using a realistic, fictional policy set.", "coverIdea": "A policy binder with cited sections connected to an answer bubble", "coverAlt": "A policy binder with cited sections connected to an answer bubble", "publicationDate": "2026-12-04", "popular": true, "published": true}
+---
+## Start with two versions of a policy
+
+Here is a realistic example with fictional text. A staff member asks whether an expense was eligible on a date last year. There are two policy PDFs with nearly identical titles. One changed the threshold and both are still stored for historical reasons. A plausible answer based on the current PDF may be completely wrong for the older expense. This is the case I'd use to start a retrieval-augmented generation project.
+
+RAG supplies relevant external material when generating an answer. A useful system finds evidence for the user's particular question, assembles it with the right permissions and dates, and returns an answer a reader can check. If the question is missing the date that selects a version, the best response can be a clarification. You can practice the entire workflow with a short test policy set that contains no customer information.
+
+## Preserve context during indexing
+
+Give each policy a durable ID, version, validity period, access scope, and human-readable title. Create chunks at headings where practical. Keep the section and page label with the text. A sentence such as “This does not apply above the following threshold” has little meaning without the rule it modifies. Index a heading and a neighboring subsection if they're needed to preserve that meaning.
+
+| Input | Indexed unit | Citation |
+| --- | --- | --- |
+| Current policy PDF | Section with effective dates | Policy ID, version, page and heading |
+| Older policy PDF | Historical version of the section | Same section key with older version |
+| Exception table | Row and column headers together | Page and exception heading |
+
+Do document conversion and indexing as separate steps. This helps diagnose cases where an OCR tool dropped a table header or merged columns. When you update a policy, insert a new version. Keep the old one available only where that access is intended. Store enough metadata to invalidate vectors from an edited version without having to guess which chunks came from it.
+
+## Retrieve within the right scope
+
+```ts
+function eligible(chunk: {
+  scope: string; start: string; end?: string;
+}, allowed: ReadonlySet<string>, date: string) {
+  return allowed.has(chunk.scope)
+    && chunk.start <= date
+    && (!chunk.end || date < chunk.end);
+}
+```
+
+This snippet assumes normalized ISO calendar dates and uses an exclusive end date. Decide with the business which date controls applicability. Then filter at the retrieval boundary using the caller's permissions and that date. A vector datastore may support metadata filters; otherwise partition indexes or build the eligibility set before ranking. Never put unauthorized chunks in the model context and rely on a prompt asking the model not to reveal them.
+
+Use exact retrieval for policy IDs and section names, and semantic search for paraphrased questions. Combine rankings or rerank a bounded candidate list after filtering. If all results are about travel expenses and the user asked about a coverage exclusion, keep the system from treating a generic policy match as evidence and ask a targeted follow-up.
+
+<TutorialDemo kind="rag" />
+
+## Generate an answer with inspectable references
+
+Pass snippets with compact identifiers and preserve a mapping to authorized document locations. Ask the model to reference those identifiers for concrete claims. After generation, reject any citation that is absent from your candidate set. Then sample whether the cited passage really supports the claim. Structural validity is easy to test automatically; faithful use of evidence takes checks on actual answers.
+
+I would present the answer, policy version, and clickable citations next to each other. When two eligible items disagree, say what differs and point to the evidence for both. Keep quote excerpts small and let the reader open the source if they have permission. The chat interface should separate the asserted policy rule from advice about what the reader could ask their policy administrator next.
+
+## Evaluate retrieval separately from generation
+
+Make a question set with expected supporting passages and cases that should produce “I couldn't find enough evidence.” Include exact phrases, paraphrases, different effective dates, and a question that references an unauthorized file. Measure whether the right source lands in the retrieved set and whether the generated answer actually uses it. A weak answer can come from the retriever missing a passage, the context builder truncating it, or the model ignoring it. These require different fixes.
+
+For each failure, record the retrieval configuration, index version, model version, and safe diagnostic proof. Look at failed examples by topic. For instance, less common policy categories might be dominated by standard text from frequently updated files. Test whether filters or different chunking improve that category before changing both at once.
+
+## Plan for access changes and rollback
+
+An assistant that indexes policy documents eventually has to handle a removed file, a revoked permission, or a corrected PDF. Treat those updates as part of normal operation. Confirm that search results, generated citations, and any cache obey the latest permission boundary. Rebuild versioned indexes in the background, switch only after validating them, and preserve a rollback path that still respects access changes. Cache with scoped keys or skip caching when the boundary is unclear.
+
+For a convincing portfolio demo, narrate an example where a citation survives a version change and another where the system refuses to invent an answer. A conversational interface is easy to show. Providing the right versioned evidence and a reliable next step is the part worth demonstrating.
+
+## Follow a question that almost matches
+
+Try a question about the travel policy that includes a phrase widely used in the expense policy. Inspect the candidate IDs and effective dates in a safe development trace. If the retriever favors the wrong policy, add a precise identifier or a date selector to the UI before trying a larger generator. Another option is to ask the person to choose the policy family when that detail is genuinely ambiguous. Then rerun the same evaluation sample along with several paraphrases. Good retrieval work often starts with removing ambiguity in the question or the metadata, and the tester should be able to see exactly what changed.

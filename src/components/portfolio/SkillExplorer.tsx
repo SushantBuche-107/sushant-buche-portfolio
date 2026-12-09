@@ -5,11 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
-import {
-  getProjectBySlug,
-  getProjectPath,
-  getVisibleSkills,
-} from "@/lib/portfolio";
+import { getProjectBySlug, getProjectPath, getVisibleSkills } from "@/lib/portfolio";
 import type { SkillCategory, SkillFocus, SkillItem } from "@/types/portfolio";
 
 const ALL_TAB = "all";
@@ -40,9 +36,7 @@ function SkillCard({ item }: { item: SkillItem }): React.ReactElement {
         ) : null}
       </div>
       {item.description ? (
-        <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-          {item.description}
-        </p>
+        <p className="mt-2 text-xs leading-relaxed text-ink-muted">{item.description}</p>
       ) : null}
       {relatedProjects.length > 0 ? (
         <div className="mt-3 flex flex-wrap gap-2">
@@ -50,7 +44,7 @@ function SkillCard({ item }: { item: SkillItem }): React.ReactElement {
             <Link
               key={project.slug}
               to={getProjectPath(project.slug)}
-              className="rounded-sm font-mono text-[0.62rem] uppercase tracking-wide text-accent-cyan transition-colors hover:text-cyan-200"
+              className="rounded-sm font-mono text-[0.62rem] uppercase tracking-wide text-accent-cyan transition-colors hover:text-accent-cyan"
             >
               {project.title}
             </Link>
@@ -71,9 +65,7 @@ function CategoryBlock({ category }: { category: SkillCategory }): React.ReactEl
         >
           {category.name}
         </h3>
-        <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">
-          {category.description}
-        </p>
+        <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">{category.description}</p>
       </div>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {category.items.map((item) => (
@@ -126,10 +118,7 @@ export function SkillExplorer(): React.ReactElement {
     0,
   );
 
-  const handleTabKeyDown = (
-    event: React.KeyboardEvent<HTMLButtonElement>,
-    index: number,
-  ): void => {
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number): void => {
     const navigationKeys = ["ArrowRight", "ArrowLeft", "Home", "End"];
     if (!navigationKeys.includes(event.key)) return;
 

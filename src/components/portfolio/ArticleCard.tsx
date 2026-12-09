@@ -50,7 +50,7 @@ export function ArticleCard({ article }: { article: Article }): React.ReactEleme
         <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
           <Link
             to={getArticlePath(article.slug)}
-            className="rounded-sm transition-colors hover:text-indigo-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="rounded-sm transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {article.title}
           </Link>
@@ -72,7 +72,7 @@ export function ArticleCard({ article }: { article: Article }): React.ReactEleme
 
         <Link
           to={getArticlePath(article.slug)}
-          className="mt-auto inline-flex items-center gap-1.5 border-t border-line pt-4 text-xs font-medium text-accent-cyan transition-colors hover:text-cyan-200"
+          className="mt-auto inline-flex items-center gap-1.5 border-t border-line pt-4 text-xs font-medium text-accent-cyan transition-colors hover:text-accent-cyan"
         >
           Read article
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

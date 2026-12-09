@@ -1,20 +1,14 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type BadgeVariant =
-  | "accent"
-  | "cyan"
-  | "neutral"
-  | "success"
-  | "warning"
-  | "outline";
+export type BadgeVariant = "accent" | "cyan" | "neutral" | "success" | "warning" | "outline";
 
 const variants: Record<BadgeVariant, string> = {
-  accent: "border-accent/25 bg-accent/12 text-indigo-200",
-  cyan: "border-accent-cyan/25 bg-accent-cyan/10 text-cyan-200",
+  accent: "border-accent/25 bg-accent/12 text-accent-strong",
+  cyan: "border-accent-cyan/25 bg-accent-cyan/10 text-accent-cyan",
   neutral: "border-line bg-white/[0.04] text-ink-muted",
-  success: "border-success/30 bg-success/10 text-emerald-200",
-  warning: "border-warning/30 bg-warning/10 text-amber-200",
+  success: "border-success/30 bg-success/10 text-success",
+  warning: "border-warning/30 bg-warning/10 text-warning",
   outline: "border-line-strong bg-transparent text-ink-muted",
 };
 

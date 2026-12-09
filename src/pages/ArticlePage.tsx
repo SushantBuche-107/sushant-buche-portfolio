@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { MdxPost } from "@/components/blog/MdxPost";
 import GithubSlugger from "github-slugger";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -10,16 +12,10 @@ import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { formatFullDate, formatReadingTime } from "@/lib/format";
-import {
-  getArticleBySlug,
-  getRelatedArticles,
-} from "@/lib/portfolio";
+import { getArticleBySlug, getRelatedArticles } from "@/lib/portfolio";
 import { getSafeAssetUrl, getSafeExternalUrl, isExternalHref } from "@/lib/url";
 import { Seo } from "@/lib/seo";
-import {
-  createArticleJsonLd,
-  createBreadcrumbJsonLd,
-} from "@/lib/seo-jsonld";
+import { createArticleJsonLd, createBreadcrumbJsonLd } from "@/lib/seo-jsonld";
 import type { Article } from "@/types/portfolio";
 import NotFoundPage from "@/pages/NotFoundPage";
 
@@ -81,16 +77,42 @@ function getSafeMarkdownHref(href?: string): string | undefined {
   return getSafeExternalUrl(href);
 }
 
+const archive = import.meta.glob<string>("../content/archive/*.md", {
+  query: "?raw",
+  import: "default",
+});
+
 export default function ArticlePage(): React.ReactElement {
   const { slug } = useParams();
   const article = getArticleBySlug(slug);
 
+  const [archived, setArchived] = useState<{ slug: string; body: string }>();
+  const [loadError, setLoadError] = useState<string>();
+  const archivedSlug = article?.headings ? undefined : article?.slug;
+  useEffect(() => {
+    const load = archive[`../content/archive/${archivedSlug}.md`];
+    if (!archivedSlug || !load) return;
+    let current = true;
+    void load().then(
+      (body) => {
+        if (current) setArchived({ slug: archivedSlug, body });
+      },
+      () => {
+        if (current) setLoadError(archivedSlug);
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [archivedSlug]);
+
   if (!article) return <NotFoundPage />;
+  const body = archived?.slug === slug ? (archived?.body ?? "") : article.body;
 
   const cover = getSafeAssetUrl(article.coverImage);
   const date = formatFullDate(article.publicationDate);
   const readingTime = getReadingTime(article);
-  const headings = extractHeadings(article.body);
+  const headings = article.headings ?? extractHeadings(body);
   const related = getRelatedArticles(article);
 
   return (
@@ -99,7 +121,7 @@ export default function ArticlePage(): React.ReactElement {
         title={article.title}
         description={article.summary}
         path={`/blog/${article.slug}`}
-        image={article.coverImage}
+        image={article.ogImage ?? article.coverImage}
         type="article"
         article={{
           publishedTime: article.publicationDate,
@@ -116,7 +138,7 @@ export default function ArticlePage(): React.ReactElement {
       />
 
       <PageHeader
-        eyebrow="Article"
+        eyebrow={article.category ?? "Article"}
         title={article.title}
         description={article.summary}
         breadcrumbs={[
@@ -149,53 +171,57 @@ export default function ArticlePage(): React.ReactElement {
                 <img
                   src={cover}
                   alt={article.coverAlt?.trim() || `${article.title} cover image`}
-                  width={1280}
-                  height={720}
+                  width={article.ogImage ? 1200 : 1280}
+                  height={article.ogImage ? 630 : 720}
                   className="h-auto w-full"
                 />
               </figure>
             ) : null}
 
             <div className="prose-article max-w-none text-sm sm:text-base">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeSlug, rehypeHighlight]}
-                components={{
-                  a: ({ href, children }) => {
-                    const safeHref = getSafeMarkdownHref(href);
-                    if (!safeHref) return <span>{children}</span>;
-                    const external =
-                      isExternalHref(safeHref) || safeHref.startsWith("http");
-                    return (
-                      <a
-                        href={safeHref}
-                        {...(external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                      >
-                        {children}
-                      </a>
-                    );
-                  },
-                  img: ({ src, alt }) => {
-                    const safeSrc = getSafeAssetUrl(
-                      typeof src === "string" ? src : undefined,
-                    );
-                    if (!safeSrc) return null;
-                    return (
-                      <img
-                        src={safeSrc}
-                        alt={alt?.trim() || ""}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-full rounded-2xl border border-line"
-                      />
-                    );
-                  },
-                }}
-              >
-                {article.body}
-              </ReactMarkdown>
+              {article.headings ? (
+                <MdxPost slug={article.slug} />
+              ) : loadError === slug ? (
+                <p role="alert">The article could not load. Refresh to try again.</p>
+              ) : !body ? (
+                <p role="status">Loading article…</p>
+              ) : (
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  rehypePlugins={[rehypeSlug, rehypeHighlight]}
+                  components={{
+                    pre: (props) => <pre {...props} tabIndex={0} aria-label="Code example" />,
+                    a: ({ href, children }) => {
+                      const safeHref = getSafeMarkdownHref(href);
+                      if (!safeHref) return <span>{children}</span>;
+                      const external = isExternalHref(safeHref) || safeHref.startsWith("http");
+                      return (
+                        <a
+                          href={safeHref}
+                          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
+                          {children}
+                        </a>
+                      );
+                    },
+                    img: ({ src, alt }) => {
+                      const safeSrc = getSafeAssetUrl(typeof src === "string" ? src : undefined);
+                      if (!safeSrc) return null;
+                      return (
+                        <img
+                          src={safeSrc}
+                          alt={alt?.trim() || ""}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-auto w-full rounded-2xl border border-line"
+                        />
+                      );
+                    },
+                  }}
+                >
+                  {body}
+                </ReactMarkdown>
+              )}
             </div>
 
             <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
@@ -208,7 +234,7 @@ export default function ArticlePage(): React.ReactElement {
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan transition-colors hover:text-cyan-200"
+                className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-accent-cyan transition-colors hover:text-accent-cyan"
               >
                 Discuss this topic
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

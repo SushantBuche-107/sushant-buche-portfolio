@@ -17,3 +17,7 @@ Thumbs.db
 
 .vercel
 .env*
+!.env.example
+/public/rss.xml
+/public/sitemap.xml
+/public/draco/

@@ -2,17 +2,9 @@ import { ChevronDown, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge, TechBadge } from "@/components/ui/badge";
 import { formatMonthYear } from "@/lib/format";
-import {
-  getProjectBySlug,
-  getProjectPath,
-  getVisibleExperience,
-} from "@/lib/portfolio";
+import { getProjectBySlug, getProjectPath, getVisibleExperience } from "@/lib/portfolio";
 
-export function ExperienceTimeline({
-  limit,
-}: {
-  limit?: number;
-}): React.ReactElement | null {
+export function ExperienceTimeline({ limit }: { limit?: number }): React.ReactElement | null {
   const allRecords = getVisibleExperience();
   const records = limit ? allRecords.slice(0, limit) : allRecords;
 
@@ -22,17 +14,12 @@ export function ExperienceTimeline({
     <ol className="relative ml-2 border-l border-line">
       {records.map((record) => {
         const start = formatMonthYear(record.startDate);
-        const end = record.current
-          ? "Present"
-          : formatMonthYear(record.endDate, "Present");
+        const end = record.current ? "Present" : formatMonthYear(record.endDate, "Present");
         const relatedProjects = (record.relatedProjects ?? [])
           .map((slug) => getProjectBySlug(slug))
-          .filter((project): project is NonNullable<typeof project> =>
-            Boolean(project),
-          );
+          .filter((project): project is NonNullable<typeof project> => Boolean(project));
         const hasDetails =
-          (record.responsibilities?.length ?? 0) > 0 ||
-          (record.achievements?.length ?? 0) > 0;
+          (record.responsibilities?.length ?? 0) > 0 || (record.achievements?.length ?? 0) > 0;
 
         return (
           <li key={record.id} className="relative pb-8 pl-7 last:pb-0">
@@ -46,14 +33,10 @@ export function ExperienceTimeline({
                   {start} — {end}
                 </p>
                 {record.current ? <Badge variant="success">Current</Badge> : null}
-                {record.arrangement ? (
-                  <Badge variant="neutral">{record.arrangement}</Badge>
-                ) : null}
+                {record.arrangement ? <Badge variant="neutral">{record.arrangement}</Badge> : null}
               </div>
 
-              <h3 className="mt-2 font-display text-lg font-semibold text-ink">
-                {record.role}
-              </h3>
+              <h3 className="mt-2 font-display text-lg font-semibold text-ink">{record.role}</h3>
               <p className="mt-0.5 text-sm text-ink-muted">{record.employer}</p>
               {record.location ? (
                 <p className="mt-1 flex items-center gap-1.5 text-[0.7rem] text-ink-faint">
@@ -62,9 +45,7 @@ export function ExperienceTimeline({
                 </p>
               ) : null}
 
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                {record.summary}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">{record.summary}</p>
 
               {hasDetails ? (
                 <details className="group mt-4 rounded-xl border border-line bg-background/40">
@@ -126,7 +107,7 @@ export function ExperienceTimeline({
                     <li key={project.slug}>
                       <Link
                         to={getProjectPath(project.slug)}
-                        className="rounded-sm text-xs text-accent-cyan transition-colors hover:text-cyan-200"
+                        className="rounded-sm text-xs text-accent-cyan transition-colors hover:text-accent-cyan"
                       >
                         {project.title}
                       </Link>

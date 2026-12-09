@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "framer-motion";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -44,6 +45,9 @@ export function AppFrame(): React.ReactElement {
           </Suspense>
         </main>
         <SiteFooter />
+        {import.meta.env.VITE_ANALYTICS_ENABLED === "true" ? (
+          <Analytics beforeSend={(event) => ({ ...event, url: event.url.split(/[?#]/)[0] })} />
+        ) : null}
       </div>
     </MotionConfig>
   );

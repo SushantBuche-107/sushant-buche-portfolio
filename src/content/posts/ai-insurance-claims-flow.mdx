@@ -1,0 +1,63 @@
+---
+{"slug": "ai-insurance-claims-flow", "title": "Inside an insurance claims flow: where AI can turn days of waiting into minutes of preparation", "category": "InsurTech", "tags": ["claims", "ocr", "workflow"], "summary": "Map a claims pipeline from intake to a prepared review packet, with human approval.", "coverIdea": "A stack of claim forms split into evidence and reviewer notes", "coverAlt": "A stack of claim forms split into evidence and reviewer notes", "publicationDate": "2026-12-06", "popular": false, "published": true}
+---
+## Find the waiting time
+
+“Can AI cut claims processing from days to minutes?” is a useful question once you draw a line around the work. Preparing a clean review packet and reaching a legally and operationally sound claim decision are different tasks. A model might accelerate transcription and document sorting. A missing report or required review can still take time. Before promising an outcome, time the stages independently and decide which waiting time your proposed change can influence.
+
+I would map a fictional claim from first notice of loss to the first reviewer handoff. Start with one claim type and a document checklist agreed with the operations owner. Ask staff to highlight when they copy information, switch systems, wait for a document, or stop to make a judgment. The first release can remove repetition while preserving the decision rights people depend on today. Use synthetic records for demos and tests.
+
+## Model the pipeline around evidence
+
+| Stage | Writes | Example review case |
+| --- | --- | --- |
+| Intake | Claim reference, source event and receipt | No matching policy reference |
+| OCR | Candidate values, confidence and page coordinates | Photo cropped at the date |
+| Validation | Findings and policy version | Dates conflict with an attached form |
+| Fraud screening | Reason-coded review signal | Similar documents on two unrelated claims |
+| Approval | Reviewer decision and evidence | Manual override with recorded reason |
+
+Keep the original document, the extracted candidate, and the reviewed value distinct. If a reviewer edits the loss date, a later OCR run shouldn't overwrite their review. Link the reviewed value to its sources and record whether it came from the document, an authoritative system, or a conversation. At a minimum, the UI should tell the reviewer what input the system used to propose a value.
+
+One noisy scan can make a form parser confident about a value on the wrong line. Regular expressions help check structure but can't tell you whether a correct-looking date refers to the loss or to a signature. Use field-level validation and select a source precedence rule. Where two reliable values disagree, open a review item rather than quietly picking the first one.
+
+## Write a transition reviewers can explain
+
+```ts
+function nextTask(claim: {
+  requiredFieldsVerified: boolean;
+  hasReviewSignal: boolean;
+  policyConflict: boolean;
+}) {
+  if (!claim.requiredFieldsVerified) return "verify-document";
+  if (claim.policyConflict) return "review-policy-evidence";
+  if (claim.hasReviewSignal) return "specialist-review";
+  return "adjuster-review";
+}
+```
+
+Distinguish a system finding from a decision outcome. A duplicate-looking invoice may be a follow-up submission or two unrelated invoices printed from the same template. Show the contributing evidence and send the signal to a review queue. Avoid routing rules that equate an OCR score with policy eligibility. Each transition should state how to recover, who owns it, and what the customer can supply to move forward.
+
+<TutorialDemo kind="claims" />
+
+## Retry individual stages
+
+Use a stable document identifier and a versioned extraction task. Store the input checksum, parser version, and extraction outcome. If a worker retries after a transient OCR error, it should operate on the same attempt identity and avoid adding a second validated result. When a reviewer explicitly requests a fresh pass, create a new version and keep both runs visible. Keep your external status notifications behind an outbox so internal processing and customer messaging can be reconciled independently.
+
+Test a scanned file that partly uploads, a legitimate duplicate file, and one provider result that arrives after a reviewer completed a task. The last test tends to surface whether a stage has authority to replace a downstream decision. It may be useful to attach late evidence to the record as an item for review. Accepting it as authoritative automatically can corrupt a decision that already has an audit trail.
+
+## Measure review readiness
+
+Choose start and end events before reporting speed. For example, start at “complete packet received” and end at “reviewer opens a packet with all mandatory fields.” Report missing-packet waits separately. Compare like claim types and input quality, and document what the human still has to verify. Track manual rework and time to correct a bad automated suggestion, since fast initial extraction can simply shift work into the review queue.
+
+I would run the model in shadow mode with a comparison against a human-prepared packet. Review disagreements together and note whether they came from poor scans, parser misses, validation logic, or changed policy data. Keep release and model versions in the record. A measured claim about overall case time requires a comparison covering the full approval path. If publishing a performance statement, use “[VERIFY: scoped processing time, comparison cohort, and measurement window]” until evidence supports it.
+
+## Make the reviewer screen earn its space
+
+Surface the exact page and highlight coordinates for each extracted field. Let a reviewer find the original document without hunting through a list of attachment names. Keep a short reason selector plus free text for unusual corrections. Put the status and next action near the primary controls. If an item was escalated to a fraud specialist, avoid labeling the claimant or giving the appearance that a final determination has been made.
+
+When the system is unavailable, the reviewer should have a manual path with the same decision and audit requirements. Walk through one complete claim using that path before launching the automated one. You want a team that can trust the flow on a normal day and can still keep cases moving when a provider is down.
+
+## Give customers a status they can use
+
+“Processing” may cover several different tasks. A better update might say that the team received the forms and needs a clearer copy of one page. Have operations review each outward-facing status and agree which internal events may produce it. A finding from fraud screening belongs in the authorized review queue, with its own rules for if and how it informs any outward communication. For simulation, send the same uploaded document twice and assert that both receipts reference the same case. Then intentionally reverse one worker event and confirm the public status stays accurate. A clean progress display depends on the workflow writing dependable events.

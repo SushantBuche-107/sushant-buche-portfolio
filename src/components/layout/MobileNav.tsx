@@ -4,11 +4,7 @@ import { createPortal } from "react-dom";
 import { Link, NavLink } from "react-router-dom";
 import { ActionLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import {
-  getPersonalProfile,
-  getResumeUrl,
-  getVisibleNavigation,
-} from "@/lib/portfolio";
+import { getPersonalProfile, getResumeUrl, getVisibleNavigation } from "@/lib/portfolio";
 
 const panelId = "mobile-navigation-panel";
 
@@ -75,7 +71,7 @@ export function MobileNav({
   if (!open || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[70] lg:hidden">
+    <div className="fixed inset-0 z-[70] xl:hidden">
       <div
         className="absolute inset-0 bg-background/80 backdrop-blur-sm"
         aria-hidden="true"
@@ -91,12 +87,8 @@ export function MobileNav({
       >
         <div className="flex items-center justify-between border-b border-line pb-4">
           <div>
-            <p className="font-display text-sm font-semibold text-ink">
-              {personal.name}
-            </p>
-            <p className="mt-0.5 text-[0.68rem] text-ink-faint">
-              {personal.title}
-            </p>
+            <p className="font-display text-sm font-semibold text-ink">{personal.name}</p>
+            <p className="mt-0.5 text-[0.68rem] text-ink-faint">{personal.title}</p>
           </div>
           <button
             ref={closeRef}

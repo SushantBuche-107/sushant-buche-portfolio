@@ -1,0 +1,57 @@
+---
+{"slug": "three-years-developer-lessons", "title": "Lessons from 3 years as a developer: mistakes, wins, and what I’d tell my younger self", "category": "Career", "tags": ["career", "debugging", "software engineering"], "summary": "Practical habits for owning an API change, a slow query, and a handoff.", "coverIdea": "A notebook with an API trace, query plan, and review checklist", "coverAlt": "A notebook with an API trace, query plan, and review checklist", "publicationDate": "2026-12-01", "popular": false, "published": true}
+---
+## Make the request easier to test
+
+A lesson I keep coming back to is that “make this reliable” is an incomplete ticket. Reliable for whom, during what action, and what should happen if the promise fails? When I work on an API integration, I want a testable sentence about the user and information involved. For example, “A repeated acceptance event should leave the operator with one document task, even if our first response was lost.” That sentence gives a reviewer something concrete to challenge.
+
+I would tell a younger me to write the expected behavior before digging through all the code. When the existing behavior is unclear, record a normal example and a failure example, then find an owner who can clarify the difference. This also makes a bug report easier to hand over. You can name the input, current output and expected output without requiring the other person to interpret a pile of logs.
+
+## Follow one identifier
+
+At first it's tempting to read every log around an error and hope the cause jumps out. I prefer to follow one request or event identifier across the systems involved. Identify which messages apply to the same attempt and which belong to a different attempt of the same business operation. One trace may show a clean HTTP response when another worker has already rejected the downstream task.
+
+```csharp
+logger.LogInformation(
+    "Workflow {EventId} entered {Stage} on attempt {Attempt}",
+    eventId, stage, attempt);
+```
+
+Use stable fields that operators can query, and avoid including whole payloads or documents in logs. A separate event id and attempt count help investigate retries while keeping personal or customer data out of routine traces. Where a dependency assigns its own reference, add that as a linked field once it is known. This makes the incident timeline easier to assemble without guessing based on time alone.
+
+## Ask the database what it did
+
+With a slow SQL query, I would start with representative inputs and the actual plan if it is safe to capture. Check whether the row counts look plausible and whether filters behave differently on common and rare values. A change that helps one example may hurt another, and a query that waits on locks will need a different fix from one doing unnecessary reads.
+
+Before adding an index, ask which workload pays for maintaining it. An index that looks good on a read-heavy fixture can create extra write work. Document your baseline, environment, and representative parameters and rerun the same measurement after the change. A careful query review is a win even when you conclude that the delay comes from another stage. It saves the next person from investigating the same idea again.
+
+<TutorialDemo kind="career" />
+
+## Leave better handoffs
+
+| Situation | What to write down |
+| --- | --- |
+| Feature ready for review | User path, example inputs, observable result |
+| Dependency missing | Expected owner, missing input, dependent stage |
+| Incident mitigated | Evidence, change applied, remaining follow-up |
+| Behavior intentionally unchanged | Cases the next change should continue to support |
+
+A handoff should make sense when its author isn't online. Include the environment and a safe way to retrieve the relevant evidence. If an issue is staged for testing, give the tester a feature entry point and at least one case where it should refuse or pause. A short note with these details is more useful than a long timeline of conversations. The note also creates continuity when people join the work at different times.
+
+Break updates into progress and outcome. “The worker now records the pending state in staging” is concrete progress. “The full flow passed” needs evidence that the downstream steps happened. People plan releases based on these updates, so label the scope accurately. A local test, a staging exercise and a deployed production check answer different questions.
+
+## Make learning repeatable
+
+I like extracting a small reusable idea from each investigation. It might be a test that fails on duplicate callbacks, a few example rows for checking reconciliation, or a one-line reminder to capture a plan before tuning. Put that artifact close to the code and name it after the behavior. The next person should be able to rerun it without asking you to reconstruct a production problem.
+
+When a change is too broad to verify, try moving one piece at a time. Leave a boundary where the old behavior can still run while you validate the new behavior. This can be as simple as a configuration flag or a comparison between two query paths. A rollback is more believable when you know which state can survive a switch and which needs a migration.
+
+## Keep the feedback loop short
+
+If someone points out a wrong assumption, connect it to the test or checklist that could catch it next time. If the issue only appears in a particular environment, collect the smallest explanation you can verify. People remember the neat fix; the team often gets more value from understanding why the earlier behavior seemed correct, what evidence changed the picture, and where that evidence now lives.
+
+What I’d tell my younger self is to spend less time trying to look certain. Show the query, the failing case, the unknown input, or the review step. Ask a direct question while it is still cheap to change the approach. Being clear about the edge of your knowledge often makes the work faster for everybody, and it makes the finished behavior easier to operate.
+
+## Revisit a change after it ships
+
+Schedule a look at the evidence after deployment, especially for a change to an integration or database workload. Compare the outcomes you wrote down in the ticket with the cases users are actually sending. Keep a note of how to back out a configuration change, who owns that action, and what evidence would trigger it. If the behavior is stable, leave the verification steps in the runbook or a test. If something is still unclear, record the specific observation you need next. This habit keeps a release from being the last time anyone checks whether the original problem was actually solved.

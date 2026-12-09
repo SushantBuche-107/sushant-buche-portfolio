@@ -51,10 +51,10 @@ describe("portfolio content selectors", () => {
   it("publishes experience and articles without inventing a resume file", () => {
     expect(getResumeUrl()).toBeUndefined();
     expect(getVisibleExperience()).toHaveLength(1);
-    expect(getPublishedArticles()).toHaveLength(5);
-    expect(
-      getArticleBySlug("yaml-defined-ai-workflows-agentflow")?.title,
-    ).toMatch(/yaml-defined ai workflows/i);
+    expect(getPublishedArticles()).toHaveLength(15);
+    expect(getArticleBySlug("yaml-defined-ai-workflows-agentflow")?.title).toMatch(
+      /yaml-defined ai workflows/i,
+    );
     expect(getArticleBySlug("anything")).toBeUndefined();
   });
 

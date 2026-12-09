@@ -19,6 +19,7 @@ import {
   getContactEndpoint,
   getEffectiveContactMode,
   getPersonalProfile,
+  getResumeUrl,
 } from "@/lib/portfolio";
 import { Seo } from "@/lib/seo";
 import { createBreadcrumbJsonLd } from "@/lib/seo-jsonld";
@@ -29,6 +30,7 @@ export default function ContactPage(): React.ReactElement {
   const mode = getEffectiveContactMode();
   const endpoint = getContactEndpoint();
   const personal = getPersonalProfile();
+  const resume = getResumeUrl();
   const isFormAvailable = mode === "endpoint" || mode === "mailto";
 
   return (
@@ -46,7 +48,7 @@ export default function ContactPage(): React.ReactElement {
       <PageHeader
         eyebrow="Contact"
         title="Start a conversation"
-        description="For roles, collaborations, or technical questions, use the configured contact options below. Direct contact details are only shown when they have been published."
+        description="Hiring, building something interesting, or want to talk about a tutorial? I’d love to hear from you."
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
       />
 
@@ -58,9 +60,21 @@ export default function ContactPage(): React.ReactElement {
                 mode={mode}
                 endpoint={endpoint}
                 email={channels.email}
-                successMessage={contact.successMessage}
-                formIntro={contact.formIntro}
-                privacyNote={contact.privacyNote}
+                successMessage={
+                  mode === "endpoint"
+                    ? "Thanks for writing. Your message was sent."
+                    : contact.successMessage
+                }
+                formIntro={
+                  mode === "endpoint"
+                    ? "Tell me a little about what you have in mind."
+                    : contact.formIntro
+                }
+                privacyNote={
+                  mode === "endpoint"
+                    ? "I use your email address to reply to this message."
+                    : contact.privacyNote
+                }
               />
             ) : (
               <div className="surface-card rounded-2xl p-6 sm:p-8">
@@ -112,11 +126,7 @@ export default function ContactPage(): React.ReactElement {
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                           {channels.email}
                         </a>
-                        <CopyButton
-                          text={channels.email}
-                          label="Copy email"
-                          copiedLabel="Copied"
-                        />
+                        <CopyButton text={channels.email} label="Copy email" copiedLabel="Copied" />
                       </div>
                     </div>
                   ) : null}
@@ -128,6 +138,15 @@ export default function ContactPage(): React.ReactElement {
                     </div>
                   ) : null}
 
+                  {resume ? (
+                    <ActionLink href={resume} download variant="outline" size="sm">
+                      <FileText size={16} aria-hidden="true" /> Download resume
+                    </ActionLink>
+                  ) : (
+                    <ActionLink to="/resume" variant="outline" size="sm">
+                      View printable resume
+                    </ActionLink>
+                  )}
                   {channels.bookingUrl ? (
                     <ActionLink
                       href={channels.bookingUrl}
@@ -149,9 +168,8 @@ export default function ContactPage(): React.ReactElement {
                 </div>
               ) : (
                 <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-                  No public contact channel has been configured yet. This is
-                  intentional: the site does not present placeholder links or a form
-                  that cannot deliver a message.
+                  No public contact channel has been configured yet. This is intentional: the site
+                  does not present placeholder links or a form that cannot deliver a message.
                 </p>
               )}
             </Card>
@@ -170,15 +188,24 @@ export default function ContactPage(): React.ReactElement {
               </h2>
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink-muted">
                 <li className="flex gap-2">
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success"
+                    aria-hidden="true"
+                  />
                   Full-stack .NET and backend engineering roles
                 </li>
                 <li className="flex gap-2">
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success"
+                    aria-hidden="true"
+                  />
                   API, data, and integration-heavy product work
                 </li>
                 <li className="flex gap-2">
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success"
+                    aria-hidden="true"
+                  />
                   Technical conversations about architecture and delivery
                 </li>
               </ul>

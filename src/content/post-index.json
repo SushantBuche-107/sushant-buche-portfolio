@@ -1,0 +1,567 @@
+[
+  {
+    "slug": "ai-indian-agriculture",
+    "title": "How AI is changing Indian agriculture: from satellite images to farmer WhatsApp bots",
+    "category": "AgriTech",
+    "tags": [
+      "agriculture",
+      "geospatial",
+      "advisory"
+    ],
+    "summary": "Follow one advisory from a satellite observation to a message a grower can use.",
+    "coverIdea": "Patchwork fields beneath a satellite beside a Marathi chat bubble",
+    "coverAlt": "Satellite → Field check → Advisory",
+    "publicationDate": "2026-12-09",
+    "popular": true,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/ai-indian-agriculture-cover.svg",
+    "ogImage": "/blog/ai-indian-agriculture-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "start-with-the-decision",
+        "text": "Start with the decision",
+        "depth": 2
+      },
+      {
+        "id": "what-the-satellite-actually-tells-you",
+        "text": "What the satellite actually tells you",
+        "depth": 2
+      },
+      {
+        "id": "a-path-from-imagery-to-chat",
+        "text": "A path from imagery to chat",
+        "depth": 2
+      },
+      {
+        "id": "turn-uncertainty-into-a-useful-reply",
+        "text": "Turn uncertainty into a useful reply",
+        "depth": 2
+      },
+      {
+        "id": "design-for-the-field",
+        "text": "Design for the field",
+        "depth": 2
+      },
+      {
+        "id": "pilot-with-a-feedback-loop",
+        "text": "Pilot with a feedback loop",
+        "depth": 2
+      },
+      {
+        "id": "handle-the-quiet-cases",
+        "text": "Handle the quiet cases",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "ai-insurance-claims-flow",
+    "title": "Inside an insurance claims flow: where AI can turn days of waiting into minutes of preparation",
+    "category": "InsurTech",
+    "tags": [
+      "claims",
+      "ocr",
+      "workflow"
+    ],
+    "summary": "Map a claims pipeline from intake to a prepared review packet, with human approval.",
+    "coverIdea": "A stack of claim forms split into evidence and reviewer notes",
+    "coverAlt": "Intake → OCR + verify → Adjuster",
+    "publicationDate": "2026-12-06",
+    "popular": false,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/ai-insurance-claims-flow-cover.svg",
+    "ogImage": "/blog/ai-insurance-claims-flow-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "find-the-waiting-time",
+        "text": "Find the waiting time",
+        "depth": 2
+      },
+      {
+        "id": "model-the-pipeline-around-evidence",
+        "text": "Model the pipeline around evidence",
+        "depth": 2
+      },
+      {
+        "id": "write-a-transition-reviewers-can-explain",
+        "text": "Write a transition reviewers can explain",
+        "depth": 2
+      },
+      {
+        "id": "retry-individual-stages",
+        "text": "Retry individual stages",
+        "depth": 2
+      },
+      {
+        "id": "measure-review-readiness",
+        "text": "Measure review readiness",
+        "depth": 2
+      },
+      {
+        "id": "make-the-reviewer-screen-earn-its-space",
+        "text": "Make the reviewer screen earn its space",
+        "depth": 2
+      },
+      {
+        "id": "give-customers-a-status-they-can-use",
+        "text": "Give customers a status they can use",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "crop-disease-vision",
+    "title": "Building a crop-disease detector with a vision model: a practical walkthrough",
+    "category": "AgriTech",
+    "tags": [
+      "computer vision",
+      "python",
+      "evaluation"
+    ],
+    "summary": "Build a photo triage pipeline that knows when to ask for help.",
+    "coverIdea": "A leaf with a close-up crop and three evidence cards",
+    "coverAlt": "Photo → Quality gate → Triage",
+    "publicationDate": "2026-12-08",
+    "popular": false,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/crop-disease-vision-cover.svg",
+    "ogImage": "/blog/crop-disease-vision-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "make-the-first-version-small",
+        "text": "Make the first version small",
+        "depth": 2
+      },
+      {
+        "id": "build-a-dataset-you-can-audit",
+        "text": "Build a dataset you can audit",
+        "depth": 2
+      },
+      {
+        "id": "put-a-quality-gate-before-inference",
+        "text": "Put a quality gate before inference",
+        "depth": 2
+      },
+      {
+        "id": "make-abstention-explicit",
+        "text": "Make abstention explicit",
+        "depth": 2
+      },
+      {
+        "id": "inspect-the-mistakes-that-matter",
+        "text": "Inspect the mistakes that matter",
+        "depth": 2
+      },
+      {
+        "id": "ship-a-reviewable-experiment",
+        "text": "Ship a reviewable experiment",
+        "depth": 2
+      },
+      {
+        "id": "give-the-reviewer-a-useful-comparison",
+        "text": "Give the reviewer a useful comparison",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "finance-flow-ledgers",
+    "title": "Designing a finance flow: ledgers, idempotency, and reconciliation explained simply",
+    "category": "FinTech",
+    "tags": [
+      "ledger",
+      "idempotency",
+      "sql"
+    ],
+    "summary": "Follow one payment across request retries, balanced entries, and a statement feed.",
+    "coverIdea": "Two balanced stacks of rupee coins with a receipt between them",
+    "coverAlt": "Intent → Journal → Reconcile",
+    "publicationDate": "2026-12-07",
+    "popular": true,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/finance-flow-ledgers-cover.svg",
+    "ogImage": "/blog/finance-flow-ledgers-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "follow-one-payment",
+        "text": "Follow one payment",
+        "depth": 2
+      },
+      {
+        "id": "record-what-moved",
+        "text": "Record what moved",
+        "depth": 2
+      },
+      {
+        "id": "treat-the-client-key-as-a-contract",
+        "text": "Treat the client key as a contract",
+        "depth": 2
+      },
+      {
+        "id": "keep-webhook-ordering-separate-from-delivery-ordering",
+        "text": "Keep webhook ordering separate from delivery ordering",
+        "depth": 2
+      },
+      {
+        "id": "reconcile-against-a-real-boundary",
+        "text": "Reconcile against a real boundary",
+        "depth": 2
+      },
+      {
+        "id": "define-done-in-terms-a-finance-operator-can-test",
+        "text": "Define done in terms a finance operator can test",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "first-n8n-agent-workflow",
+    "title": "AI automation for beginners: build your first agent workflow with n8n and an LLM",
+    "category": "AI Automation",
+    "tags": [
+      "n8n",
+      "llm",
+      "workflows"
+    ],
+    "summary": "Build a bounded inbox triage workflow with retries and a human review step.",
+    "coverIdea": "A branching node graph with one approval checkpoint",
+    "coverAlt": "Inbox → Classify → Human review",
+    "publicationDate": "2026-12-05",
+    "popular": false,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/first-n8n-agent-workflow-cover.svg",
+    "ogImage": "/blog/first-n8n-agent-workflow-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "pick-a-bounded-job",
+        "text": "Pick a bounded job",
+        "depth": 2
+      },
+      {
+        "id": "make-the-first-workflow-visible",
+        "text": "Make the first workflow visible",
+        "depth": 2
+      },
+      {
+        "id": "validate-the-output-before-branching",
+        "text": "Validate the output before branching",
+        "depth": 2
+      },
+      {
+        "id": "keep-a-reviewer-in-the-loop",
+        "text": "Keep a reviewer in the loop",
+        "depth": 2
+      },
+      {
+        "id": "handle-failure-before-adding-tools",
+        "text": "Handle failure before adding tools",
+        "depth": 2
+      },
+      {
+        "id": "compare-it-with-doing-the-work-by-hand",
+        "text": "Compare it with doing the work by hand",
+        "depth": 2
+      },
+      {
+        "id": "make-the-demo-repeatable",
+        "text": "Make the demo repeatable",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "rag-policy-documents",
+    "title": "RAG explained with a real example: chat with your policy documents",
+    "category": "AI Automation",
+    "tags": [
+      "rag",
+      "retrieval",
+      "policy documents"
+    ],
+    "summary": "Build a cited answer flow using a realistic, fictional policy set.",
+    "coverIdea": "A policy binder with cited sections connected to an answer bubble",
+    "coverAlt": "Question → Retrieve → Cite",
+    "publicationDate": "2026-12-04",
+    "popular": true,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/rag-policy-documents-cover.svg",
+    "ogImage": "/blog/rag-policy-documents-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "start-with-two-versions-of-a-policy",
+        "text": "Start with two versions of a policy",
+        "depth": 2
+      },
+      {
+        "id": "preserve-context-during-indexing",
+        "text": "Preserve context during indexing",
+        "depth": 2
+      },
+      {
+        "id": "retrieve-within-the-right-scope",
+        "text": "Retrieve within the right scope",
+        "depth": 2
+      },
+      {
+        "id": "generate-an-answer-with-inspectable-references",
+        "text": "Generate an answer with inspectable references",
+        "depth": 2
+      },
+      {
+        "id": "evaluate-retrieval-separately-from-generation",
+        "text": "Evaluate retrieval separately from generation",
+        "depth": 2
+      },
+      {
+        "id": "plan-for-access-changes-and-rollback",
+        "text": "Plan for access changes and rollback",
+        "depth": 2
+      },
+      {
+        "id": "follow-a-question-that-almost-matches",
+        "text": "Follow a question that almost matches",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "react-three-fiber-performance",
+    "title": "Adding 3D to a website without killing performance",
+    "category": "Web Development",
+    "tags": [
+      "three.js",
+      "react three fiber",
+      "performance"
+    ],
+    "summary": "Start with a poster, then add a small React Three Fiber scene that respects the device.",
+    "coverIdea": "A clay mascot beside a render-budget checklist",
+    "coverAlt": "Poster → 3D scene → Measure",
+    "publicationDate": "2026-12-02",
+    "popular": true,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/react-three-fiber-performance-cover.svg",
+    "ogImage": "/blog/react-three-fiber-performance-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "start-with-the-poster",
+        "text": "Start with the poster",
+        "depth": 2
+      },
+      {
+        "id": "measure-two-kinds-of-work",
+        "text": "Measure two kinds of work",
+        "depth": 2
+      },
+      {
+        "id": "defer-the-whole-scene",
+        "text": "Defer the whole scene",
+        "depth": 2
+      },
+      {
+        "id": "make-depth-inexpensive",
+        "text": "Make depth inexpensive",
+        "depth": 2
+      },
+      {
+        "id": "check-the-long-running-experience",
+        "text": "Check the long-running experience",
+        "depth": 2
+      },
+      {
+        "id": "budget-the-release",
+        "text": "Budget the release",
+        "depth": 2
+      },
+      {
+        "id": "decide-when-to-replace-the-poster",
+        "text": "Decide when to replace the poster",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "responsible-ai-finance-insurance",
+    "title": "Responsible AI in finance and insurance: bias, explainability, and audit trails",
+    "category": "Responsible AI",
+    "tags": [
+      "governance",
+      "explainability",
+      "audit trails"
+    ],
+    "summary": "Design a workflow where a person can explain, contest, and reconstruct an AI-assisted decision.",
+    "coverIdea": "An evidence timeline with a highlighted human override event",
+    "coverAlt": "Evidence → Review → Audit",
+    "publicationDate": "2026-11-30",
+    "popular": false,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/responsible-ai-finance-insurance-cover.svg",
+    "ogImage": "/blog/responsible-ai-finance-insurance-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "start-with-a-smaller-role-for-the-model",
+        "text": "Start with a smaller role for the model",
+        "depth": 2
+      },
+      {
+        "id": "make-the-process-auditable",
+        "text": "Make the process auditable",
+        "depth": 2
+      },
+      {
+        "id": "look-for-unequal-error-and-workload",
+        "text": "Look for unequal error and workload",
+        "depth": 2
+      },
+      {
+        "id": "explain-a-recommendation-from-evidence",
+        "text": "Explain a recommendation from evidence",
+        "depth": 2
+      },
+      {
+        "id": "choose-sensible-release-and-rollback-gates",
+        "text": "Choose sensible release and rollback gates",
+        "depth": 2
+      },
+      {
+        "id": "practice-an-appeal",
+        "text": "Practice an appeal",
+        "depth": 2
+      },
+      {
+        "id": "test-whether-a-reviewer-can-intervene",
+        "text": "Test whether a reviewer can intervene",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "three-years-developer-lessons",
+    "title": "Lessons from 3 years as a developer: mistakes, wins, and what I’d tell my younger self",
+    "category": "Career",
+    "tags": [
+      "career",
+      "debugging",
+      "software engineering"
+    ],
+    "summary": "Practical habits for owning an API change, a slow query, and a handoff.",
+    "coverIdea": "A notebook with an API trace, query plan, and review checklist",
+    "coverAlt": "Observe → Trace → Verify",
+    "publicationDate": "2026-12-01",
+    "popular": false,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/three-years-developer-lessons-cover.svg",
+    "ogImage": "/blog/three-years-developer-lessons-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "make-the-request-easier-to-test",
+        "text": "Make the request easier to test",
+        "depth": 2
+      },
+      {
+        "id": "follow-one-identifier",
+        "text": "Follow one identifier",
+        "depth": 2
+      },
+      {
+        "id": "ask-the-database-what-it-did",
+        "text": "Ask the database what it did",
+        "depth": 2
+      },
+      {
+        "id": "leave-better-handoffs",
+        "text": "Leave better handoffs",
+        "depth": 2
+      },
+      {
+        "id": "make-learning-repeatable",
+        "text": "Make learning repeatable",
+        "depth": 2
+      },
+      {
+        "id": "keep-the-feedback-loop-short",
+        "text": "Keep the feedback loop short",
+        "depth": 2
+      },
+      {
+        "id": "revisit-a-change-after-it-ships",
+        "text": "Revisit a change after it ships",
+        "depth": 2
+      }
+    ]
+  },
+  {
+    "slug": "web-tech-2026",
+    "title": "New web tech in 2026: anchors, scroll timelines, view transitions, and React Server Components",
+    "category": "Web Development",
+    "tags": [
+      "css",
+      "react",
+      "accessibility"
+    ],
+    "summary": "Try four modern tools on one interface and keep a solid fallback for each.",
+    "coverIdea": "A browser window with a pinned panel and a layered page transition",
+    "coverAlt": "HTML → Enhance → Test",
+    "publicationDate": "2026-12-03",
+    "popular": false,
+    "published": true,
+    "body": "",
+    "coverImage": "/blog/web-tech-2026-cover.svg",
+    "ogImage": "/blog/web-tech-2026-og.png",
+    "readingTimeMinutes": 5,
+    "headings": [
+      {
+        "id": "build-one-small-page",
+        "text": "Build one small page",
+        "depth": 2
+      },
+      {
+        "id": "attach-the-panel-to-what-opened-it",
+        "text": "Attach the panel to what opened it",
+        "depth": 2
+      },
+      {
+        "id": "tie-decorative-progress-to-scrolling",
+        "text": "Tie decorative progress to scrolling",
+        "depth": 2
+      },
+      {
+        "id": "smooth-just-one-transition",
+        "text": "Smooth just one transition",
+        "depth": 2
+      },
+      {
+        "id": "decide-what-belongs-on-the-server",
+        "text": "Decide what belongs on the server",
+        "depth": 2
+      },
+      {
+        "id": "a-short-experiment-plan",
+        "text": "A short experiment plan",
+        "depth": 2
+      },
+      {
+        "id": "try-the-ordinary-failure-modes",
+        "text": "Try the ordinary failure modes",
+        "depth": 2
+      }
+    ]
+  }
+]

@@ -32,10 +32,7 @@ export function ResumeView(): React.ReactElement {
 
   const summary = resume.summary.trim() || personal.bio.trim();
   const skillsText = skills
-    .map(
-      (category) =>
-        `${category.name}: ${category.items.map((item) => item.name).join(", ")}`,
-    )
+    .map((category) => `${category.name}: ${category.items.map((item) => item.name).join(", ")}`)
     .join("\n");
   const contactLinks = channels.socials.filter((social) => social.key !== "email");
 
@@ -49,12 +46,7 @@ export function ResumeView(): React.ReactElement {
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download PDF
               </ActionLink>
-              <ActionLink
-                href={resumeUrl}
-                external
-                variant="secondary"
-                size="md"
-              >
+              <ActionLink href={resumeUrl} external variant="secondary" size="md">
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 Open in new tab
               </ActionLink>
@@ -91,16 +83,14 @@ export function ResumeView(): React.ReactElement {
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 {variant.label}
-                {variant.isDefault ? (
-                  <Badge variant="cyan">Default</Badge>
-                ) : null}
+                {variant.isDefault ? <Badge variant="cyan">Default</Badge> : null}
               </ActionLink>
             ))}
           </div>
         ) : null}
 
         {!resumeUrl ? (
-          <p className="max-w-2xl rounded-xl border border-warning/25 bg-warning/[0.06] px-4 py-3 text-xs leading-relaxed text-amber-100/90">
+          <p className="max-w-2xl rounded-xl border border-warning/25 bg-warning/[0.06] px-4 py-3 text-xs leading-relaxed text-warning">
             {resume.downloadNote}
           </p>
         ) : null}
@@ -113,9 +103,7 @@ export function ResumeView(): React.ReactElement {
               <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-950">
                 {personal.name}
               </h2>
-              <p className="mt-1 text-base font-medium text-slate-700">
-                {personal.title}
-              </p>
+              <p className="mt-1 text-base font-medium text-slate-700">{personal.title}</p>
               <p className="mt-1 text-xs text-slate-500">{personal.location}</p>
             </div>
             <div className="text-xs leading-relaxed text-slate-600 sm:text-right">
@@ -146,9 +134,7 @@ export function ResumeView(): React.ReactElement {
             >
               Professional summary
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700">
-              {summary}
-            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-700">{summary}</p>
           </section>
 
           <section aria-labelledby="resume-skills">
@@ -161,9 +147,7 @@ export function ResumeView(): React.ReactElement {
             <div className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {skills.map((category) => (
                 <div key={category.id} className="break-inside-avoid">
-                  <h4 className="text-xs font-semibold text-slate-800">
-                    {category.name}
-                  </h4>
+                  <h4 className="text-xs font-semibold text-slate-800">{category.name}</h4>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
                     {category.items.map((item) => item.name).join(", ")}
                   </p>
@@ -190,14 +174,10 @@ export function ResumeView(): React.ReactElement {
                       </h4>
                       <p className="text-xs text-slate-500">
                         {formatMonthYear(record.startDate)} —{" "}
-                        {record.current
-                          ? "Present"
-                          : formatMonthYear(record.endDate, "Present")}
+                        {record.current ? "Present" : formatMonthYear(record.endDate, "Present")}
                       </p>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      {record.summary}
-                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{record.summary}</p>
                     {record.achievements?.length ? (
                       <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-600">
                         {record.achievements.map((achievement) => (
@@ -214,9 +194,7 @@ export function ResumeView(): React.ReactElement {
                 <ul className="list-disc space-y-1 pl-4">
                   {about.domains.map((domain) => (
                     <li key={domain.title}>
-                      <span className="font-medium text-slate-800">
-                        {domain.title}:
-                      </span>{" "}
+                      <span className="font-medium text-slate-800">{domain.title}:</span>{" "}
                       {domain.detail}
                     </li>
                   ))}
@@ -236,12 +214,8 @@ export function ResumeView(): React.ReactElement {
               <ul className="mt-3 space-y-3">
                 {projects.map((project) => (
                   <li key={project.slug} className="break-inside-avoid">
-                    <h4 className="text-sm font-semibold text-slate-900">
-                      {project.title}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      {project.summary}
-                    </p>
+                    <h4 className="text-sm font-semibold text-slate-900">{project.title}</h4>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{project.summary}</p>
                     <p className="mt-1 text-[0.68rem] text-slate-500">
                       {project.technologies.join(" · ")}
                     </p>
@@ -266,9 +240,7 @@ export function ResumeView(): React.ReactElement {
                       <h4 className="text-sm font-semibold text-slate-900">
                         {record.qualification}
                       </h4>
-                      {record.year ? (
-                        <p className="text-xs text-slate-500">{record.year}</p>
-                      ) : null}
+                      {record.year ? <p className="text-xs text-slate-500">{record.year}</p> : null}
                     </div>
                     <p className="text-xs text-slate-600">{record.institution}</p>
                   </li>
@@ -288,9 +260,7 @@ export function ResumeView(): React.ReactElement {
               <ul className="mt-3 space-y-2">
                 {certifications.map((record) => (
                   <li key={record.id} className="break-inside-avoid">
-                    <h4 className="text-sm font-semibold text-slate-900">
-                      {record.name}
-                    </h4>
+                    <h4 className="text-sm font-semibold text-slate-900">{record.name}</h4>
                     <p className="text-xs text-slate-600">
                       {record.issuer}
                       {record.year ? ` · ${record.year}` : ""}

@@ -1,94 +1,91 @@
-# Sushant Buche — Portfolio Platform
+# Sushant Buche · Developer Portfolio
 
-A dark-first portfolio for Sushant Buche, a Full Stack .NET Developer. The site presents verified experience through detailed case studies, a recruiter-focused resume, a skills explorer, and an interactive React Three Fiber hero.
+I'm a software developer based in Nagpur. This portfolio brings together my full-stack .NET work, interactive field notes, and design concepts for AgriTech, FinTech, InsurTech, and AI automation.
 
-The first release is a static React single-page application. All public content comes from one typed JSON source; there is no CMS, application backend, or database.
+![Desktop home with the 3D mascot](docs/screenshots/home-desktop.jpg)
+![Light-theme home at 360 pixels](docs/screenshots/home-mobile.jpg)
 
-## Current release status
+[Tablet blog screenshot](docs/screenshots/blog-tablet.jpg)
 
-- All public routes are implemented: home, about, skills, projects, project case studies, experience, resume, blog, contact, and 404.
-- Nine published case studies and five technical articles are available.
-- Contact, social profiles, employer history, education, and project content are populated from verified information. Resume files remain unavailable until a real PDF is supplied.
-- `npm run typecheck`, `npm run lint`, `npm test` (24 tests), `npm run test:e2e`, and `npm run build` pass.
-- The Playwright suite covers Chrome, Edge, Chromium, Firefox, and WebKit at mobile, tablet, laptop, and desktop widths.
-- A sitemap is intentionally skipped until `site.domain` is configured.
+## Run it locally
 
-## Stack
-
-| Layer | Choice |
-| --- | --- |
-| Framework | React 19 + TypeScript 5.9 (strict) |
-| Build | Vite 8 |
-| Routing | React Router 7 |
-| Styling | Tailwind CSS 3.4 with custom design tokens |
-| Motion | Framer Motion 14 |
-| 3D | Three.js, React Three Fiber, Drei |
-| Markdown | React Markdown, remark-gfm, rehype-slug, rehype-highlight |
-| Tests | Vitest 5, React Testing Library, jsdom |
-| Assets | Sharp for Open Graph and icon generation |
-
-## Getting started
-
-Requirements: Node.js 20.19+ or 22.12+ (developed on Node 24) and npm.
+Use **Node.js 24 LTS** and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The dev server prints the local URL. Production output is written to `dist/`.
+| Command                     | Purpose                                                                    |
+| --------------------------- | -------------------------------------------------------------------------- |
+| `npm run dev`               | Start the Vite dev server                                                  |
+| `npm run posts`             | Regenerate the article index, cover diagrams, and social images            |
+| `npm run lint`              | Run ESLint                                                                 |
+| `npm run typecheck`         | Type-check the React app                                                   |
+| `npm test`                  | Run Vitest                                                                 |
+| `npm run build`             | Generate content and metadata, validate TypeScript, and build into `dist/` |
+| `npm run preview`           | Serve the production output locally                                        |
+| `npm run test:e2e`          | Build and run the configured Playwright matrix                             |
+| `npm run format -- <files>` | Format selected source files with Prettier                                 |
 
-## Scripts
+Check Chromium at mobile, tablet, and desktop sizes with the same targets used by CI.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run typecheck` | Run TypeScript without emitting |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the unit test suite once |
-| `npm run test:watch` | Run unit tests in watch mode |
-| `npm run test:e2e` | Build and run cross-browser responsive tests |
-| `npm run build` | Typecheck, generate SEO files, and build for production |
-| `npm run preview` | Preview the production build locally |
-| `npm run seo` | Generate `robots.txt` and, when configured, `sitemap.xml` |
-| `npm run assets` | Regenerate the Open Graph image and icon PNGs |
+```bash
+npx playwright install chromium
+npm run build
+npx playwright test --project=chromium-mobile-small --project=chromium-mobile --project=chromium-tablet --project=chromium-desktop
+```
 
-## Content
+## Where things live
 
-The single source of truth is [`src/data/portfolioData.json`](src/data/portfolioData.json), typed by [`src/types/portfolio.ts`](src/types/portfolio.ts) and read through selectors in [`src/lib/portfolio.ts`](src/lib/portfolio.ts). Pages do not import the JSON directly.
+| Path                                         | Contents                                                                       |
+| -------------------------------------------- | ------------------------------------------------------------------------------ |
+| `src/components/layout/`, `src/styles/`      | Navigation, theme tokens, motion, and focus treatment                          |
+| `src/components/three/`                      | Lazy 3D mascot and skills orbit with 2D fallbacks                              |
+| `src/data/`, `src/types/portfolio.ts`        | Profile and work data, typed concepts, experience milestones, and demo options |
+| `src/content/posts/`, `src/content/archive/` | New MDX tutorials and the original Markdown articles                           |
+| `src/pages/`                                 | React Router pages                                                             |
+| `public/blog/`, `public/models/`             | Article diagrams and sharing images, and the wheat emblem                      |
+| `scripts/`                                   | Content, metadata, asset, and model utilities                                  |
+| `api/`                                       | Vercel functions for contact and newsletter opt-in                             |
 
-Start with [`docs/content-management.md`](docs/content-management.md) before changing content. The most important rules are:
+The theme follows the OS on first visit. The theme and sound preferences stay on the device. Sound starts off. Mobile, reduced-motion, save-data, and constrained devices get the 2D illustration. On supported devices the canvas pauses when offscreen or when the tab is hidden. The hero uses procedural geometry and one local Draco-compressed GLB. The decoder is copied from Three.js at build time and only requested by the desktop scene.
 
-- Never invent employers, dates, degrees, certifications, metrics, project ownership, testimonials, or outcomes.
-- Leave a value blank until it is verified. The UI is designed to hide unconfigured actions.
-- Replace `/og-image.png`, `/projects/portfolio-architecture.svg`, and resume files only with real, appropriate assets.
-- Set `site.domain` only when the production domain is known. Canonical URLs and the sitemap depend on it.
+## Add a blog post
 
-## Routes
+1. Add `src/content/posts/my-post.mdx`. Use the filename without the extension as the slug.
+2. Start with single-line JSON frontmatter between `---` markers. Copy an existing post for the fields `slug`, `title`, `category`, `tags`, `summary`, `coverIdea`, `coverAlt`, `publicationDate`, `popular`, and `published`. The date uses `YYYY-MM-DD`.
+3. Write 900–1,500 words. Use Markdown headings for the table of contents, fenced code blocks, and source links. The cover diagram and PNG share card are generated. Add custom flow labels in `scripts/build-posts.mjs` when the category's default labels don't fit.
+4. For a scenario demo, add an entry to `src/data/tutorial-demos.ts` and render `<TutorialDemo kind="your-entry" />` in the post.
+5. Run `npm run posts` and open the article in dev. Check the heading anchors, code example, keyboard interaction, and share image. Commit the MDX file, index, and generated assets with the change.
 
-| Route | Page |
-| --- | --- |
-| `/` | Home and recruiter overview |
-| `/about` | Background, principles, domains, and focus |
-| `/skills` | Searchable, keyboard-accessible skill explorer |
-| `/projects` | Case study index with URL-synced filters |
-| `/projects/:slug` | Project case study |
-| `/experience` | Experience, education, and credentials |
-| `/resume` | Print-ready resume generated from content |
-| `/blog` | Blog shell with tag filtering |
-| `/blog/:slug` | Markdown article with table of contents |
-| `/contact` | Configured contact channels and form |
-| `*` | Noindex 404 |
+Search uses the title, summary, category, and tags. The **Popular posts** list uses curated entries. RSS includes published posts.
 
-## Deployment
+## Deploy to Vercel
 
-The build is static. Netlify and Vercel configuration are included (`public/_redirects`, `public/_headers`, `vercel.json`). See [`docs/deployment.md`](docs/deployment.md) for the full checklist, including SPA fallback, security headers, domain setup, and post-deploy verification.
+Import the GitHub repository with the Vite preset. The project builds using `npm run build`, serves `dist/`, and exposes the two optional Vercel functions. Set `VITE_SITE_URL` to the canonical public URL or use the Vercel production-project host. The build emits route-specific titles, Open Graph and Twitter metadata, Person and BlogPosting JSON-LD, robots.txt, and RSS. A configured origin enables absolute feed and canonical URLs and the sitemap. A local build without a host writes a local preview feed.
 
-## Documentation
+Copy the names in `.env.example` into the appropriate Vercel environment. Put API credentials into server environment settings only.
 
-- [Architecture](docs/architecture.md)
-- [Content management](docs/content-management.md)
-- [Deployment](docs/deployment.md)
-- [Security](docs/security.md)
-- [Testing and quality](docs/testing.md)
-- [Release report](docs/release-report.md)
+| Feature          | Enable                         | Provider setup                                                                                                                     |
+| ---------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Contact delivery | `VITE_CONTACT_ENABLED=true`    | Verify a Resend sender and set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL`                                      |
+| Newsletter       | `VITE_NEWSLETTER_ENABLED=true` | Configure an enabled Brevo double opt-in template and list, then set `BREVO_API_KEY`, `BREVO_LIST_ID`, and `BREVO_DOI_TEMPLATE_ID` |
+| Analytics        | `VITE_ANALYTICS_ENABLED=true`  | Enable Vercel Web Analytics for the project. The app removes query strings and fragments from tracked URLs                         |
+
+The forms validate inputs and use honeypots. Apply Vercel Firewall rate limits to `POST /api/contact` and `POST /api/subscribe` before enabling public provider-backed submissions. With no provider configured, visitors can still prepare an email in their own email app and follow RSS. To test providers, use `vercel dev` or a Vercel preview and confirm each form delivers the expected email.
+
+## Personalize before publishing
+
+- [ ] Fill in the year-by-year experience notes and approve any previously published metrics and role details.
+- [ ] Replace concept results and links with actual demo URLs, repositories, or measured outcomes as each project ships.
+- [ ] Add a public resume PDF to `public/` and wire up the resume URL in `src/data/portfolioData.json`.
+- [ ] Confirm the public email, GitHub, and LinkedIn. Add a booking URL, X or Bluesky URL, and credentials or certifications when ready.
+- [ ] Replace the portrait with an approved image if needed. Customize the procedural mascot in `HeroScene.tsx` and update the 2D illustration together.
+- [ ] Keep any added GLBs under 1.5 MB each. The existing wheat emblem was exported from `scripts/build-wheat-model.py` and compressed with `gltf-transform draco`.
+- [ ] Review the tutorials and replace draft cover ideas if you add custom cover art. Confirm the intended publication dates.
+- [ ] Configure the canonical domain and optional integrations. Recheck delivery, SEO, accessibility, and Lighthouse on the actual deployment.
+
+## Release targets
+
+Measure Lighthouse on the deployed site at mobile and desktop sizes. Targets are **90+ Performance** and **100 Accessibility, Best Practices, and SEO**. A Lighthouse accessibility score covers automated checks. Verify keyboard navigation, reduced motion, and actual form delivery as well.

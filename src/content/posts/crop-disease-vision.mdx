@@ -1,0 +1,58 @@
+---
+{"slug": "crop-disease-vision", "title": "Building a crop-disease detector with a vision model: a practical walkthrough", "category": "AgriTech", "tags": ["computer vision", "python", "evaluation"], "summary": "Build a photo triage pipeline that knows when to ask for help.", "coverIdea": "A leaf with a close-up crop and three evidence cards", "coverAlt": "A leaf with a close-up crop and three evidence cards", "publicationDate": "2026-12-08", "popular": false, "published": true}
+---
+## Make the first version small
+
+I would start with one crop, one region, and a few categories a subject-matter reviewer can label with confidence. A sprawling dataset is tempting because the result looks more impressive in a dropdown. It also gives a starter project more ways to fail silently. Instead build a small system that can accept a leaf photo, decide whether it's usable, and return a suggestion with a clear next step. Use a separate result for an unsupported crop or a photo without a visible leaf.
+
+Decide what a wrong output would cost. A wrong “please take another photo” wastes time. A confident suggestion of a particular treatment can cause much more damage. Keep treatment out of the classifier response and make it easy to share evidence with a reviewer. A usable prototype can show the predicted class, alternate classes, and what evidence would change the suggestion.
+
+## Build a dataset you can audit
+
+Collect original photo identifiers, source, consent or license, crop variety if known, field identifier, date, capture device, and reviewer label. Use generated fixture images only to exercise the upload and display pipeline. If a real model was trained on artificially clean images, measure its performance separately on operational photos. Label examples like blur and overlapping leaves explicitly rather than quietly deleting them from all splits.
+
+Split by field or capture session, not by shuffled file. Near-duplicates from a burst sequence can make evaluation look excellent even if the model has learned a field background. Keep a separate set from a later season or new site if you can. Ask two reviewers to label the ambiguous subset and preserve disagreement. The disagreement helps define an honest “uncertain” class and gives you a list of examples to revisit as your taxonomy changes.
+
+## Put a quality gate before inference
+
+| Step | Example output | Action |
+| --- | --- | --- |
+| Decode | Dimensions and supported media type | Reject unreadable files |
+| Check quality | Blur, visible leaf area, glare | Request updated photo |
+| Predict | Classes, scores, model version | Apply the chosen threshold |
+| Review | Confirmed or amended label | Add reviewed example to evaluation |
+
+Use deployment-oriented image limits and remove private location metadata before storage is considered. For low connectivity, show file size and let the uploader cancel. On your dataset, test whether automatic resizing removes the spots that make the diagnosis distinguishable. Moving to a smaller input can reduce inference cost, but a result that only works on high-resolution debugging photos has limited value.
+
+A pretrained vision encoder plus a small classifier is a reasonable baseline when labels are limited. Save the exact preprocessing configuration alongside the weights. A versioned service should be able to reproduce the transformation from an accepted image to the tensor the model received.
+
+## Make abstention explicit
+
+```python
+def route_prediction(*, image_clear, label, score, cutoff):
+    if not image_clear:
+        return {"status": "new_photo"}
+    if label == "unknown" or score < cutoff:
+        return {"status": "review"}
+    return {"status": "suggestion", "label": label}
+```
+
+Scores can be poorly calibrated, especially on photos from an unfamiliar device or another season. Do not describe a score as a probability without validating the interpretation. Pick a threshold using the validation set and compare precision and recall at several settings. [Google's classification metrics guide](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall) explains how these change with a threshold. Reserve the evaluation set for checking the final decision. For classes with few examples, document the sample count and check the actual cases rather than reading too much into an aggregate.
+
+<TutorialDemo kind="vision" />
+
+## Inspect the mistakes that matter
+
+Make a review sheet with the image, label, predicted class, quality flags, and reviewer comments. Compare sharp photos with sharp photos so a model comparison isn't just a lighting comparison. Look for patterns across new field IDs, crop varieties, and phone cameras. When a reviewer says a label was assigned using a symptom visible on the underside of a leaf, note that the original single-image request will never see that evidence. A better photo request could address that gap before another training run.
+
+Version the dataset and keep a separate changelog of review corrections. When you change a class definition, test migration of the displayed wording and of saved predictions. Older review notes should still be understandable in the portal. Don't use volunteered follow-up photos for training unless the agreed terms allow it.
+
+## Ship a reviewable experiment
+
+For a portfolio demo, include a handful of licensed images and precomputed sample responses. Keep them visibly labeled and include a failure example, a clean example and an ambiguous one. A real upload service can follow once the consent, diagnostics, storage, reviewer access, and deletion behavior are designed. Add telemetry about response time and route counts without storing file contents in application logs.
+
+Before making it accessible outside a test group, verify that unsupported crops land in a safe path and that a timeout leaves an actionable message. Measure how many people can produce a better photo after reading the prompt. Give reviewers a way to correct a label and explain the reason in their own words. Your first end-to-end win is a workflow that can receive imperfect evidence, present the uncertainty plainly, and hand the next decision to the person who can make it.
+
+## Give the reviewer a useful comparison
+
+When the toy model offers two close alternatives, I would show both and the next observation that can distinguish them. Ask the reviewer what evidence was unavailable, whether the label could be revised, and whether the current upload instructions make sense. Those are different kinds of feedback. A label correction can improve the dataset; a request to show both sides of the leaf belongs in the camera instructions. Write a regression test for changes that are about workflow, such as ensuring a second photo remains associated with the same case. Keep a separate evaluation item for model quality, so a UI fix cannot make the reported classifier quality appear better by changing the sample.

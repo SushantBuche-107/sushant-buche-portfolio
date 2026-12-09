@@ -1,3 +1,4 @@
+import { yearNotes } from "@/data/editorial";
 import { ArrowRight, Briefcase, Download, FileText } from "lucide-react";
 import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
 import { ActionLink } from "@/components/ui/button";
@@ -37,7 +38,7 @@ export default function ExperiencePage(): React.ReactElement {
       <PageHeader
         eyebrow="Experience"
         title="Building and supporting software in production"
-        description="2.8+ years of full-stack .NET development, with work spanning healthcare and insurance technology, enterprise API integrations, data engineering, and production support."
+        description="3+ years of full-stack .NET development, with work spanning healthcare and insurance technology, enterprise API integrations, data engineering, and production support."
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Experience" }]}
       >
         <div className="flex flex-wrap gap-2">
@@ -70,6 +71,17 @@ export default function ExperiencePage(): React.ReactElement {
                 </h2>
                 <div className="mt-7">
                   <ExperienceTimeline />
+                  <ol
+                    className="mt-8 space-y-4 border-l border-line-strong pl-5"
+                    aria-label="Year-by-year milestones"
+                  >
+                    {yearNotes.map(({ year, detail }) => (
+                      <li key={year}>
+                        <strong className="font-mono text-accent-cyan">{year}</strong>
+                        <p className="mt-1 text-ink-muted">{detail}</p>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </section>
             ) : (
@@ -114,9 +126,9 @@ export default function ExperiencePage(): React.ReactElement {
                         Role records are published only when verified
                       </h3>
                       <p className="mt-1 max-w-2xl text-xs leading-relaxed text-ink-faint">
-                        Employer names, exact dates, and confidential details are not
-                        fabricated for the public site. The project case studies and
-                        resume cover the technical work that can be shared.
+                        Employer names, exact dates, and confidential details are not fabricated for
+                        the public site. The project case studies and resume cover the technical
+                        work that can be shared.
                       </p>
                     </div>
                   </div>
@@ -148,9 +160,7 @@ export default function ExperiencePage(): React.ReactElement {
                         key={record.id}
                         className="rounded-2xl border border-line bg-white/[0.02] p-5"
                       >
-                        <h3 className="text-sm font-semibold text-ink">
-                          {record.qualification}
-                        </h3>
+                        <h3 className="text-sm font-semibold text-ink">{record.qualification}</h3>
                         <p className="mt-1 text-xs text-ink-muted">
                           {record.institution}
                           {record.year ? ` · ${record.year}` : ""}
@@ -170,9 +180,7 @@ export default function ExperiencePage(): React.ReactElement {
                         key={record.id}
                         className="rounded-2xl border border-line bg-white/[0.02] p-5"
                       >
-                        <h3 className="text-sm font-semibold text-ink">
-                          {record.name}
-                        </h3>
+                        <h3 className="text-sm font-semibold text-ink">{record.name}</h3>
                         <p className="mt-1 text-xs text-ink-muted">
                           {record.issuer}
                           {record.year ? ` · ${record.year}` : ""}
@@ -193,21 +201,15 @@ export default function ExperiencePage(): React.ReactElement {
               <dl className="mt-4 space-y-4">
                 <div>
                   <dt className="text-[0.68rem] text-ink-faint">Experience</dt>
-                  <dd className="mt-0.5 text-sm text-ink">
-                     2.8+ years, as of 2026
-                  </dd>
+                  <dd className="mt-0.5 text-sm text-ink">3+ years, as of 2026</dd>
                 </div>
                 <div>
                   <dt className="text-[0.68rem] text-ink-faint">Primary stack</dt>
-                  <dd className="mt-0.5 text-sm text-ink">
-                    C# · .NET · ASP.NET Core · SQL Server
-                  </dd>
+                  <dd className="mt-0.5 text-sm text-ink">C# · .NET · ASP.NET Core · SQL Server</dd>
                 </div>
                 <div>
                   <dt className="text-[0.68rem] text-ink-faint">Domains</dt>
-                  <dd className="mt-0.5 text-sm text-ink">
-                    Healthcare & insurance technology
-                  </dd>
+                  <dd className="mt-0.5 text-sm text-ink">Healthcare & insurance technology</dd>
                 </div>
               </dl>
             </Card>

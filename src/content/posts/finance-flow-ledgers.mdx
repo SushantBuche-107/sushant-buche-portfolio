@@ -1,0 +1,56 @@
+---
+{"slug": "finance-flow-ledgers", "title": "Designing a finance flow: ledgers, idempotency, and reconciliation explained simply", "category": "FinTech", "tags": ["ledger", "idempotency", "sql"], "summary": "Follow one payment across request retries, balanced entries, and a statement feed.", "coverIdea": "Two balanced stacks of rupee coins with a receipt between them", "coverAlt": "Two balanced stacks of rupee coins with a receipt between them", "publicationDate": "2026-12-07", "popular": true, "published": true}
+---
+## Follow one payment
+
+Suppose a customer clicks Pay in a fictional expense app. Your API calls a payment provider, the provider confirms the charge, and the browser loses its connection before your success screen appears. The customer clicks again. Meanwhile, a webhook for the original operation arrives twice. This is the scenario I use when I need to explain why a row called Balance is too little information.
+
+Start with what needs to remain true. One intended payment should produce at most one corresponding financial movement. Every posted amount should be explainable from the journal. A retry should return a result consistent with the first accepted request. At the end of the day, an operator should be able to compare the provider statement with what the application believes happened. Write those statements before selecting database tables or retry libraries.
+
+## Record what moved
+
+A journal groups related entries. In this toy example, receiving ₹500 could create a debit of ₹500 to provider receivables and a credit of ₹500 to the customer account. The domain determines the account meanings and classification. Debit and credit by themselves do not mean plus and minus across every account type. Ask the finance owner which ledger accounts are expected and use a currency field and integer minor units consistently.
+
+| Stage | Durable record | Invariant |
+| --- | --- | --- |
+| Accept | Payment intent with client key | One intent per logical request |
+| Confirm | Provider event and provider payment ID | Unique event within the provider source |
+| Post | Journal and entries | Debits and credits balance per currency |
+| Import | Parsed statement rows and original file reference | Same row can be replayed |
+| Compare | Reconciliation result | Differences survive until reviewed |
+
+Keep reporting projections and journals conceptually distinct. A statement page might display a cached or aggregated balance. The journal is the evidence used to reconstruct it. To correct a mistake, post a linked reversing or adjustment journal when the financial rules permit. Preserve the actor, reason, timestamp, and source event so an operator can reconstruct the change.
+
+## Treat the client key as a contract
+
+```sql
+CREATE UNIQUE INDEX payment_request_key
+    ON payment_request (merchant_id, request_key);
+
+CREATE UNIQUE INDEX provider_event_identity
+    ON provider_event (provider, event_id);
+```
+
+Use the same key for an exact retry of one logical operation. Store a canonical representation or hash of the normalized inputs with the key. If the key exists and the payload agrees, serve the prior result or a clear pending status. If the amount or account changed, send a conflict result and leave the original record alone. [Stripe's idempotency documentation](https://docs.stripe.com/api/idempotent_requests) is one example of how a provider expresses this kind of contract. Check your own provider's lifetime and error rules.
+
+Make the unique constraint part of the design. A query that checks whether a key exists and then inserts in two separate operations can race. In one local transaction, create the payment intent and an outbox record. A worker reads the outbox and sends the stable provider request key. If the provider connection times out, keep the intent pending until a lookup, webhook, or safe retry resolves it. Avoid keeping a SQL transaction open across a network request.
+
+<TutorialDemo kind="ledger" />
+
+## Keep webhook ordering separate from delivery ordering
+
+A webhook delivery timestamp tells you when a message reached you. It may arrive after a more recent status update. Store the provider event identity and processing outcome, then use a domain state transition that checks whether the new event can legally update the record. A stale pending event must not roll a settled payment back to pending. When you need to recover state, check the provider entity and preserve the record of why you chose the latest version.
+
+Create fixtures for simultaneous requests using the same client key, deliveries with different webhook IDs for the same payment, and a timeout just after the provider accepts the request. Assert both the returned status and the number of posted journals. When a test checks just an HTTP response, duplicate money movements can slip through. Add a test that the sum of debits and credits for every journal balances, with explicit coverage for multiple currencies.
+
+## Reconcile against a real boundary
+
+Regularly import a statement into a staging table and match provider references against your journal. Begin with the strongest stable identity. When a statement lacks that identity, amount and currency plus a reasonable date window can produce candidates for an operator. An ambiguous match should keep the row open. A partial settlement, fee, or reversal deserves its own outcome category and evidence rather than disappearing in a generic mismatch.
+
+Keep some operational diagnostics in the reconciliation view. Show the date range and timezone used, the source file checksum or import ID, unmatched records on both sides, and how the operator resolved them. Run the import twice and verify that reopened exceptions and manual resolutions are preserved. Compare books for the same effective boundary, because a payment authorized before midnight and settled the following day can otherwise create a false alarm.
+
+## Define done in terms a finance operator can test
+
+I would hand the operator a toy statement with a pending transfer, a duplicate notification, and a deliberate fee discrepancy. They should be able to tell which payment is safe to retry, whether an external record has been matched, and who can resolve the leftover issue. Capture the journal IDs and timestamps they use in that explanation and make those searchable in the admin view.
+
+A backend-only measure such as API error count is useful, but it doesn't tell you whether the bookkeeping is explainable. Review the age of unreviewed exceptions, the ability to reproduce past statements, and the number of ambiguous matches the team must handle manually. These signals help decide whether to improve provider integration, reporting, or the matching rules. They also make it possible to ship changes to one part of the flow without destabilizing the whole payment path.

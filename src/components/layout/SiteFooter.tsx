@@ -49,16 +49,12 @@ export function SiteFooter(): React.ReactElement {
               to="/"
               className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 font-display text-xs font-semibold tracking-wider text-indigo-100">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 font-display text-xs font-semibold tracking-wider text-ink">
                 {personal.initials || "SB"}
               </span>
-              <span className="font-display text-sm font-semibold text-ink">
-                {personal.name}
-              </span>
+              <span className="font-display text-sm font-semibold text-ink">{personal.name}</span>
             </Link>
-            <p className="mt-4 max-w-sm text-xs leading-relaxed text-ink-faint">
-              {footer.note}
-            </p>
+            <p className="mt-4 max-w-sm text-xs leading-relaxed text-ink-faint">{footer.note}</p>
             <p className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-ink-faint">
               {personal.location}
             </p>
@@ -107,8 +103,8 @@ export function SiteFooter(): React.ReactElement {
               </ul>
             ) : (
               <p className="mt-4 max-w-xs text-xs leading-relaxed text-ink-faint">
-                Public profile links are being finalised. The resume and project
-                case studies are available on this site.
+                Public profile links are being finalised. The resume and project case studies are
+                available on this site.
               </p>
             )}
           </div>
@@ -120,15 +116,10 @@ export function SiteFooter(): React.ReactElement {
               © {year} {footer.copyrightName}. All rights reserved.
             </span>
             {lastUpdated ? (
-              <span className="font-mono uppercase tracking-wider">
-                Last updated {lastUpdated}
-              </span>
+              <span className="font-mono uppercase tracking-wider">Last updated {lastUpdated}</span>
             ) : null}
             {privacyUrl ? (
-              <a
-                href={privacyUrl}
-                className="rounded-sm transition-colors hover:text-ink"
-              >
+              <a href={privacyUrl} className="rounded-sm transition-colors hover:text-ink">
                 Privacy
               </a>
             ) : null}

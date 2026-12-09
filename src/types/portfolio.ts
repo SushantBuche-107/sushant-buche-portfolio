@@ -23,13 +23,7 @@ export interface Availability {
 }
 
 export type SocialKey =
-  | "github"
-  | "linkedin"
-  | "naukri"
-  | "leetcode"
-  | "twitter"
-  | "website"
-  | "email";
+  "github" | "linkedin" | "naukri" | "leetcode" | "twitter" | "website" | "email";
 
 export type SocialLinks = Partial<Record<SocialKey, string>>;
 
@@ -203,6 +197,11 @@ export interface Article {
   coverAlt?: string;
   published: boolean;
   readingTimeMinutes?: number;
+  category?: string;
+  coverIdea?: string;
+  ogImage?: string;
+  popular?: boolean;
+  headings?: { id: string; text: string; depth: 2 | 3 }[];
 }
 
 export interface ContactConfig {
