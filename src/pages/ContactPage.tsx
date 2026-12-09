@@ -142,13 +142,9 @@ export default function ContactPage(): React.ReactElement {
                     <div>
                       <p className="text-[0.68rem] text-ink-faint">Email</p>
                       <div className="mt-1 flex flex-wrap items-center gap-2">
-                        <a
-                          href={`mailto:${channels.email}`}
-                          className="inline-flex items-center gap-1.5 rounded-sm text-sm text-ink transition-colors hover:text-accent-cyan"
-                        >
-                          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                          {channels.email}
-                        </a>
+                        <span className="inline-flex items-center gap-1.5 text-sm text-ink">
+                          <Mail className="h-3.5 w-3.5" aria-hidden="true" /> Email address
+                        </span>
                         <CopyButton text={channels.email} label="Copy email" copiedLabel="Copied" />
                       </div>
                     </div>

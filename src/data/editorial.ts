@@ -97,12 +97,13 @@ const concepts: Concept[] = [
 ];
 
 export const projectConcepts: Project[] = concepts.map((concept) => ({
+  isSample: true,
   slug: concept.slug,
   title: concept.title,
   summary: concept.problem,
   description: concept.approach,
   role: "Portfolio concept",
-  timeline: "[ADD: implementation dates]",
+  timeline: "Concept design",
   categories: [concept.domain, "Design Concepts"],
   technologies: concept.technologies,
   featured: false,
@@ -110,19 +111,15 @@ export const projectConcepts: Project[] = concepts.map((concept) => ({
   links: { caseStudy: true },
   problem: concept.problem,
   architecture: concept.approach,
-  results: [
-    `Proposed validation: ${concept.validation}`,
-    "[ADD: measured result and public project links]",
-  ],
+  results: [concept.validation],
 }));
 
 export const yearNotes = [
-  { year: "2023", detail: "Completed my B.E. in Computer Technology and joined smartData Enterprises in July." },
-  { year: "2024", detail: "[ADD: confirmed 2024 projects or milestones]" },
-  { year: "2025", detail: "[ADD: confirmed 2025 projects or milestones]" },
+  { year: "2023", detail: "Completed my B.E. in Computer Technology." },
+  { year: "July 2023", detail: "Joined smartData Enterprises." },
   {
-    year: "2026",
+    year: "Current",
     detail:
-      "I build full-stack .NET applications and integrations as an Associate Software Developer Level II. [ADD: confirmed promotion date]",
+      "I build full-stack .NET applications and integrations as an Associate Software Developer Level II.",
   },
 ];

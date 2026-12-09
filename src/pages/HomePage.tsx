@@ -6,7 +6,7 @@ import { ExperienceSummary } from "@/components/portfolio/ExperienceSummary";
 import { Hero } from "@/components/portfolio/Hero";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { RecruiterHub } from "@/components/portfolio/RecruiterHub";
-import { Badge, TechBadge } from "@/components/ui/badge";
+import { TechBadge } from "@/components/ui/badge";
 import { ActionLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
@@ -28,7 +28,7 @@ export default function HomePage(): React.ReactElement {
   const site = getSiteConfig();
   const about = getAboutContent();
   const featured = getFeaturedProjects();
-  const projects = featured.length > 0 ? featured : getPublishedProjects().slice(0, 3);
+  const projects = (featured.length > 0 ? featured : getPublishedProjects()).slice(0, 3);
   const skills = getVisibleSkills();
   const articles = getPublishedArticles().slice(0, 2);
 
@@ -44,7 +44,7 @@ export default function HomePage(): React.ReactElement {
 
       <Hero />
       <Container>
-        <aside className="surface-card rounded-3xl p-6 sm:p-8">
+        <aside className="border-y border-line py-6 sm:grid sm:grid-cols-[.8fr_1.2fr] sm:items-baseline sm:gap-8">
           <h2 className="text-display-sm">What I’m working on now</h2>
           <p className="mt-3 max-w-2xl text-ink-muted">
             I’m turning what I’ve learned about retries, document processing, and production support
@@ -105,7 +105,7 @@ export default function HomePage(): React.ReactElement {
               id="toolkit-heading"
               eyebrow="Technical toolkit"
               title="Backend depth with full-stack range"
-              description="The stack is organized by discipline. Core technologies are labelled explicitly; nothing is presented as a percentage."
+              description="Tools I’ve used to build, debug, and ship .NET applications."
               action={
                 <ActionLink to="/skills" variant="outline" size="sm">
                   View all skills
@@ -114,10 +114,10 @@ export default function HomePage(): React.ReactElement {
               }
             />
           </Reveal>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {skills.slice(0, 4).map((category, index) => (
               <Reveal key={category.id} delay={index * 0.04}>
-                <Card className="h-full p-5 sm:p-6">
+                <div className="h-full border-t-2 border-accent-cyan bg-surface p-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <h3 className="font-display text-base font-semibold text-ink">
@@ -127,7 +127,6 @@ export default function HomePage(): React.ReactElement {
                         {category.description}
                       </p>
                     </div>
-                    <Badge variant="outline">{category.items.length}</Badge>
                   </div>
                   <ul
                     className="mt-4 flex flex-wrap gap-1.5"
@@ -144,7 +143,7 @@ export default function HomePage(): React.ReactElement {
                       </li>
                     ) : null}
                   </ul>
-                </Card>
+                </div>
               </Reveal>
             ))}
           </div>

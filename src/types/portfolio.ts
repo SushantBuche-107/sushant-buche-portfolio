@@ -105,6 +105,7 @@ export interface CodeSnippet {
 }
 
 export interface Project {
+  isSample?: true;
   slug: string;
   title: string;
   summary: string;

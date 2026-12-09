@@ -284,14 +284,16 @@ function buildSections(project: Project): CaseStudySection[] {
   if (project.results?.length) {
     sections.push({
       id: "results",
-      title: "Outcome",
+      title: project.isSample ? "What I’d measure" : "Outcome",
       content: (
         <>
-          <p>
-            These are verified outcomes for this project. No production user metrics or business
-            results are claimed where none exist.
-          </p>
-          <Bullets items={project.results} label="Project outcomes" />
+          {project.isSample && (
+            <p>I’d use these checks to test the concept before drawing conclusions.</p>
+          )}
+          <Bullets
+            items={project.results}
+            label={project.isSample ? "Proposed measurement" : "Project outcomes"}
+          />
         </>
       ),
     });

@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ProjectsExplorer } from "@/components/portfolio/ProjectsExplorer";
 import { Container } from "@/components/ui/container";
@@ -7,7 +8,13 @@ import { Seo } from "@/lib/seo";
 import { createBreadcrumbJsonLd, getProjectListItemJsonLd } from "@/lib/seo-jsonld";
 
 export default function ProjectsPage(): React.ReactElement {
-  const projects = getPublishedProjects();
+  const projects = useMemo(() => getPublishedProjects(), []);
+  useEffect(() => {
+    if (import.meta.env.DEV)
+      console.table(
+        projects.filter((project) => project.isSample).map(({ title, slug }) => ({ title, slug })),
+      );
+  }, [projects]);
   const [params, setParams] = useSearchParams();
   const filters = ["All", "AgriTech", "FinTech", "InsurTech", "AI Automation"];
   const selected = params.get("category") ?? "All";

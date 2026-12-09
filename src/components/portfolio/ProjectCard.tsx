@@ -7,7 +7,7 @@ import type { Project } from "@/types/portfolio";
 
 function ProjectPlaceholder({ project }: { project: Project }): React.ReactElement {
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(99,102,241,0.22),transparent_55%),radial-gradient(circle_at_75%_80%,rgba(6,182,212,0.14),transparent_55%)]">
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-surface-subtle">
       <div aria-hidden="true" className="absolute inset-0 grid-backdrop opacity-70" />
       <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl border border-accent/30 bg-background/70 shadow-[0_0_40px_-16px_rgba(99,102,241,0.9)]">
         <Code2 className="h-8 w-8 text-accent-cyan" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function ProjectCard({ project }: { project: Project }): React.ReactEleme
         ) : (
           <ProjectPlaceholder project={project} />
         )}
-        {project.role === "Portfolio concept" ? (
+        {project.isSample ? (
           <div className="absolute left-3 top-3">
             <Badge variant="outline">Design concept</Badge>
           </div>

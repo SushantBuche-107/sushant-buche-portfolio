@@ -9,18 +9,10 @@ import {
   Mail,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import {
-  GithubIcon,
-  LinkedinIcon,
-  type IconComponent,
-} from "@/components/ui/brand-icons";
+import { GithubIcon, LinkedinIcon, type IconComponent } from "@/components/ui/brand-icons";
 import { Container } from "@/components/ui/container";
 import type { SocialLink } from "@/lib/portfolio";
-import {
-  getContactChannels,
-  getResumeUrl,
-  getVisibleSocialLinks,
-} from "@/lib/portfolio";
+import { getContactChannels, getResumeUrl, getVisibleSocialLinks } from "@/lib/portfolio";
 import { isExternalHref } from "@/lib/url";
 
 interface HubAction {
@@ -96,7 +88,7 @@ export function RecruiterHub(): React.ReactElement {
     },
   );
 
-  for (const social of socials) {
+  for (const social of socials.filter(({ key }) => key !== "email" || !channels.email)) {
     actions.push({
       key: social.key,
       label: social.label,
@@ -138,15 +130,12 @@ export function RecruiterHub(): React.ReactElement {
             <p className="eyebrow mb-3">Recruiter quick access</p>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2
-                  id="recruiter-hub-heading"
-                  className="text-display-sm text-balance"
-                >
+                <h2 id="recruiter-hub-heading" className="text-display-sm text-balance">
                   Everything needed for a first-pass review
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-                  Start with the resume, then move into the technical work. External
-                  profiles appear here only when they are configured and verified.
+                  Start with the resume, then move into the technical work. External profiles appear
+                  here only when they are configured and verified.
                 </p>
               </div>
             </div>
@@ -161,9 +150,7 @@ export function RecruiterHub(): React.ReactElement {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-medium text-ink">
-                          {action.label}
-                        </span>
+                        <span className="text-sm font-medium text-ink">{action.label}</span>
                         <ArrowUpRight
                           className="h-3.5 w-3.5 shrink-0 text-ink-faint"
                           aria-hidden="true"
@@ -197,8 +184,7 @@ export function RecruiterHub(): React.ReactElement {
                       href={action.href}
                       className={classes}
                       {...(action.download ? { download: "" } : {})}
-                      {...(isExternalHref(action.href) &&
-                      !action.href.startsWith("mailto:")
+                      {...(isExternalHref(action.href) && !action.href.startsWith("mailto:")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
                     >

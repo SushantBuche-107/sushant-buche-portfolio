@@ -1,20 +1,18 @@
 import { Search, X, FolderSearch } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
-import {
-  getProjectCategories,
-  getPublishedProjects,
-} from "@/lib/portfolio";
+import { getProjectCategories, getPublishedProjects } from "@/lib/portfolio";
 
 const ALL_CATEGORIES = "All";
 
 export function ProjectsExplorer(): React.ReactElement {
   const projects = getPublishedProjects();
+  const [showAll, setShowAll] = useState(false);
   const categories = getProjectCategories();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -34,10 +32,7 @@ export function ProjectsExplorer(): React.ReactElement {
   const counts = useMemo(() => {
     const map = new Map<string, number>();
     for (const category of categories) {
-      map.set(
-        category,
-        projects.filter((project) => project.categories.includes(category)).length,
-      );
+      map.set(category, projects.filter((project) => project.categories.includes(category)).length);
     }
     return map;
   }, [categories, projects]);
@@ -47,8 +42,7 @@ export function ProjectsExplorer(): React.ReactElement {
 
     return projects.filter((project) => {
       const matchesCategory =
-        activeCategory === ALL_CATEGORIES ||
-        project.categories.includes(activeCategory);
+        activeCategory === ALL_CATEGORIES || project.categories.includes(activeCategory);
 
       if (!matchesCategory) return false;
       if (!normalizedQuery) return true;
@@ -115,9 +109,7 @@ export function ProjectsExplorer(): React.ReactElement {
           {filterOptions.map((category) => {
             const isActive = activeCategory === category;
             const count =
-              category === ALL_CATEGORIES
-                ? projects.length
-                : counts.get(category) ?? 0;
+              category === ALL_CATEGORIES ? projects.length : (counts.get(category) ?? 0);
 
             return (
               <button
@@ -133,9 +125,7 @@ export function ProjectsExplorer(): React.ReactElement {
                 )}
               >
                 {category}
-                <span className="font-mono text-[0.62rem] text-ink-faint">
-                  {count}
-                </span>
+                <span className="font-mono text-[0.62rem] text-ink-faint">{count}</span>
               </button>
             );
           })}
@@ -158,7 +148,7 @@ export function ProjectsExplorer(): React.ReactElement {
 
       {filteredProjects.length > 0 ? (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {filteredProjects.map((project) => (
+          {(showAll ? filteredProjects : filteredProjects.slice(0, 6)).map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
@@ -174,6 +164,11 @@ export function ProjectsExplorer(): React.ReactElement {
             </Button>
           }
         />
+      )}
+      {filteredProjects.length > 6 && (
+        <Button className="mt-6" variant="outline" onClick={() => setShowAll((value) => !value)}>
+          {showAll ? "Show fewer projects" : "Show all projects"}
+        </Button>
       )}
     </div>
   );
