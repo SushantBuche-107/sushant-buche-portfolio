@@ -1,7 +1,7 @@
 import { Float, Instance, Instances, RoundedBox, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef } from "react";
-import { CanvasTexture, MathUtils } from "three";
+import { CanvasTexture, MathUtils, type Group } from "three";
 import { SceneErrorBoundary } from "@/components/three/SceneErrorBoundary";
 import { usePageVisible } from "@/hooks/usePageVisible";
 
@@ -72,6 +72,22 @@ function FirstFrame({ onReady }: { onReady: () => void }): null {
   return null;
 }
 
+function MascotReaction({
+  mascot,
+  energyRef,
+}: {
+  mascot: React.RefObject<Group | null>;
+  energyRef: React.RefObject<number>;
+}): null {
+  useFrame((_, delta) => {
+    if (!mascot.current || energyRef.current <= 0) return;
+    energyRef.current = Math.max(0, energyRef.current - Math.min(delta, 0.05) * 2.2);
+    const squash = Math.sin(energyRef.current * Math.PI) * 0.085;
+    mascot.current.scale.set(1 + squash, 1 - squash, 1 + squash * 0.5);
+  });
+  return null;
+}
+
 const tiles = [
   { glyph: "‹›", color: "#41234d", panel: "#e4bbed", position: [-2.05, 1.45, 0.02] },
   { glyph: "₹", color: "#774000", panel: "#ffd075", position: [2.05, 0.85, 0.3] },
@@ -83,13 +99,20 @@ export default function HeroScene({
   dark,
   active,
   onReady,
+  wave,
 }: {
+  wave: number;
   dark: boolean;
   active: boolean;
   onReady: () => void;
 }): React.ReactElement {
   const visible = usePageVisible();
-  const clothing = dark ? "#716bc4" : "#287c64";
+  const clothing = dark ? "#bc674e" : "#287c64";
+  const mascot = useRef<Group>(null);
+  const energyRef = useRef(0);
+  useEffect(() => {
+    if (wave) energyRef.current = 1;
+  }, [wave]);
   return (
     <Canvas
       aria-hidden="true"
@@ -99,15 +122,22 @@ export default function HeroScene({
     >
       <CameraMotion />
       <FirstFrame onReady={onReady} />
+      <MascotReaction mascot={mascot} energyRef={energyRef} />
       <hemisphereLight args={["#fff5e8", "#514357", 2.2]} />
       <directionalLight position={[3, 5, 7]} color="#fff3dc" intensity={2.8} />
-      <pointLight position={[-3, 2, -1]} color={dark ? "#a990ff" : "#ffe0a6"} intensity={16} />
+      <pointLight position={[-3, 2, -1]} color={dark ? "#e9a488" : "#ffe0a6"} intensity={16} />
       <mesh position={[0, -1.57, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[2.3, 48]} />
-        <meshBasicMaterial color={dark ? "#3f3f54" : "#d7bd9c"} />
+        <meshBasicMaterial color={dark ? "#3c3028" : "#d7bd9c"} />
       </mesh>
       <Float speed={1.35} floatIntensity={0.25} rotationIntensity={0.09}>
-        <group rotation={[0, -0.12, 0]}>
+        <group
+          ref={mascot}
+          rotation={[0, -0.12, 0]}
+          onClick={() => {
+            energyRef.current = 1;
+          }}
+        >
           <mesh position={[0, 0.45, 0]} scale={[1, 1.09, 0.83]}>
             <sphereGeometry args={[0.72, 32, 24]} />
             <meshStandardMaterial color="#bc774e" />

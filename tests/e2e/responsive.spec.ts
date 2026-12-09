@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const routes = [
-  { path: "/", heading: /i build software for messy/i },
+  { path: "/", heading: /sushant buche.*full-stack/i },
   { path: "/about", heading: /engineering software that holds up in production/i },
   { path: "/skills", heading: /skills organized by the work they support/i },
   { path: "/projects", heading: /case studies with the decisions left in/i },

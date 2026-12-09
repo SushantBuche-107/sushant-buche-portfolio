@@ -1,27 +1,93 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { HeroVisual } from "@/components/three/HeroVisual";
 import { ActionLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { getPersonalProfile } from "@/lib/portfolio";
 import { playClick } from "@/lib/preferences";
+import "@/styles/home-hero.css";
+
+const interests = ["AgriTech", "FinTech", "InsurTech", "AI automation"];
+
+function getGreeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 18) return "Good afternoon";
+  return "Good evening";
+}
 
 export function Hero(): React.ReactElement {
   const personal = getPersonalProfile();
+  const reducedMotion = usePrefersReducedMotion();
+  const [interest, setInterest] = useState(0);
+  const [surprise, setSurprise] = useState(false);
+  const [greeting] = useState(getGreeting);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setInterest((current) => (current + 1) % interests.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    const sequence = [
+      "ArrowUp",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowRight",
+      "b",
+      "a",
+    ];
+    let index = 0;
+    const onKey = (event: KeyboardEvent): void => {
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.closest("input,textarea,select,[contenteditable]")
+      )
+        return;
+      index = event.key === sequence[index] ? index + 1 : Number(event.key === sequence[0]);
+      if (index === sequence.length) {
+        setSurprise(true);
+        index = 0;
+      }
+    };
+    if (import.meta.env.DEV) console.info("Workshop note: ↑ ↑ ↓ ↓ ← → ← → B A");
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
-    <section aria-labelledby="hero-heading">
+    <section className="home-hero" aria-labelledby="hero-heading">
       <Container>
-        <div className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:py-20">
-          <div>
-            <p className="font-mono text-sm font-medium text-accent-cyan">Hi, I’m Sushant 👋</p>
-            <h1 id="hero-heading" className="mt-5 text-display-xl">
-              I build software for <span className="text-accent">messy, real-world workflows.</span>
+        <div className="home-hero-layout">
+          <div className="min-w-0">
+            <p className="eyebrow text-accent-cyan">{greeting}</p>
+            <h1 id="hero-heading" className="home-hero-title mt-4 text-display-xl">
+              I’m <span className="ink-underline">Sushant Buche.</span>
+              <span className="block text-ink-muted">Full-stack .NET developer.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
-              {personal.shortBio}
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-muted">
+              I build APIs and web apps for healthcare and insurance.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="mt-3 min-h-6 text-sm text-accent-cyan">
+              <span className="sr-only">I’m exploring {interests.join(", ")}.</span>
+              <span aria-hidden="true">
+                On my workbench ·{" "}
+                <strong key={interest} className="workbench-interest">
+                  {interests[reducedMotion ? 0 : interest]}
+                </strong>
+              </span>
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <ActionLink to="/projects" size="lg" className="spring-button" onClick={playClick}>
-                Explore My Work <ArrowRight size={18} aria-hidden="true" />
+                View projects <ArrowRight size={18} aria-hidden="true" />
               </ActionLink>
               <ActionLink
                 to="/blog"
@@ -33,18 +99,23 @@ export function Hero(): React.ReactElement {
                 Read the blog
               </ActionLink>
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-4 text-sm text-ink-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin size={17} aria-hidden="true" />
-                {personal.location}
-              </span>
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ink-muted">
               {personal.availability.show && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-success">
-                  <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-                  {personal.availability.label}
-                </span>
+                <span className="workbench-sticker">{personal.availability.label}</span>
               )}
+              <span>{personal.location}</span>
             </div>
+            <a
+              className="hero-scroll-cue mt-6 inline-flex min-h-11 items-center gap-2 text-sm text-ink-muted"
+              href="#selected-work-heading"
+            >
+              <ArrowDown size={17} aria-hidden="true" /> Selected work
+            </a>
+            {surprise && (
+              <p role="status" className="text-sm text-accent-cyan">
+                You found my workshop shortcut.
+              </p>
+            )}
           </div>
           <HeroVisual />
         </div>

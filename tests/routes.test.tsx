@@ -18,10 +18,10 @@ describe("application routes", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: /i build software for messy/i,
+        name: /sushant buche.*full-stack/i,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /explore my work/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /view projects/i })).toBeInTheDocument();
   });
 
   it("renders a lazy-loaded about page", async () => {
