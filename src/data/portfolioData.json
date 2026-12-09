@@ -2,14 +2,14 @@
   "site": {
     "title": "Sushant Buche | Software Engineer",
     "shortTitle": "Sushant Buche",
-    "domain": "",
+    "domain": "https://sushant-buche-portfolio-mrbuche07-9789.vercel.app",
     "defaultDescription": "Sushant Buche is a software developer in Nagpur with 3+ years of experience in full-stack .NET development, integrations, and AI automation.",
     "defaultOgImage": "/og-image.png",
     "locale": "en_IN",
     "themeColor": "#faf7f0",
     "keywords": [
       "Sushant Buche",
-      "Software Developer Level 2",
+      "Associate Software Developer Level II",
       "Full Stack .NET Developer",
       "Software Engineer",
       "C#",
@@ -45,7 +45,7 @@
     "altTitle": "Full Stack .NET Developer · Backend · Microservices · Cloud",
     "tagline": "I build software for messy, real-world workflows.",
     "shortBio": "I’m a full-stack software developer with 3+ years of experience. I build .NET apps, APIs, and integrations for healthcare and insurance, and I’m exploring how AI automation can help with claims, finance, and agriculture workflows.",
-    "bio": "I'm a Software Developer Level 2 with 3+ years of experience building and maintaining full-stack .NET applications, backend services, and integrations. I've worked across healthcare and insurance technology, from patient and caregiver workflows to EDI claims, IVR, and third-party APIs. My focus is on clear service boundaries, SQL performance, dependable production behaviour, and cloud-enabled delivery.",
+    "bio": "I'm an Associate Software Developer Level II with 3+ years of experience building and maintaining full-stack .NET applications, backend services, and integrations. I've worked across healthcare and insurance technology, from patient and caregiver workflows to EDI claims, IVR, and third-party APIs. My focus is on clear service boundaries, SQL performance, dependable production behaviour, and cloud-enabled delivery.",
     "email": "107sushant@gmail.com",
     "phone": "",
     "location": "Nagpur, Maharashtra, India",
@@ -72,8 +72,8 @@
     {
       "id": "experience-years",
       "label": "Years of experience",
-      "value": "2.8+",
-      "detail": "Hands-on experience, as of 2026"
+      "value": "3+",
+      "detail": "Professional experience since July 2023"
     },
     {
       "id": "primary-stack",
@@ -1876,13 +1876,13 @@
   "experience": [
     {
       "id": "software-developer-level-2",
-      "employer": "Confidential employer · Healthcare & insurance technology",
-      "role": "Software Developer Level 2",
-      "startDate": "2023-10",
+      "employer": "smartData Enterprises (I) Ltd.",
+      "role": "Associate Software Developer Level II",
+      "startDate": "2023-07",
       "current": true,
       "arrangement": "Full-time",
       "location": "India",
-      "summary": "Joined as a Consultant and progressed through Software Developer Level 1 to Level 2. I build and maintain full-stack .NET applications across healthcare and insurance platforms, spanning patient and caregiver workflows, claims and EDI integrations, and production support.",
+      "summary": "Joined as a Consultant and progressed through Associate Software Developer Level I to Level II. I build and maintain full-stack .NET applications across healthcare and insurance platforms, spanning patient and caregiver workflows, claims and EDI integrations, and production support.",
       "responsibilities": [
         "Design and maintain ASP.NET Core APIs, background jobs, and business workflows for healthcare and insurance platforms.",
         "Integrate internal and third-party systems, including EDI claims over SFTP, IVR, and API-based data exchange.",
@@ -1892,7 +1892,7 @@
         "Work with microservice boundaries, CQRS and Clean Architecture patterns, Vault-based secrets, and containerized deployment workflows."
       ],
       "achievements": [
-        "Promoted twice: Consultant to Software Developer Level 1, then to Level 2.",
+        "Promoted twice: Consultant to Associate Software Developer Level I, then Level II.",
         "Reduced measured query execution time by roughly 30% on one production workload through query and index optimization.",
         "Supported production root-cause analysis and remediation for customer-facing healthcare workflows."
       ],
@@ -1943,8 +1943,8 @@
   "resumes": [],
   "resume": {
     "printEnabled": true,
-    "downloadNote": "A PDF resume is not hosted yet. Use Print / Save as PDF to generate a current copy from this page.",
-    "summary": "Software Developer Level 2 with 3+ years of experience building and maintaining full-stack .NET applications, APIs, integrations, and production workflows. Focused on C#, ASP.NET Core, SQL Server, Redis, and cloud-hosted delivery, with domain experience across healthcare and insurance technology. Worked on patient and caregiver workflows, EDI claims over SFTP, IVR and third-party APIs, query performance, and production root-cause analysis."
+    "downloadNote": "[ADD: approved public resume PDF]. Use Print / Save as PDF for the current web resume.",
+    "summary": "Associate Software Developer Level II with 3+ years of experience building and maintaining full-stack .NET applications, APIs, integrations, and production workflows. Focused on C#, ASP.NET Core, SQL Server, Redis, and cloud-hosted delivery, with domain experience across healthcare and insurance technology. Worked on patient and caregiver workflows, EDI claims over SFTP, IVR and third-party APIs, query performance, and production root-cause analysis."
   },
   "articles": [
     {
@@ -2095,9 +2095,9 @@
     "note": "Built with React, TypeScript, and React Three Fiber. All public content is managed from a single typed source."
   },
   "about": {
-    "intro": "I'm Sushant Buche, a Software Developer Level 2 based in Chandrapur, Maharashtra. I build and maintain full-stack .NET applications, APIs, integrations, and production workflows, with a focus on C#, ASP.NET Core, SQL Server, and the architecture that keeps systems dependable.",
+    "intro": "I'm Sushant Buche, an Associate Software Developer Level II based in Nagpur, Maharashtra. I build and maintain full-stack .NET applications, APIs, integrations, and production workflows, with a focus on C#, ASP.NET Core, SQL Server, and the architecture that keeps systems dependable.",
     "journey": [
-      "I began my professional journey in October 2023 as a Consultant and progressed through Software Developer Level 1 to Level 2.",
+      "I began my professional journey in July 2023 at smartData Enterprises and progressed through Associate Software Developer Level I to Level II.",
       "My work has spanned healthcare and insurance technology: patient and caregiver workflows, claims and EDI integrations, IVR and third-party APIs, background processing, and production support.",
       "I completed my B.E. in Computer Technology at KITS Ramtek in 2023, before moving into full-time application development.",
       "I care about the operational details: query performance, data validation, safe retries, useful logs, and the small reliability decisions that make a system easier to run.",

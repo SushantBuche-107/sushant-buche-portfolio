@@ -16,7 +16,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --project=chromium-mobile-small --project=chromium-mobile --project=chromium-tablet --project=chromium-desktop
+      - run: npx playwright test --project=chromium-mobile-small --project=chromium-laptop --project=chromium-tablet --project=chromium-desktop

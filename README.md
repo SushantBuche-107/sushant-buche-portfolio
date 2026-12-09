@@ -33,7 +33,7 @@ Check Chromium at mobile, tablet, and desktop sizes with the same targets used b
 ```bash
 npx playwright install chromium
 npm run build
-npx playwright test --project=chromium-mobile-small --project=chromium-mobile --project=chromium-tablet --project=chromium-desktop
+npx playwright test --project=chromium-mobile-small --project=chromium-laptop --project=chromium-tablet --project=chromium-desktop
 ```
 
 ## Where things live

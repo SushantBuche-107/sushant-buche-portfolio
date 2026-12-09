@@ -18,12 +18,12 @@ const viewports = [
   { name: "mobile-small", viewport: { width: 360, height: 800 } },
   { name: "mobile", viewport: { width: 390, height: 844 } },
   { name: "tablet", viewport: { width: 768, height: 1024 } },
-  { name: "laptop", viewport: { width: 1366, height: 768 } },
+  { name: "laptop", viewport: { width: 1280, height: 768 } },
   { name: "desktop", viewport: { width: 1920, height: 1080 } },
 ] as const;
 
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./tests/e2e",
   fullyParallel: true,
   workers: 4,
   timeout: 90_000,
@@ -51,7 +51,7 @@ export default defineConfig({
     })),
   ),
   webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --port 4173",
+    command: "npm run start -- --host 127.0.0.1 --port 4173",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: false,
     timeout: 120_000,

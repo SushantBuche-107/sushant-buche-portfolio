@@ -9,7 +9,10 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [
     mdx({
-      include: /\.mdx$/, remarkPlugins: [remarkFrontmatter], rehypePlugins: [rehypeSlug, rehypeHighlight] }),
+      include: /\.mdx$/,
+      remarkPlugins: [remarkFrontmatter],
+      rehypePlugins: [rehypeSlug, rehypeHighlight],
+    }),
     react(),
   ],
   resolve: {
@@ -24,6 +27,7 @@ export default defineConfig({
   build: {
     target: "es2022",
     cssCodeSplit: true,
+    manifest: true,
     chunkSizeWarningLimit: 1100,
   },
   test: {
@@ -32,6 +36,6 @@ export default defineConfig({
     css: false,
     restoreMocks: true,
     clearMocks: true,
-    include: ["tests/**/*.test.{ts,tsx}"],
+    include: ["tests/**/*.test.{ts,tsx,mjs}"],
   },
 });

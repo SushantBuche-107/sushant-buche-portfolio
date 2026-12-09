@@ -201,7 +201,7 @@ export default function ExperiencePage(): React.ReactElement {
               <dl className="mt-4 space-y-4">
                 <div>
                   <dt className="text-[0.68rem] text-ink-faint">Experience</dt>
-                  <dd className="mt-0.5 text-sm text-ink">3+ years, as of 2026</dd>
+                  <dd className="mt-0.5 text-sm text-ink">3+ years since July 2023</dd>
                 </div>
                 <div>
                   <dt className="text-[0.68rem] text-ink-faint">Primary stack</dt>
