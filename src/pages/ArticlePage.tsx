@@ -1,3 +1,4 @@
+import { CodeExample } from "@/components/blog/CodeExample";
 import { useEffect, useState } from "react";
 import { MdxPost } from "@/components/blog/MdxPost";
 import GithubSlugger from "github-slugger";
@@ -203,7 +204,7 @@ export default function ArticlePage(): React.ReactElement {
                   remarkPlugins={[remarkGfm]}
                   rehypePlugins={[rehypeSlug, rehypeHighlight]}
                   components={{
-                    pre: (props) => <pre {...props} tabIndex={0} aria-label="Code example" />,
+                    pre: CodeExample,
                     a: ({ href, children }) => {
                       const safeHref = getSafeMarkdownHref(href);
                       if (!safeHref) return <span>{children}</span>;

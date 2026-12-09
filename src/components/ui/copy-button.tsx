@@ -39,6 +39,7 @@ export function CopyButton({
   variant = "outline",
   size = "sm",
   className,
+  exactText = false,
 }: {
   text?: string | null;
   label?: string;
@@ -46,6 +47,7 @@ export function CopyButton({
   variant?: ButtonVariant;
   size?: ButtonSize;
   className?: string;
+  exactText?: boolean;
 }): React.ReactElement | null {
   const [state, setState] = useState<CopyState>("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -59,7 +61,7 @@ export function CopyButton({
   if (!text?.trim()) return null;
 
   const handleCopy = async (): Promise<void> => {
-    const success = await copyText(text.trim());
+    const success = await copyText(exactText ? text : text.trim());
     setState(success ? "copied" : "error");
 
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -77,7 +79,9 @@ export function CopyButton({
         variant={variant}
         size={size}
         onClick={handleCopy}
-        aria-label={state === "error" ? "Copy unavailable. Select the text manually." : `${label} ${text}`}
+        aria-label={
+          state === "error" ? "Copy unavailable. Select the text manually." : displayLabel
+        }
       >
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         {displayLabel}

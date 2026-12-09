@@ -4,7 +4,8 @@ import { HeroVisual } from "@/components/three/HeroVisual";
 import { ActionLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { getPersonalProfile } from "@/lib/portfolio";
+import { completedExperienceYears } from "@/lib/career-duration";
+import { getPersonalProfile, getVisibleExperience } from "@/lib/portfolio";
 import { playClick } from "@/lib/preferences";
 import "@/styles/home-hero.css";
 
@@ -19,6 +20,7 @@ function getGreeting(): string {
 
 export function Hero(): React.ReactElement {
   const personal = getPersonalProfile();
+  const years = completedExperienceYears(getVisibleExperience().map((role) => role.startDate));
   const reducedMotion = usePrefersReducedMotion();
   const [interest, setInterest] = useState(0);
   const [surprise, setSurprise] = useState(false);
@@ -74,7 +76,9 @@ export function Hero(): React.ReactElement {
               <span className="block text-ink-muted">Full-stack .NET developer.</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-muted">
-              I build APIs and web apps for healthcare and insurance.
+              {years !== undefined && years > 0
+                ? `I have ${years}+ years of experience building APIs and web apps for healthcare and insurance.`
+                : "I build APIs and web apps for healthcare and insurance."}
             </p>
             <p className="mt-3 min-h-6 text-sm text-accent-cyan">
               <span className="sr-only">I’m exploring {interests.join(", ")}.</span>
@@ -104,6 +108,12 @@ export function Hero(): React.ReactElement {
                 <span className="workbench-sticker">{personal.availability.label}</span>
               )}
               <span>{personal.location}</span>
+              <ActionLink to="/contact" size="sm" variant="ghost">
+                Contact
+              </ActionLink>
+              <ActionLink to="/resume" size="sm" variant="ghost">
+                View resume
+              </ActionLink>
             </div>
             <a
               className="hero-scroll-cue mt-6 inline-flex min-h-11 items-center gap-2 text-sm text-ink-muted"

@@ -1,11 +1,10 @@
+import { CodeExample } from "@/components/blog/CodeExample";
 import { lazy, Suspense, type ComponentType } from "react";
 import { TutorialDemo } from "@/components/blog/TutorialDemo";
 
 const components = {
   TutorialDemo,
-  pre: (props: React.ComponentPropsWithoutRef<"pre">) => (
-    <pre {...props} tabIndex={0} aria-label="Code example" />
-  ),
+  pre: CodeExample,
 };
 type PostComponent = ComponentType<{ components: typeof components }>;
 const imports = import.meta.glob<{ default: PostComponent }>("/src/content/posts/*.mdx");

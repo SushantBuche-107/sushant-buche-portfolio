@@ -46,6 +46,7 @@ export function ContactForm({
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [feedback, setFeedback] = useState("");
+  const sendingRef = useRef(false);
   const startedAtRef = useRef(0);
   const successRef = useRef<HTMLHeadingElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
@@ -90,6 +91,8 @@ export function ContactForm({
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
 
+    if (sendingRef.current) return;
+
     const result = validateContactForm(values);
     if (!result.valid) {
       setErrors(result.errors);
@@ -115,6 +118,7 @@ export function ContactForm({
       setFeedback("Please wait a moment and try again.");
       return;
     }
+    sendingRef.current = true;
     setStatus("submitting");
     setFeedback("");
 
@@ -172,6 +176,8 @@ export function ContactForm({
       setFeedback(
         "Your message could not be sent. Please try again in a moment, or use the email link on this page.",
       );
+    } finally {
+      sendingRef.current = false;
     }
   };
 
