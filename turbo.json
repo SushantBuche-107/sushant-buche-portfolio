@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "lint": { "tags": ["ci"] },
+    "typecheck": { "tags": ["ci"] },
+    "test": { "tags": ["ci"] },
+    "build": {
+      "tags": ["ci"],
+      "dependsOn": ["lint", "typecheck", "test"],
+      "env": [
+        "VERCEL_PROJECT_PRODUCTION_URL",
+        "VITE_SITE_URL",
+        "VITE_CONTACT_ENABLED",
+        "VITE_NEWSLETTER_ENABLED",
+        "VITE_ANALYTICS_ENABLED"
+      ],
+      "outputs": ["dist/**", "public/draco/**", "public/robots.txt", "public/rss.xml", "public/sitemap.xml"],
+      "cache": false
+    }
+  }
+}
