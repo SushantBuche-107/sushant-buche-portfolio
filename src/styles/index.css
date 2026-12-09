@@ -27,6 +27,20 @@
     --border: rgb(var(--rgb-line));
     --ring: rgb(var(--rgb-link));
     --header-height: 4.5rem;
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-6: 3rem;
+    --radius-note: 0.5rem;
+    --radius-sheet: 1rem;
+    --radius-stage: 2rem;
+    --shadow-paper: 0 2px 4px rgb(30 24 17 / 0.06), 0 16px 35px -23px rgb(30 24 17 / 0.35);
+    --shadow-stage: 0 22px 50px -30px rgb(20 20 18 / 0.45);
+    --ease-paper: cubic-bezier(0.22, 0.68, 0.28, 1);
+    --time-fast: 120ms;
+    --time-base: 220ms;
+    --time-slow: 360ms;
   }
 
   :root[data-theme="dark"] {
@@ -109,7 +123,7 @@
 
 @layer components {
   .surface-card {
-    background: linear-gradient(180deg, rgba(21, 29, 43, 0.92), rgba(15, 21, 33, 0.86));
+    background: rgb(var(--rgb-surface));
     border: 1px solid var(--border);
     box-shadow: 0 24px 60px -40px rgba(2, 6, 23, 0.95);
   }
@@ -460,9 +474,7 @@
 .surface-card,
 .glass-panel {
   background: rgb(var(--rgb-surface));
-  box-shadow:
-    0 2px 4px rgb(30 24 17 / 0.06),
-    0 16px 35px -23px rgb(30 24 17 / 0.35);
+  box-shadow: var(--shadow-paper);
 }
 .site-header::after {
   content: "";
@@ -486,27 +498,27 @@
 }
 .hero-stage {
   border: 1px solid var(--border);
-  border-radius: 2rem;
+  border-radius: var(--radius-stage);
   overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 70%, rgb(var(--rgb-link) / 0.24), transparent 68%),
     rgb(var(--rgb-subtle));
   box-shadow:
     inset 0 1px rgb(255 255 255 / 0.15),
-    0 22px 50px -30px rgb(20 20 18 / 0.45);
+    var(--shadow-stage);
 }
 @media (prefers-reduced-motion: no-preference) {
   body,
   .surface-card,
   .site-header {
     transition:
-      background-color 220ms,
-      color 220ms,
-      border-color 220ms;
+      background-color var(--time-base) var(--ease-paper),
+      color var(--time-base) var(--ease-paper),
+      border-color var(--time-base) var(--ease-paper);
   }
   .preference-button,
   a.spring-button {
-    transition: transform 300ms linear(0, 0.65 18%, 1.16 44%, 0.96 73%, 1);
+    transition: transform var(--time-base) var(--ease-paper);
   }
   .preference-button:active,
   a.spring-button:active {
