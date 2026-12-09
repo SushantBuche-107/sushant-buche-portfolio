@@ -22,3 +22,5 @@ Thumbs.db
 /public/sitemap.xml
 /public/draco/
 /public/robots.txt
+
+.turbo/
