@@ -12,7 +12,7 @@ import { ActionLink } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHero } from "@/components/heroes/PageHero";
 import {
   getContactChannels,
   getContactConfig,
@@ -45,16 +45,39 @@ export default function ContactPage(): React.ReactElement {
         ])}
       />
 
-      <PageHeader
+      <PageHero
+        layout="contact"
         eyebrow="Contact"
         title="Start a conversation"
-        description="Hiring, building something interesting, or want to talk about a tutorial? I’d love to hear from you."
+        description="Send me a role, a project brief, or the question you got stuck on. A few lines of context help me reply."
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
-      />
+      >
+        {channels.email && (
+          <a
+            className="block break-all font-display text-display-sm text-accent-cyan underline underline-offset-4"
+            href={`mailto:${channels.email}`}
+          >
+            {channels.email}
+          </a>
+        )}
+        <p className="mt-3 text-sm text-ink-muted">I reply by email when I’m back at my desk.</p>
+        {channels.bookingUrl ? (
+          <ActionLink href={channels.bookingUrl} className="mt-4">
+            Book a call
+          </ActionLink>
+        ) : (
+          <a
+            className="mt-4 inline-flex min-h-11 items-center text-accent-cyan underline underline-offset-4"
+            href="#contact-details"
+          >
+            Send a message to arrange a call
+          </a>
+        )}
+      </PageHero>
 
       <Container>
         <div className="grid gap-10 pb-20 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
-          <div className="min-w-0">
+          <div id="contact-details" className="min-w-0">
             {isFormAvailable ? (
               <ContactForm
                 mode={mode}

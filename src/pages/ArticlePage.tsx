@@ -10,7 +10,7 @@ import remarkGfm from "remark-gfm";
 import { ArticleCard } from "@/components/portfolio/ArticleCard";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHero } from "@/components/heroes/PageHero";
 import { formatFullDate, formatReadingTime } from "@/lib/format";
 import { getArticleBySlug, getRelatedArticles } from "@/lib/portfolio";
 import { getSafeAssetUrl, getSafeExternalUrl, isExternalHref } from "@/lib/url";
@@ -137,10 +137,27 @@ export default function ArticlePage(): React.ReactElement {
         ]}
       />
 
-      <PageHeader
+      <div className="reading-rule" aria-hidden="true" />
+      <PageHero
+        layout="article"
         eyebrow={article.category ?? "Article"}
         title={article.title}
         description={article.summary}
+        visual={
+          cover && (
+            <figure className="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
+              <img
+                src={cover}
+                alt={article.coverAlt?.trim() || `${article.title} cover image`}
+                width={article.ogImage ? 1200 : 1280}
+                height={article.ogImage ? 630 : 720}
+                decoding="async"
+                loading="lazy"
+                className="h-auto w-full"
+              />
+            </figure>
+          )
+        }
         breadcrumbs={[
           { label: "Home", to: "/" },
           { label: "Blog", to: "/blog" },
@@ -161,23 +178,19 @@ export default function ArticlePage(): React.ReactElement {
             ))}
           </ul>
         ) : null}
-      </PageHeader>
+        {headings.length > 0 && (
+          <a
+            className="mt-4 inline-flex min-h-11 items-center text-sm text-accent-cyan underline underline-offset-4"
+            href="#article-contents"
+          >
+            Jump to table of contents
+          </a>
+        )}
+      </PageHero>
 
       <Container>
         <div className="grid gap-12 pb-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14">
           <article className="min-w-0">
-            {cover ? (
-              <figure className="mb-10 overflow-hidden rounded-3xl border border-line bg-surface-subtle">
-                <img
-                  src={cover}
-                  alt={article.coverAlt?.trim() || `${article.title} cover image`}
-                  width={article.ogImage ? 1200 : 1280}
-                  height={article.ogImage ? 630 : 720}
-                  className="h-auto w-full"
-                />
-              </figure>
-            ) : null}
-
             <div className="prose-article max-w-none text-sm sm:text-base">
               {article.headings ? (
                 <MdxPost slug={article.slug} />
@@ -257,7 +270,7 @@ export default function ArticlePage(): React.ReactElement {
 
           <aside className="no-print lg:sticky lg:top-24 lg:self-start">
             {headings.length > 0 ? (
-              <nav aria-label="On this page">
+              <nav id="article-contents" tabIndex={-1} aria-label="On this page">
                 <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-faint">
                   On this page
                 </p>

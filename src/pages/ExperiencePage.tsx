@@ -4,7 +4,7 @@ import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
 import { ActionLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHero } from "@/components/heroes/PageHero";
 import { Reveal } from "@/components/ui/reveal";
 import {
   getAboutContent,
@@ -35,10 +35,29 @@ export default function ExperiencePage(): React.ReactElement {
         ])}
       />
 
-      <PageHeader
+      <PageHero
+        layout="experience"
         eyebrow="Experience"
         title="Building and supporting software in production"
-        description="3+ years of full-stack .NET development, with work spanning healthcare and insurance technology, enterprise API integrations, data engineering, and production support."
+        description="I’ve been building full-stack .NET software since July 2023. Most of my work sits where an API, a database, and an operational workflow have to agree."
+        footer={
+          <ol className="hero-career" aria-label="Career overview">
+            <li>
+              <strong className="text-accent-cyan">2023</strong>
+              <p className="text-sm text-ink-muted">B.E. in Computer Technology</p>
+            </li>
+            <li>
+              <strong className="text-accent-cyan">July 2023</strong>
+              <p className="text-sm text-ink-muted">Joined smartData Enterprises</p>
+            </li>
+            <li>
+              <strong className="text-accent-cyan">Today</strong>
+              <p className="text-sm text-ink-muted">
+                {experience.find((role) => role.current)?.role ?? "Software Developer"}
+              </p>
+            </li>
+          </ol>
+        }
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Experience" }]}
       >
         <div className="flex flex-wrap gap-2">
@@ -58,7 +77,7 @@ export default function ExperiencePage(): React.ReactElement {
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </ActionLink>
         </div>
-      </PageHeader>
+      </PageHero>
 
       <Container>
         <div className="grid gap-12 pb-20 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">

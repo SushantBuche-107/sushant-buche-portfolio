@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { SkillExplorer } from "@/components/portfolio/SkillExplorer";
 import { ActionLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHero } from "@/components/heroes/PageHero";
 import { getVisibleSkills } from "@/lib/portfolio";
 import { Seo } from "@/lib/seo";
 import { createBreadcrumbJsonLd } from "@/lib/seo-jsonld";
@@ -24,10 +24,12 @@ export default function SkillsPage(): React.ReactElement {
         ])}
       />
 
-      <PageHeader
+      <PageHero
+        layout="skills"
+        visual={<SkillsOrbit />}
         eyebrow="Technical toolkit"
         title="Skills organized by the work they support"
-        description="Backend engineering, frontend delivery, data, cloud, architecture, security, and the domain context that shapes enterprise software."
+        description="I reach for C# and .NET for server work, SQL Server for data, and Angular or React for the UI. Here’s what I use each tool for."
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Skills" }]}
       >
         <div className="flex flex-wrap items-center gap-3">
@@ -39,11 +41,10 @@ export default function SkillsPage(): React.ReactElement {
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </ActionLink>
         </div>
-      </PageHeader>
+      </PageHero>
 
       <Container>
         <div className="pb-20">
-          <SkillsOrbit />
           <SkillExplorer />
           <p className="mt-10 max-w-2xl border-t border-line pt-5 text-xs leading-relaxed text-ink-faint">
             Proficiency labels appear only where explicitly configured. This portfolio does not use

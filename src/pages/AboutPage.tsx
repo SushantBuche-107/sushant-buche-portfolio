@@ -2,7 +2,7 @@ import { ArrowRight, BookOpen, Download, FileText, Sparkles } from "lucide-react
 import { ActionLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHero } from "@/components/heroes/PageHero";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import {
@@ -40,10 +40,42 @@ export default function AboutPage(): React.ReactElement {
         ]}
       />
 
-      <PageHeader
+      <PageHero
+        layout="about"
         eyebrow="About"
         title="Engineering software that holds up in production."
-        description={about.intro}
+        description="I’m Sushant, a developer in Nagpur. Work on healthcare and insurance taught me to pay attention to the handoff between the screen, the API, and the person waiting for a result."
+        visual={
+          profileImage && (
+            <figure className="hero-photo">
+              <img
+                src={profileImage}
+                alt="Portrait of Sushant Buche"
+                width="720"
+                height="720"
+                decoding="async"
+                className="aspect-square w-full object-cover"
+              />
+              <figcaption className="mt-2 text-center font-mono text-xs text-ink-muted">
+                {personal.name} · Nagpur
+              </figcaption>
+            </figure>
+          )
+        }
+        footer={
+          <dl className="grid gap-3 sm:grid-cols-3">
+            {[
+              ["Based in", personal.location],
+              ["Tool I reach for", "C# and .NET"],
+              ["On the workbench", "AI automation and AgriTech"],
+            ].map(([label, value]) => (
+              <div key={label} className="border-t border-line-strong bg-surface p-3">
+                <dt className="text-xs text-ink-muted">{label}</dt>
+                <dd className="mt-1 text-sm font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        }
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "About" }]}
       >
         <div className="flex flex-wrap gap-2">
@@ -65,7 +97,7 @@ export default function AboutPage(): React.ReactElement {
             </ActionLink>
           ) : null}
         </div>
-      </PageHeader>
+      </PageHero>
 
       <Container>
         <div className="grid gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
@@ -195,24 +227,6 @@ export default function AboutPage(): React.ReactElement {
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            {profileImage ? (
-              <Card className="overflow-hidden p-0">
-                <img
-                  src={profileImage}
-                  alt="Portrait of Sushant Buche"
-                  width={720}
-                  height={720}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-square w-full bg-surface object-cover"
-                />
-                <div className="border-t border-line p-4">
-                  <p className="font-display text-sm font-semibold text-ink">{personal.name}</p>
-                  <p className="mt-0.5 text-xs text-ink-muted">{personal.title}</p>
-                </div>
-              </Card>
-            ) : null}
-
             <Card className="p-5">
               <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-faint">
                 At a glance
