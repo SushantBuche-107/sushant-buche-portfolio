@@ -1,160 +1,69 @@
 import { useEffect } from "react";
-import { getSiteConfig, getSiteUrlForSeo } from "@/lib/portfolio";
-import type { JsonLd } from "@/lib/seo-jsonld";
-import { getAbsoluteUrl, getSafeAssetUrl } from "@/lib/url";
+import { useLocation } from "react-router-dom";
+import { completedExperienceYears } from "@/lib/career-duration";
+import {
+  getArticleBySlug,
+  getPersonalProfile,
+  getSiteConfig,
+  getVisibleExperience,
+  getVisibleSkills,
+} from "@/lib/portfolio";
+import { buildMetadata, type MetadataContext } from "@/lib/seo-copy";
+import { getSiteUrl } from "@/lib/url";
 
-export interface SeoProps {
-  title?: string;
-  description?: string;
-  path: string;
-  image?: string;
-  type?: "website" | "article" | "profile";
-  noindex?: boolean;
-  jsonLd?: JsonLd | JsonLd[];
-  article?: {
-    publishedTime?: string;
-    tags?: string[];
+function metadataContext(): MetadataContext {
+  const site = getSiteConfig();
+  const personal = getPersonalProfile();
+  const [locality, region] = personal.location.split(",").map((part) => part.trim());
+  return {
+    origin: getSiteUrl(site.domain) ?? window.location.origin,
+    brand: site.shortTitle,
+    locale: site.locale,
+    experienceYears: completedExperienceYears(getVisibleExperience().map((role) => role.startDate)),
+    person: {
+      name: personal.name,
+      jobTitle: personal.title,
+      image: personal.profileImage,
+      locality,
+      region,
+      socials: Object.values(personal.socials),
+      skills: [
+        ...new Set(
+          getVisibleSkills().flatMap((category) => category.items.map((item) => item.name)),
+        ),
+      ],
+    },
   };
 }
 
-function upsertMeta(attribute: "name" | "property", key: string, content?: string): void {
-  const selector = `meta[${attribute}="${key}"]`;
-  const existing = document.head.querySelector<HTMLMetaElement>(selector);
-
-  if (!content) {
-    existing?.remove();
-    return;
-  }
-
-  if (existing) {
-    existing.setAttribute("content", content);
-    return;
-  }
-
-  const element = document.createElement("meta");
-  element.setAttribute(attribute, key);
-  element.setAttribute("content", content);
-  document.head.appendChild(element);
-}
-
-function upsertLink(rel: string, href?: string, extra?: Record<string, string>): void {
-  const selector = `link[rel="${rel}"]`;
-  const existing = document.head.querySelector<HTMLLinkElement>(selector);
-
-  if (!href) {
-    existing?.remove();
-    return;
-  }
-
-  const element = existing ?? document.createElement("link");
-  element.setAttribute("rel", rel);
-  element.setAttribute("href", href);
-  for (const [key, value] of Object.entries(extra ?? {})) {
-    element.setAttribute(key, value);
-  }
-
-  if (!existing) document.head.appendChild(element);
-}
-
-function setMetaList(attribute: "name" | "property", key: string, values: string[]): void {
-  document.querySelectorAll(`meta[${attribute}="${key}"]`).forEach((element) => element.remove());
-
-  for (const value of values) {
-    const element = document.createElement("meta");
-    element.setAttribute(attribute, key);
-    element.setAttribute("content", value);
-    document.head.appendChild(element);
-  }
-}
-
-export function Seo({
-  title,
-  description,
-  path,
-  image,
-  type = "website",
-  noindex = false,
-  jsonLd,
-  article,
-}: SeoProps): null {
-  const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : "";
-
+export function Seo(): null {
+  const { pathname } = useLocation();
   useEffect(() => {
-    const site = getSiteConfig();
-    const siteUrl = getSiteUrlForSeo();
-    const pageTitle = !title || title === site.title ? site.title : `${title} | ${site.shortTitle}`;
-    const pageDescription = description?.trim() || site.defaultDescription;
-    const safeImage = getSafeAssetUrl(image) || getSafeAssetUrl(site.defaultOgImage) || undefined;
-    const absoluteImage = safeImage
-      ? siteUrl
-        ? getAbsoluteUrl(safeImage, site.domain)
-        : safeImage
-      : undefined;
-    const canonical = siteUrl ? getAbsoluteUrl(path, site.domain) : undefined;
-
-    document.title = pageTitle;
-    document.documentElement.lang = site.locale.split(/[-_]/)[0] || "en";
-
-    upsertMeta("name", "description", pageDescription);
-    upsertMeta("name", "keywords", site.keywords.join(", "));
-    upsertMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
-
-    upsertMeta("property", "og:title", pageTitle);
-    upsertMeta("property", "og:description", pageDescription);
-    upsertMeta("property", "og:type", type);
-    upsertMeta("property", "og:site_name", site.shortTitle);
-    upsertMeta("property", "og:locale", site.locale.replace("-", "_"));
-    upsertMeta("property", "og:url", canonical);
-    upsertMeta("property", "og:image", absoluteImage);
-    upsertMeta(
-      "property",
-      "og:image:alt",
-      absoluteImage ? `${site.shortTitle} portfolio preview` : undefined,
+    const post = /^\/blog\/([^/]+)\/?$/.exec(pathname);
+    const meta = buildMetadata(
+      pathname,
+      metadataContext(),
+      post ? getArticleBySlug(post[1]) : undefined,
     );
-    upsertMeta("name", "twitter:card", "summary_large_image");
-    upsertMeta("name", "twitter:title", pageTitle);
-    upsertMeta("name", "twitter:description", pageDescription);
-    upsertMeta("name", "twitter:image", absoluteImage);
-    upsertLink("canonical", canonical);
-
-    if (article?.publishedTime) {
-      upsertMeta("property", "article:published_time", article.publishedTime);
-    } else {
-      upsertMeta("property", "article:published_time");
-    }
-
-    setMetaList("property", "article:tag", article?.tags ?? []);
-
-    let script = document.head.querySelector<HTMLScriptElement>(
-      'script[data-seo-structured="true"]',
-    );
-
-    if (jsonLdString) {
-      if (!script) {
-        script = document.createElement("script");
-        script.type = "application/ld+json";
-        script.dataset.seoStructured = "true";
-        document.head.appendChild(script);
-      }
-      script.textContent = jsonLdString;
-    } else {
-      script?.remove();
-    }
-
-    return () => {
-      document.querySelector('script[data-seo-structured="true"]')?.remove();
+    const head = document.head;
+    head
+      .querySelectorAll("[data-page-meta], title, meta[name=description]")
+      .forEach((node) => node.remove());
+    const fragment = document.createDocumentFragment();
+    const add = (tag: string, attributes: Record<string, string>, text?: string): void => {
+      const element = document.createElement(tag);
+      element.setAttribute("data-page-meta", "");
+      Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+      if (text) element.textContent = text;
+      fragment.append(element);
     };
-  }, [
-    article?.publishedTime,
-    article?.tags,
-    description,
-    image,
-    jsonLdString,
-    noindex,
-    path,
-    title,
-    type,
-  ]);
-
+    add("title", {}, meta.title);
+    add("link", { rel: "canonical", href: meta.canonical });
+    meta.entries.forEach(([kind, key, content]) => add("meta", { [kind]: key, content }));
+    if (meta.structured["@graph"].length)
+      add("script", { type: "application/ld+json" }, JSON.stringify(meta.structured));
+    head.append(fragment);
+    document.documentElement.lang = meta.lang;
+  }, [pathname]);
   return null;
 }

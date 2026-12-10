@@ -32,7 +32,9 @@ test("crawl all published routes and verify their prebuilt metadata", async ({
     await expect(page.locator("img:not([alt])"), path).toHaveCount(0);
     if (path.startsWith("/blog/") || path === "/") {
       const structured = JSON.parse(html.match(/type="application\/ld\+json"[^>]*>([^<]+)/)![1]);
-      expect(structured["@type"]).toBe(path === "/" ? "Person" : "BlogPosting");
+      expect(structured["@graph"].map((entity: { "@type": string }) => entity["@type"])).toContain(
+        path === "/" ? "Person" : "BlogPosting",
+      );
     }
     if (path.startsWith("/blog/")) {
       await expect(page.getByRole("navigation", { name: "On this page" })).toBeVisible();

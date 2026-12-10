@@ -13,8 +13,6 @@ import {
   getVisibleEducation,
   getVisibleExperience,
 } from "@/lib/portfolio";
-import { Seo } from "@/lib/seo";
-import { createBreadcrumbJsonLd } from "@/lib/seo-jsonld";
 
 export default function ExperiencePage(): React.ReactElement {
   const experience = getVisibleExperience();
@@ -25,16 +23,6 @@ export default function ExperiencePage(): React.ReactElement {
 
   return (
     <>
-      <Seo
-        title="Experience"
-        description="Full-stack .NET development experience across healthcare, insurance, enterprise integrations, and production systems."
-        path="/experience"
-        jsonLd={createBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Experience", path: "/experience" },
-        ])}
-      />
-
       <PageHero
         layout="experience"
         eyebrow="Experience"

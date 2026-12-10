@@ -15,8 +15,6 @@ import {
   getRelatedProjects,
 } from "@/lib/portfolio";
 import { getSafeAssetUrl } from "@/lib/url";
-import { Seo } from "@/lib/seo";
-import { createBreadcrumbJsonLd, createProjectJsonLd } from "@/lib/seo-jsonld";
 import type { Project } from "@/types/portfolio";
 
 interface CaseStudySection {
@@ -360,22 +358,6 @@ export default function ProjectDetailPage(): React.ReactElement {
 
   return (
     <>
-      <Seo
-        title={project.title}
-        description={project.summary}
-        path={`/projects/${project.slug}`}
-        image={project.coverImage}
-        type="article"
-        jsonLd={[
-          createProjectJsonLd(project),
-          createBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Projects", path: "/projects" },
-            { name: project.title, path: `/projects/${project.slug}` },
-          ]),
-        ]}
-      />
-
       <PageHeader
         eyebrow={project.categories[0] ?? "Case study"}
         title={project.title}

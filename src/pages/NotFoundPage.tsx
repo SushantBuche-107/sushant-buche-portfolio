@@ -1,20 +1,11 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
 import { PageHero } from "@/components/heroes/PageHero";
 import { ActionLink } from "@/components/ui/button";
-import { Seo } from "@/lib/seo";
 
 export default function NotFoundPage(): React.ReactElement {
-  const location = useLocation();
   const [flipped, setFlipped] = useState(false);
   return (
     <>
-      <Seo
-        title="Page not found"
-        description="Return home or find another project."
-        path={location.pathname}
-        noindex
-      />
       <PageHero
         layout="not-found"
         eyebrow="Error 404"

@@ -39,7 +39,7 @@ function subscribe(listener: () => void): () => void {
 
 function updateThemeColor(): void {
   document
-    .querySelector('meta[name="theme-color"]')
+    .querySelector("meta[data-active-theme]")
     ?.setAttribute(
       "content",
       document.documentElement.dataset.theme === "dark" ? "#1a1c19" : "#faf7f0",

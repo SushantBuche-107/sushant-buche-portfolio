@@ -4,5 +4,5 @@
   document.documentElement.dataset.theme = theme === "light" || theme === "dark"
     ? theme
     : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", document.documentElement.dataset.theme === "dark" ? "#1a1c19" : "#faf7f0");
+  document.querySelector('meta[data-active-theme]')?.setAttribute("content", document.documentElement.dataset.theme === "dark" ? "#1a1c19" : "#faf7f0");
 })();

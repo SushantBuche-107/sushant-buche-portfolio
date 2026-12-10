@@ -4,8 +4,6 @@ import { ProjectsExplorer } from "@/components/portfolio/ProjectsExplorer";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/heroes/PageHero";
 import { getPublishedProjects } from "@/lib/portfolio";
-import { Seo } from "@/lib/seo";
-import { createBreadcrumbJsonLd, getProjectListItemJsonLd } from "@/lib/seo-jsonld";
 
 export default function ProjectsPage(): React.ReactElement {
   const projects = useMemo(() => getPublishedProjects(), []);
@@ -21,18 +19,6 @@ export default function ProjectsPage(): React.ReactElement {
 
   return (
     <>
-      <Seo
-        title="Projects"
-        description="My software case studies and design concepts."
-        path="/projects"
-        jsonLd={[
-          getProjectListItemJsonLd(),
-          createBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Projects", path: "/projects" },
-          ]),
-        ]}
-      />
       <PageHero
         layout="projects"
         eyebrow="Selected work"

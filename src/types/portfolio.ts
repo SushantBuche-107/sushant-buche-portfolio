@@ -193,6 +193,7 @@ export interface Article {
   summary: string;
   body: string;
   publicationDate: string;
+  modifiedDate?: string;
   tags: string[];
   coverImage?: string;
   coverAlt?: string;

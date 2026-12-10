@@ -13,8 +13,6 @@ import {
   getResumeUrl,
   getVisibleMetrics,
 } from "@/lib/portfolio";
-import { Seo } from "@/lib/seo";
-import { createBreadcrumbJsonLd, createPersonJsonLd } from "@/lib/seo-jsonld";
 
 export default function AboutPage(): React.ReactElement {
   const about = getAboutContent();
@@ -26,20 +24,6 @@ export default function AboutPage(): React.ReactElement {
 
   return (
     <>
-      <Seo
-        title="About"
-        description={about.intro}
-        path="/about"
-        type="profile"
-        jsonLd={[
-          createPersonJsonLd(),
-          createBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "About", path: "/about" },
-          ]),
-        ]}
-      />
-
       <PageHero
         layout="about"
         eyebrow="About"

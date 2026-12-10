@@ -5,8 +5,6 @@ import { ActionLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/heroes/PageHero";
 import { getVisibleSkills } from "@/lib/portfolio";
-import { Seo } from "@/lib/seo";
-import { createBreadcrumbJsonLd } from "@/lib/seo-jsonld";
 
 export default function SkillsPage(): React.ReactElement {
   const categories = getVisibleSkills();
@@ -14,16 +12,6 @@ export default function SkillsPage(): React.ReactElement {
 
   return (
     <>
-      <Seo
-        title="Skills"
-        description="Backend, frontend, database, cloud, architecture, security, and domain engineering skills across the .NET ecosystem."
-        path="/skills"
-        jsonLd={createBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Skills", path: "/skills" },
-        ])}
-      />
-
       <PageHero
         layout="skills"
         visual={<SkillsOrbit />}

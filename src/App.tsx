@@ -1,3 +1,4 @@
+import { Seo } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "framer-motion";
 import { lazy, Suspense } from "react";
@@ -23,6 +24,7 @@ const ContactPage = lazy(() => import("@/pages/ContactPage"));
 export function AppFrame(): React.ReactElement {
   return (
     <MotionConfig reducedMotion="user">
+      <Seo />
       <ScrollToTop />
       <SkipLink />
       <div className="flex min-h-screen flex-col">

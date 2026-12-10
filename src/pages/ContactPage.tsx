@@ -21,8 +21,6 @@ import {
   getPersonalProfile,
   getResumeUrl,
 } from "@/lib/portfolio";
-import { Seo } from "@/lib/seo";
-import { createBreadcrumbJsonLd } from "@/lib/seo-jsonld";
 
 export default function ContactPage(): React.ReactElement {
   const contact = getContactConfig();
@@ -35,16 +33,6 @@ export default function ContactPage(): React.ReactElement {
 
   return (
     <>
-      <Seo
-        title="Contact"
-        description="Contact Sushant Buche for roles, technical collaborations, and engineering conversations."
-        path="/contact"
-        jsonLd={createBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ])}
-      />
-
       <PageHero
         layout="contact"
         eyebrow="Contact"

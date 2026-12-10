@@ -1,3 +1,5 @@
+import { standardRoutes } from "../src/lib/seo-copy.ts";
+import { completedExperienceYears } from "../src/lib/career-duration.ts";
 import { readFile } from "node:fs/promises";
 import { loadEnv } from "vite";
 import { projectConcepts } from "../src/data/editorial.ts";
@@ -24,35 +26,29 @@ export const articles = [...postIndex, ...data.articles]
 export const projects = [...data.projects, ...projectConcepts].filter(
   (project) => project.status === "published",
 );
-export const staticPages = [
-  ["/", site.title, site.defaultDescription],
-  ["/about", "About", personal.bio],
-  [
-    "/skills",
-    "Skills",
-    "My toolkit for full-stack web development, data, cloud, and AI automation.",
-  ],
-  [
-    "/projects",
-    "Projects",
-    "Read my software development case studies and proposed domain experiments.",
-  ],
-  [
-    "/experience",
-    "Experience",
-    "My experience building full-stack .NET software in healthcare and insurance.",
-  ],
-  ["/resume", "Resume", "View Sushant Buche’s experience, projects, education, and skills."],
-  [
-    "/blog",
-    "Field Notes",
-    "Interactive tutorials on web development, AI automation, and business workflows.",
-  ],
-  [
-    "/contact",
-    "Contact",
-    "Contact Sushant Buche about full-stack roles and technical collaborations.",
-  ],
+if (!origin) throw new Error("Set the canonical production site origin");
+const [locality, region] = personal.location.split(",").map((part) => part.trim());
+export const metadataContext = {
+  origin,
+  brand: site.shortTitle,
+  locale: site.locale,
+  experienceYears: completedExperienceYears(data.experience.map((item) => item.startDate)),
+  person: {
+    name: personal.name,
+    jobTitle: personal.title,
+    image: personal.profileImage,
+    locality,
+    region,
+    socials: Object.values(personal.socials),
+    skills: [
+      ...new Set(data.skills.flatMap((category) => category.items.map((item) => item.name))),
+    ],
+  },
+};
+export const indexedRoutes = [
+  ...standardRoutes.map((path) => ({ path })),
+  ...projects.map(({ slug }) => ({ path: `/projects/${slug}` })),
+  ...articles.map((article) => ({ path: `/blog/${article.slug}`, article })),
 ];
 export const absolute = (path) => (origin ? new URL(path, origin).href : path);
 export const escapeXml = (value) =>

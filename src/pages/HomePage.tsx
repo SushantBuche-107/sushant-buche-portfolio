@@ -18,14 +18,10 @@ import {
   getFeaturedProjects,
   getPublishedArticles,
   getPublishedProjects,
-  getSiteConfig,
   getVisibleSkills,
 } from "@/lib/portfolio";
-import { Seo } from "@/lib/seo";
-import { createPersonJsonLd, createWebSiteJsonLd } from "@/lib/seo-jsonld";
 
 export default function HomePage(): React.ReactElement {
-  const site = getSiteConfig();
   const about = getAboutContent();
   const featured = getFeaturedProjects();
   const projects = (featured.length > 0 ? featured : getPublishedProjects()).slice(0, 3);
@@ -34,14 +30,6 @@ export default function HomePage(): React.ReactElement {
 
   return (
     <>
-      <Seo
-        title={site.title}
-        description={site.defaultDescription}
-        path="/"
-        type="profile"
-        jsonLd={[createPersonJsonLd(), createWebSiteJsonLd()]}
-      />
-
       <Hero />
       <Container>
         <aside className="border-y border-line py-6 sm:grid sm:grid-cols-[.8fr_1.2fr] sm:items-baseline sm:gap-8">

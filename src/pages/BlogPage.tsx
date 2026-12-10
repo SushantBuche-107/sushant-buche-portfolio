@@ -6,7 +6,6 @@ import { Newsletter } from "@/components/blog/Newsletter";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/heroes/PageHero";
 import { getPublishedArticles } from "@/lib/portfolio";
-import { Seo } from "@/lib/seo";
 
 export default function BlogPage(): React.ReactElement {
   const articles = getPublishedArticles();
@@ -37,11 +36,6 @@ export default function BlogPage(): React.ReactElement {
   );
   return (
     <>
-      <Seo
-        title="Field Notes"
-        description="Interactive tutorials on web development, AI automation, and business workflows."
-        path="/blog"
-      />
       <PageHero
         layout="blog"
         title="Field notes from building software"

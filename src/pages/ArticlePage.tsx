@@ -15,8 +15,6 @@ import { PageHero } from "@/components/heroes/PageHero";
 import { formatFullDate, formatReadingTime } from "@/lib/format";
 import { getArticleBySlug, getRelatedArticles } from "@/lib/portfolio";
 import { getSafeAssetUrl, getSafeExternalUrl, isExternalHref } from "@/lib/url";
-import { Seo } from "@/lib/seo";
-import { createArticleJsonLd, createBreadcrumbJsonLd } from "@/lib/seo-jsonld";
 import type { Article } from "@/types/portfolio";
 import NotFoundPage from "@/pages/NotFoundPage";
 
@@ -118,26 +116,6 @@ export default function ArticlePage(): React.ReactElement {
 
   return (
     <>
-      <Seo
-        title={article.title}
-        description={article.summary}
-        path={`/blog/${article.slug}`}
-        image={article.ogImage ?? article.coverImage}
-        type="article"
-        article={{
-          publishedTime: article.publicationDate,
-          tags: article.tags,
-        }}
-        jsonLd={[
-          createArticleJsonLd(article),
-          createBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Blog", path: "/blog" },
-            { name: article.title, path: `/blog/${article.slug}` },
-          ]),
-        ]}
-      />
-
       <div className="reading-rule" aria-hidden="true" />
       <PageHero
         layout="article"

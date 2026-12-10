@@ -1,20 +1,11 @@
 import { rm, writeFile } from "node:fs/promises";
-import {
-  absolute,
-  articles,
-  escapeXml,
-  origin,
-  projects,
-  site,
-  staticPages,
-} from "./site-data.mjs";
+import { absolute, articles, escapeXml, origin, site, indexedRoutes } from "./site-data.mjs";
 
 const publicFile = (name) => new URL(`../public/${name}`, import.meta.url);
-const routes = [
-  ...staticPages.map(([path]) => [path]),
-  ...projects.map(({ slug }) => [`/projects/${slug}`]),
-  ...articles.map(({ slug, publicationDate }) => [`/blog/${slug}`, publicationDate]),
-];
+const routes = indexedRoutes.map(({ path, article }) => [
+  path,
+  article?.modifiedDate || article?.publicationDate || site.contentUpdatedAt,
+]);
 const xmlHeader = '<?xml version="1.0" encoding="UTF-8"?>';
 const rssOrigin = origin || "http://localhost:4173";
 const rssUrl = (path) => escapeXml(new URL(path, rssOrigin).href);
