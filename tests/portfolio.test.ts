@@ -48,8 +48,8 @@ describe("portfolio content selectors", () => {
     }
   });
 
-  it("publishes experience and articles without inventing a resume file", () => {
-    expect(getResumeUrl()).toBeUndefined();
+  it("publishes experience, articles, and the approved resume", () => {
+    expect(getResumeUrl()).toBe("/resume/SushantBucheResume.pdf");
     expect(getVisibleExperience()).toHaveLength(1);
     expect(getPublishedArticles()).toHaveLength(15);
     expect(getArticleBySlug("yaml-defined-ai-workflows-agentflow")?.title).toMatch(

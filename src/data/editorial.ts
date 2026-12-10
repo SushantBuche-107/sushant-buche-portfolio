@@ -116,7 +116,11 @@ export const projectConcepts: Project[] = concepts.map((concept) => ({
 
 export const yearNotes = [
   { year: "2023", detail: "Completed my B.E. in Computer Technology." },
-  { year: "July 2023", detail: "Joined smartData Enterprises." },
+  { year: "July 2023", detail: "Joined smartData Enterprises as a Consultant." },
+  {
+    year: "Progression",
+    detail: "Advanced from Consultant to Associate Software Developer Level I, then Level II.",
+  },
   {
     year: "Current",
     detail:

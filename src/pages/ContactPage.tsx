@@ -164,13 +164,8 @@ export default function ContactPage(): React.ReactElement {
                       <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
                       Book a call
                     </ActionLink>
-                  ) : (
-                    <p className="text-xs text-ink-muted">[ADD: public booking link]</p>
-                  )}
+                  ) : null}
 
-                  {!channels.socials.some(({ key }) => key === "naukri") && (
-                    <p className="text-xs text-ink-muted">[ADD: public Naukri profile link]</p>
-                  )}
                   {channels.socials.length > 0 ? (
                     <div className="border-t border-line pt-3">
                       <p className="text-[0.68rem] text-ink-faint">Profiles</p>

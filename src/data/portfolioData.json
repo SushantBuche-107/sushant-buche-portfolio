@@ -52,7 +52,7 @@
     "timezone": "IST (UTC+5:30)",
     "initials": "SB",
     "profileImage": "/profile/sushant-buche.webp",
-    "resumeUrl": "",
+    "resumeUrl": "/resume/SushantBucheResume.pdf",
     "availability": {
       "show": true,
       "label": "Open to work",
@@ -1186,7 +1186,7 @@
       ],
       "results": [
         "The published interface includes keyboard-friendly case studies and tutorials, plus a device-aware 3D experience.",
-        "[ADD: production Lighthouse and Web Vitals results]"
+        "Local release QA validated generated metadata and share images for 40 pages. The Chromium scenarios checked navigation, reduced-motion fallbacks, and direct article access."
       ],
       "lessons": [
         "A content model is part of the product design, not an implementation detail.",
@@ -1885,6 +1885,8 @@
       "summary": "Joined as a Consultant and progressed through Associate Software Developer Level I to Level II. I build and maintain full-stack .NET applications across healthcare and insurance platforms, spanning patient and caregiver workflows, claims and EDI integrations, and production support.",
       "responsibilities": [
         "Design and maintain ASP.NET Core APIs, background jobs, and business workflows for healthcare and insurance platforms.",
+        "Implemented components of a workers’ compensation renewal workflow, including policy discovery, carrier API orchestration, document retrieval, audit trails, and notification handling.",
+        "Built an AI-assisted workflow that turns insurance policy documents into structured summaries, with prompts and output checks refined for consistency.",
         "Integrate internal and third-party systems, including EDI claims over SFTP, IVR, and API-based data exchange.",
         "Write and tune SQL Server queries, stored procedures, and indexes for high-use application paths.",
         "Apply Redis caching, reliable data access, and cloud-hosted services across AWS EC2 and Microsoft Azure.",
@@ -1943,7 +1945,7 @@
   "resumes": [],
   "resume": {
     "printEnabled": true,
-    "downloadNote": "[ADD: approved public resume PDF]. Use Print / Save as PDF for the current web resume.",
+    "downloadNote": "Use Print / Save as PDF for the current web resume.",
     "summary": "Associate Software Developer Level II with 3+ years of experience building and maintaining full-stack .NET applications, APIs, integrations, and production workflows. Focused on C#, ASP.NET Core, SQL Server, Redis, and cloud-hosted delivery, with domain experience across healthcare and insurance technology. Worked on patient and caregiver workflows, EDI claims over SFTP, IVR and third-party APIs, query performance, and production root-cause analysis."
   },
   "articles": [

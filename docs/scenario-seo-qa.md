@@ -53,9 +53,6 @@ Baseline: editorial hero branch before the journey and metadata changes. Planned
 
 ## Needs from Sushant
 
-- [ADD: public resume PDF approved for publication]
-- [ADD: public Naukri profile URL]
-- [ADD: public booking URL]
 - [ADD: documented article revision dates where publication and modification differ]
 - [ADD: verified project outcomes and career milestone dates where applicable]
 
