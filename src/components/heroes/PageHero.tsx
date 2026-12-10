@@ -1,3 +1,4 @@
+import { HeroSurface } from "@/components/heroes/HeroSurface";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
@@ -26,7 +27,7 @@ export function PageHero({
   footer?: ReactNode;
 }): React.ReactElement {
   return (
-    <header className={`page-hero page-hero--${layout} no-print`} aria-labelledby="page-title">
+    <HeroSurface className={`page-hero page-hero--${layout} no-print`} aria-labelledby="page-title">
       <Container>
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="mb-6" />}
         <div className="page-hero-layout">
@@ -46,6 +47,6 @@ export function PageHero({
         </div>
         {footer && <div className="mt-6">{footer}</div>}
       </Container>
-    </header>
+    </HeroSurface>
   );
 }

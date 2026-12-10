@@ -110,7 +110,7 @@ for (const fallback of ["low-end", "no-webgl"] as const) {
     const loaded: string[] = [];
     page.on("request", (request) => loaded.push(request.url()));
     await page.goto("/");
-    await expect(page.getByRole("img", { name: /workspace/ })).toBeVisible();
+    await expect(page.getByRole("img", { name: /portrait of Sushant Buche/i })).toBeVisible();
     await expect(page.locator("canvas")).toHaveCount(0);
     expect(loaded.filter((url) => /HeroScene|SkillsOrbitScene|wheat\.glb|draco/.test(url))).toEqual(
       [],

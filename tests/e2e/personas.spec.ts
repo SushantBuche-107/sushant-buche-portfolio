@@ -91,7 +91,7 @@ test("industry clients reach a concept and can get to the contact form", async (
   await expect(page.locator("#contact-email-error")).toHaveAttribute("role", "alert");
 });
 
-test("slow connection presents the text before the 3D and reduced motion keeps the poster", async ({
+test("slow connection presents the home heading and reduced motion keeps the skills poster", async ({
   page,
   context,
 }) => {
@@ -105,10 +105,9 @@ test("slow connection presents the text before the 3D and reduced motion keeps t
     downloadThroughput: 200_000,
     uploadThroughput: 93_750,
   });
-  await page.route(/HeroScene-.*\.js$/, (route) => route.abort());
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("img", { name: /workspace/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /portrait of Sushant Buche/i })).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/skills");
   await expect(page.getByRole("region", { name: "Technology orbit" })).toBeVisible();

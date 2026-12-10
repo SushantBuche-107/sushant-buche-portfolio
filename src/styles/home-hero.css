@@ -29,28 +29,6 @@
 .hero-scroll-cue:hover {
   color: rgb(var(--rgb-link));
 }
-.hero-stage .workspace-paper {
-  background:
-    radial-gradient(ellipse at 35% 30%, rgb(var(--rgb-raised)), transparent 58%),
-    rgb(var(--rgb-subtle));
-}
-.workspace-grid {
-  background-image: radial-gradient(rgb(var(--rgb-line-strong)) 0.7px, transparent 0.7px);
-  background-size: 12px 12px;
-  mask-image: radial-gradient(ellipse, black 20%, transparent 75%);
-  opacity: 0.3;
-}
-.workspace-note {
-  position: absolute;
-  bottom: 5%;
-  left: 5%;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-note);
-  padding: 0.3rem 0.5rem;
-  background: rgb(var(--rgb-surface));
-  box-shadow: var(--shadow-paper);
-  transform: rotate(-5deg);
-}
 @media (min-width: 900px) {
   .home-hero-layout {
     grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
@@ -60,9 +38,6 @@
   .workbench-interest {
     animation: interest-in var(--time-slow) var(--ease-paper) both;
   }
-  .workspace-salute {
-    animation: workspace-salute var(--time-slow) var(--ease-paper);
-  }
   @keyframes interest-in {
     from {
       opacity: 0;
@@ -71,11 +46,6 @@
     to {
       opacity: 1;
       transform: translateY(0);
-    }
-  }
-  @keyframes workspace-salute {
-    45% {
-      transform: scale(1.065, 0.95);
     }
   }
 }

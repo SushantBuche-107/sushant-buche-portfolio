@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { HeroVisual } from "@/components/three/HeroVisual";
+import { HeroSurface } from "@/components/heroes/HeroSurface";
 import { ActionLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -66,7 +66,7 @@ export function Hero(): React.ReactElement {
   }, []);
 
   return (
-    <section className="home-hero" aria-labelledby="hero-heading">
+    <HeroSurface as="section" className="home-hero" aria-labelledby="hero-heading">
       <Container>
         <div className="home-hero-layout">
           <div className="min-w-0">
@@ -127,9 +127,19 @@ export function Hero(): React.ReactElement {
               </p>
             )}
           </div>
-          <HeroVisual />
+          {personal.profileImage && (
+            <figure className="hero-portrait">
+              <img
+                src={personal.profileImage}
+                alt={`Portrait of ${personal.name}`}
+                width="720"
+                height="720"
+                decoding="async"
+              />
+            </figure>
+          )}
         </div>
       </Container>
-    </section>
+    </HeroSurface>
   );
 }

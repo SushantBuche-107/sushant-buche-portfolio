@@ -42,6 +42,6 @@ test("search leads to a complete interactive article and accessible reading layo
 test("reduced motion avoids loading the three.js canvas", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("img", { name: /workspace/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /portrait of Sushant Buche/i })).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(0);
 });

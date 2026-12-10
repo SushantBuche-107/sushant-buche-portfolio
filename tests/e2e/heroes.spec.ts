@@ -5,8 +5,7 @@ test("route heroes keep their headings and controls usable", async ({ page }, te
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Sushant Buche");
-  await page.getByRole("button", { name: "Say hello to the mascot" }).click();
-  await expect(page.getByText("The mascot says hello.")).toBeAttached();
+  await expect(page.getByRole("img", { name: /portrait of Sushant Buche/i })).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(0);
 
   await page.goto("/projects");
@@ -32,4 +31,35 @@ test("route heroes keep their headings and controls usable", async ({ page }, te
   await page.goto("/lost-page");
   await page.getByRole("button", { name: "Check the map" }).click();
   await expect(page.getByRole("status")).toHaveText("Found a trail back home.");
+});
+
+test("shared hero follows a fine pointer and stays static under reduced motion", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "chromium-desktop");
+  for (const route of [
+    "/",
+    "/projects",
+    "/skills",
+    "/about",
+    "/resume",
+    "/contact",
+    "/experience",
+    "/blog",
+    "/blog/finance-flow-ledgers",
+    "/projects/agentflow",
+    "/lost-page",
+  ]) {
+    await page.goto(route);
+    const hero = page.locator("main .hero-surface");
+    await expect(hero).toHaveCount(1);
+    await hero.hover({ position: { x: 50, y: 25 } });
+    await expect(hero).toHaveAttribute("data-pointer", "active");
+    await page.mouse.move(1, 1);
+    await expect(hero).not.toHaveAttribute("data-pointer", "active");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator("main .hero-surface").hover({ position: { x: 50, y: 25 } });
+  await expect(page.locator("main .hero-surface")).not.toHaveAttribute("data-pointer", "active");
 });
